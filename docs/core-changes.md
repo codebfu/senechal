@@ -19,6 +19,7 @@ Il sert à garder les fusions avec PlanarAlly prévisibles : chaque modification
 | `mods/` | Espace de travail npm des mods Sénéchal (`senechal.*`) |
 | `e2e/` | Tests de bout en bout Playwright |
 | `scripts/` | Environnement de dev (`env.sh`), préparation (`prepare-dev.sh`), configuration de dev du serveur, test de fumée HTTP |
+| `deploy/` | Déploiement de production : Docker Compose, configuration du serveur, hôte virtuel Apache, script d'installation |
 | `.github/workflows/ci.yml` | Intégration continue Sénéchal |
 | `.github/dependabot.yml` | Mises à jour automatiques des dépendances |
 | `CLAUDE.md` | Règles de travail du projet |

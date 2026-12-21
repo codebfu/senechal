@@ -1,0 +1,20 @@
+# Configuration de production de Sénéchal.
+# installer.sh la copie dans <données>/data/config.toml lors de la première installation,
+# puis ne la touche plus : les modifications se font directement sur le serveur.
+# Le serveur relit ce fichier à chaud ; toutes les options sont décrites dans server/src/config/types.py.
+
+[general]
+# Adresse publique, utilisée pour les liens générés (invitations, etc.)
+client_url = "https://senechal.codebfu.fr"
+# Pas d'inscription libre : l'administrateur crée les comptes depuis /admin/users.
+allow_signups = false
+# Compte qui a accès à l'administration
+admin_user = "admin"
+
+[webserver]
+# Seule origine autorisée pour Socket.IO (le site est servi derrière Apache en HTTPS)
+cors_allowed_origins = "https://senechal.codebfu.fr"
+
+[stats]
+# Statistiques gardées en local, sans envoi vers les serveurs de PlanarAlly
+enable_export = false

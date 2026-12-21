@@ -1,0 +1,28 @@
+# Déploiement de production de Sénéchal (voir deploy/README.md).
+# Le conteneur n'écoute que sur 127.0.0.1 : Apache sert le HTTPS et relaie vers lui.
+name: senechal
+
+services:
+    senechal:
+        build:
+            context: ..
+            args:
+                DOCKER_TAG: senechal
+                SOURCE_COMMIT: ${SENECHAL_COMMIT:-inconnu}
+        image: senechal:latest
+        container_name: senechal
+        restart: unless-stopped
+        ports:
+            - "127.0.0.1:${SENECHAL_PORT:-8100}:8000"
+        volumes:
+            # Base SQLite et config.toml
+            - ${SENECHAL_DONNEES:-/var/lib/senechal}/data:/planarally/data
+            # Images envoyées par les utilisateurs
+            - ${SENECHAL_DONNEES:-/var/lib/senechal}/assets:/planarally/static/assets
+            # Mods installés depuis l'interface
+            - ${SENECHAL_DONNEES:-/var/lib/senechal}/mods:/planarally/static/mods
+        logging:
+            driver: json-file
+            options:
+                max-size: 50m
+                max-file: "3"
