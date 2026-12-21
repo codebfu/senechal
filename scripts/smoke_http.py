@@ -1,7 +1,8 @@
 """Test de fumée HTTP du serveur Sénéchal (PlanarAlly).
 
 Enchaîne les appels qui touchent la base de données : inscription, connexion,
-création d'une campagne, liste des campagnes et export. Ne dépend que de la
+création d'une campagne, liste des campagnes et export ; vérifie aussi la limitation
+des tentatives de connexion. Ne dépend que de la
 bibliothèque standard, pour pouvoir tourner partout (poste de dev, CI).
 
 Usage : python scripts/smoke_http.py [URL_DE_BASE]
@@ -22,10 +23,12 @@ jar = http.cookiejar.CookieJar()
 opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
 
 
-def call(method: str, path: str, payload: dict | None = None) -> tuple[int, bytes]:
+def call(
+    method: str, path: str, payload: dict | None = None, headers: dict[str, str] | None = None
+) -> tuple[int, bytes]:
     """Envoie une requête et renvoie (code HTTP, corps), sans lever d'exception sur les erreurs HTTP."""
     body = json.dumps(payload).encode() if payload is not None else None
-    request = urllib.request.Request(BASE_URL + path, data=body, method=method)
+    request = urllib.request.Request(BASE_URL + path, data=body, method=method, headers=headers or {})
     if body is not None:
         request.add_header("Content-Type", "application/json")
     try:
@@ -92,6 +95,22 @@ def main() -> None:
             break
         time.sleep(1)
     check("fichier d'export", status == 200 and len(body) > 0, f"HTTP {status}, {len(body)} octets")
+
+    # Sénéchal (C8) : après 5 échecs, la tentative suivante est refusée. Les essais viennent d'une adresse fictive
+    # (plage de documentation 2001:db8::/32), transmise comme le ferait Apache : la boucle locale, utilisée par les
+    # tests suivants, n'est pas bloquée.
+    status, _ = call("POST", "/api/logout")
+    hex_ip = uuid.uuid4().hex
+    intruder = {"X-Forwarded-For": f"2001:db8::{hex_ip[:4]}:{hex_ip[4:8]}"}
+    codes = [
+        call("POST", "/api/login", {"username": f"intrus-{suffix}", "password": "faux"}, intruder)[0]
+        for _ in range(5)
+    ]
+    check("échecs de connexion refusés", codes == [401] * 5, str(codes))
+    status, body = call("POST", "/api/login", {"username": username, "password": password}, intruder)
+    check("tentatives limitées", status == 429, f"HTTP {status} {body[:80]!r}")
+    status, _ = call("POST", "/api/login", {"username": username, "password": password})
+    check("connexion depuis une autre adresse", status == 200, f"HTTP {status}")
 
     print("Test de fumée réussi.")
 
