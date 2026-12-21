@@ -68,6 +68,10 @@ describe("évaluation d'un personnage", () => {
             inventory: [{ id: "1", name: "Harnois", srd: "plate-armor", quantity: 1, equipped: true }],
         };
         expect(evaluate(newCharacter("c3", build)).sheet.flags).toContain("cannotCast");
+        const fighter = { ...build, classes: [{ id: "fighter", level: 1 }] };
+        const sheet = evaluate(newCharacter("c5", fighter)).sheet;
+        expect(sheet.flags).not.toContain("cannotCast");
+        expect(sheet.saves.str.mode).toBe("normal");
     });
 
     it("garde la perte de PV après une montée de niveau", () => {

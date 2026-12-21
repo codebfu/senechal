@@ -279,6 +279,8 @@ function armorProficiency(build: CharacterBuild, item: Equipment): boolean {
             return (multiclass?.proficiencies ?? []).map((proficiency) => proficiency.index);
         }),
     );
+    // « all-armor » (Guerrier, Paladin) couvre les armures légères, intermédiaires et lourdes.
+    if (proficiencies.has("all-armor")) return true;
     if (item.categories.includes("light-armor")) return proficiencies.has("light-armor");
     if (item.categories.includes("medium-armor")) return proficiencies.has("medium-armor");
     if (item.categories.includes("heavy-armor")) return proficiencies.has("heavy-armor");
