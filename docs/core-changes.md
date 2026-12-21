@@ -117,6 +117,20 @@ en « voir comme » : le MJ continue de voir les notes auxquelles il a accès (�
 | `client/src/game/tools/variants/dice.ts` | Envoie `asPlayer` | Garder la ligne |
 | `client/src/game/Game.vue`, `client/src/game/ui/menu/MenuBar.vue` | Montent `TakeoverLayer` (hors de `#ui`) et `TakeoverMenu` | Garder nos lignes |
 
+### Lot 1 — page téléphone (C6, squelette)
+
+Sur un téléphone (écran tactile étroit), `/game/:creator/:room` redirige vers `/telephone/:creator/:room`, sauf si le joueur a choisi « Vue normale »
+(retenu dans le navigateur, effacé par « Page téléphone » du menu). La page ouvre sa propre connexion Socket.IO et ne demande pas la carte :
+`Senechal.Phone.Info` (campagne, dés activés, tokens dont le joueur a l'accès complet), historique des dés, prises de contrôle.
+On y choisit son token, lance les dés (tirés par le serveur, partage tous / MJ / moi seul), voit les derniers jets et répond au MJ
+(accepter, refuser, reprendre la main ; le téléphone vibre à la demande). La fiche de personnage (vue compacte ou complète) viendra au lot 3,
+les jets demandés par le MJ au lot 4 (`server/src/api/socket/senechal/phone.py`, `client/src/senechal/phone/`).
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `client/src/router/bootstrap.ts` | Route `phone` et garde `phoneRedirect` sur la route `game` | Garder nos ajouts |
+| `client/src/game/ui/menu/MenuBar.vue` | Entrée « Page téléphone » | Garder nos lignes |
+
 ### Lot 1 — limitation des tentatives de connexion (C8)
 
 Après 5 échecs en 15 minutes, la connexion est refusée (HTTP 429, en-tête `Retry-After`) pour le reste de la fenêtre, depuis la même adresse IP et pour le même compte, même avec le bon mot de passe.
