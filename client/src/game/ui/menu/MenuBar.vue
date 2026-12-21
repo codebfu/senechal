@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 
 import type { LocalId } from "../../../core/id";
+import TakeoverMenu from "../../../senechal/takeover/TakeoverMenu.vue";
 import { coreStore } from "../../../store/core";
 import { clearGame } from "../../clear";
 import { setCenterPosition } from "../../position";
@@ -120,6 +121,8 @@ const openClientSettings = (): void => uiSystem.showClientSettings(!uiState.raw.
                         <div v-if="clientInfo.length === 0">{{ t("game.ui.menu.MenuBar.no_players") }}</div>
                     </div>
                 </div>
+                <!-- Sénéchal (C3) : jouer en tant que / voir comme un joueur -->
+                <TakeoverMenu />
             </template>
             <!-- MARKERS -->
             <button class="menu-accordion">{{ t("common.markers") }}</button>

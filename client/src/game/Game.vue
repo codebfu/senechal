@@ -6,6 +6,7 @@ import { defineComponent, onMounted, onUnmounted, watchEffect } from "vue";
 import { useModal } from "../core/plugins/modals/plugin";
 import { unloadRoomMods } from "../mods";
 import { modEvents } from "../mods/events";
+import TakeoverLayer from "../senechal/takeover/TakeoverLayer.vue";
 import { coreStore } from "../store/core";
 
 import { createConnection, socket } from "./api/socket";
@@ -66,7 +67,7 @@ function resizeWindow(): void {
 export default defineComponent({
     // eslint-disable-next-line vue/multi-word-component-names
     name: "Game",
-    components: { UI }, // DebugInfo
+    components: { TakeoverLayer, UI }, // DebugInfo
     beforeRouteEnter(to) {
         coreStore.setLoading(true);
         createConnection(to);
@@ -168,6 +169,8 @@ export default defineComponent({
             ></div>
         </div>
         <UI ref="ui" />
+        <!-- Sénéchal (C3) : hors de #ui, pour rester visible quand l'interface est masquée -->
+        <TakeoverLayer />
         <!-- <DebugInfo /> -->
     </div>
 </template>

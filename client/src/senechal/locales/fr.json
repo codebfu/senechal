@@ -27,6 +27,39 @@
             "locked": "Nom imposé",
             "locked_title": "Les propriétaires de ce token ne peuvent ni changer son nom, ni le montrer ou le cacher aux autres joueurs",
             "locked_by_dm": "Nom imposé par le MJ"
+        },
+        "takeover": {
+            "dm_pending": "Demande envoyée à {player} : accord automatique dans {seconds} s",
+            "dm_active": "Vous jouez à la place de {player}",
+            "cancel": "Annuler",
+            "give_back": "Rendre la main",
+            "viewing_as": "Vous voyez comme {player}",
+            "stop_view_as": "Arrêter de voir comme",
+            "controlled": "Le MJ joue à la place de {player}",
+            "viewed_by": "{dm} voit votre écran",
+            "request": "{dm} demande à jouer à votre place.",
+            "auto_grant_in": "Sans réponse, le contrôle lui sera accordé dans {seconds} s.",
+            "accept": "Accepter",
+            "refuse": "Refuser",
+            "active": "{dm} joue à votre place.",
+            "read_only": "Votre écran est en lecture seule ; vous pouvez reprendre la main à tout moment.",
+            "take_back": "Reprendre la main",
+            "journal": "Journal",
+            "roll_as": "Lancer pour :",
+            "roll_as_me": "moi (MJ)",
+            "notify": {
+                "accepted": "{player} a accepté que vous jouiez à sa place",
+                "auto_granted": "Contrôle de {player} accordé automatiquement (pas de réponse sous 30 secondes)",
+                "refused": "{player} a refusé que vous jouiez à sa place",
+                "taken_back": "{player} a repris la main"
+            },
+            "menu": {
+                "title": "Prise de contrôle",
+                "play_title": "Jouer en tant que {player} (avec son accord, ou sans réponse sous 30 secondes)",
+                "pending_title": "Annuler la demande à {player}",
+                "give_back_title": "Rendre la main à {player}",
+                "view_title": "Voir comme {player} (le joueur en est averti)"
+            }
         }
     }
 }

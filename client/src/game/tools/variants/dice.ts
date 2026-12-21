@@ -8,6 +8,7 @@ import type { LocalId } from "../../../core/id";
 import { randomInterval } from "../../../core/utils";
 import { i18n } from "../../../i18n";
 import { toRollMeta, type DiceRollMeta } from "../../../senechal/dice/types";
+import { takeoverState } from "../../../senechal/takeover/state";
 import { ToolName } from "../../models/tools";
 import type { ITool, ToolPermission } from "../../models/tools";
 import { convertVariables, getDisplayExpression } from "../../systems/customData/utils";
@@ -148,6 +149,8 @@ class DiceTool extends Tool implements ITool {
             shareWith,
             targets,
             manual: options.manual ?? null,
+            // Sénéchal (C3) : le MJ lance au nom du joueur dont il a pris le contrôle
+            asPlayer: takeoverState.rollAs ?? null,
         });
         if (response.result === undefined || response.result === null) {
             throw new DiceMathError(response.error ?? i18n.global.t("senechal.dice.server_error"));

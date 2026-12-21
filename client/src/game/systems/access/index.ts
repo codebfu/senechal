@@ -6,6 +6,7 @@ import { filter, guard } from "../../../core/iter";
 import type { Sync } from "../../../core/models/types";
 import { clearExcept, registerSystem } from "../../../core/systems";
 import type { ShapeSystem, SystemClearReason, SystemInformMode } from "../../../core/systems/models";
+import { viewAsPlayer } from "../../../senechal/takeover/state";
 import { coreStore } from "../../../store/core";
 import { getGlobalId, getShape, isPlaced } from "../../id";
 import { floorSystem } from "../floors";
@@ -160,6 +161,12 @@ class AccessSystem implements ShapeSystem<AccessMap | undefined> {
         if (accessMap === undefined) return false;
 
         if (gameState.isDmOrFake.value) {
+            // Sénéchal (C3) : « voir comme » un joueur précis, avec ses accès à lui
+            const viewAs = viewAsPlayer();
+            if (gameState.raw.isFakePlayer && viewAs !== undefined) {
+                if ((accessMap.get(DEFAULT_ACCESS_SYMBOL) ?? DEFAULT_ACCESS)[access]) return true;
+                return accessMap.get(viewAs)?.[access] ?? false;
+            }
             return accessMap.values().some((a) => a[access]);
         }
 
@@ -350,6 +357,13 @@ class AccessSystem implements ShapeSystem<AccessMap | undefined> {
         // the token itself might need re-rendering (e.g. invisible)
         getShape(id)?.invalidate(true);
         floorSystem.invalidateLightAllFloors();
+    }
+
+    // Sénéchal (C3) : recalcule les tokens possédés, en entrant dans « voir comme » un joueur ou en en sortant
+    refreshOwnedStates(): void {
+        for (const al of ACCESS_LEVELS) $.activeTokenFilters.delete(al);
+        for (const id of mutable.access.keys()) this._updateOwnedState(id);
+        floorSystem.invalidateAllFloors();
     }
 
     addOwnedToken(token: LocalId, access: AccessLevel): void {

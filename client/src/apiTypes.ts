@@ -616,6 +616,7 @@ export interface DiceRollRequest {
   shareWith: "all" | "dm" | "none" | "players";
   targets?: string[];
   manual?: number[][] | null;
+  asPlayer?: string | null;
 }
 export interface DiceRollResponse {
   result?: DiceRollResult | null;
@@ -1071,4 +1072,40 @@ export interface ApiVariantWithoutId {
   assetId: AssetId;
   width: number;
   height: number;
+}
+// Sénéchal (C3) : prise de contrôle d'un joueur par le MJ (server/src/senechal/schemas.py)
+export interface TakeoverInfo {
+  id: number;
+  dm: string;
+  player: string;
+  status: "pending" | "active";
+  deadline: string;
+  autoGranted: boolean;
+}
+export interface TakeoverActionInfo {
+  id: number;
+  takeover: number;
+  timestamp: string;
+  description: string;
+}
+export interface TakeoverSnapshot {
+  takeovers: TakeoverInfo[];
+  journal: TakeoverActionInfo[];
+  viewedBy: string[];
+}
+export interface TakeoverRequest {
+  player: string;
+}
+export interface TakeoverAnswer {
+  id: number;
+  accept: boolean;
+}
+export interface TakeoverEnd {
+  id: number;
+}
+export interface TakeoverResponse {
+  error?: string | null;
+}
+export interface ViewAsSet {
+  player?: string | null;
 }

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Sénéchal : options de l'outil de dés ajoutées à PlanarAlly
 // - choix des joueurs qui voient le jet (C5) ;
-// - jets manuels avec de vrais dés, et saisie de leurs valeurs.
+// - jets manuels avec de vrais dés, et saisie de leurs valeurs ;
+// - pour le MJ qui joue à la place d'un joueur, au nom de qui lancer (C3).
 import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useToast } from "vue-toastification";
@@ -11,6 +12,8 @@ import { diceState } from "../../game/systems/dice/state";
 import { playerState } from "../../game/systems/players/state";
 import { roomState } from "../../game/systems/room/state";
 import { coreStore } from "../../store/core";
+import { playersIControl } from "../takeover";
+import { takeoverState } from "../takeover/state";
 
 import { cancelManualRoll, submitManualRoll } from "./manual";
 
@@ -31,6 +34,13 @@ function toggleTarget(name: string): void {
     if (index >= 0) targets.splice(index, 1);
     else targets.push(name);
 }
+
+const rollAs = computed({
+    get: () => takeoverState.rollAs ?? "",
+    set: (value: string) => {
+        takeoverState.rollAs = value === "" ? undefined : value;
+    },
+});
 
 const manualMode = computed({
     get: () => diceState.reactive.manualMode,
@@ -81,6 +91,13 @@ async function submit(): Promise<void> {
 
 <template>
     <div class="senechal-dice-options">
+        <label v-if="playersIControl.length > 0" class="roll-as">
+            {{ t("senechal.takeover.roll_as") }}
+            <select id="senechal-roll-as" v-model="rollAs">
+                <option value="">{{ t("senechal.takeover.roll_as_me") }}</option>
+                <option v-for="player of playersIControl" :key="player" :value="player">{{ player }}</option>
+            </select>
+        </label>
         <div v-if="diceState.reactive.shareResult === 'players'" class="targets">
             <label>{{ t("senechal.dice.targets_label") }}</label>
             <div v-if="otherPlayers.length === 0" class="empty">{{ t("senechal.dice.no_other_players") }}</div>
