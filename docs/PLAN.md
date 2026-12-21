@@ -265,7 +265,7 @@ Chaque import produit un **rapport** qui liste chaque élément et son traitemen
 | *Glas*, *Tentacules de Hadar* | Hors SRD → sorts « à compléter » |
 | +2 CHA / +1 SAG donnés par l'historique | Importés (règle 2024) |
 | Don *Initié à la magie* (don d'origine de l'Acolyte) | Importé (SRD) |
-| *Pacte de la lame* au niveau 1 (manifestation occulte) | Importé : valide dès le niveau 1 en 2024 (présence dans le SRD à confirmer au lot 2) |
+| *Pacte de la lame* au niveau 1 (manifestation occulte) | Importé (SRD) : valide dès le niveau 1 en 2024 |
 | Compétences, langues, alignement (identifiants numériques) | Résolus grâce à la table de correspondance |
 
 ## 7. Architecture
@@ -396,6 +396,7 @@ Tout est livré ensemble en v1 ; les lots définissent l'ordre de construction e
 |---|---|---|
 | 0 | Réalisé le 21/12/2026, publié sur GitHub (`codebfu/senechal`) | Dépendances à jour (section 8) ; 101 tests client, lint, types, formatage et build OK ; serveur Python 3.15 OK (Ruff, test de fumée HTTP) ; mod `senechal.bonjour` chargé dans une vraie partie (test Playwright) ; CI GitHub Actions et Dependabot écrits |
 | 1 (en cours) | C1, C2, C5, C7 (dés), C4 (noms), C8 (connexion), C3 (prise de contrôle) et C6 (squelette de la page téléphone) faits le 21/12/2026, non publiés | Dés tirés par le serveur et visibles selon le partage (tous, MJ, joueurs choisis, pour soi) ; jets manuels marqués, interdits si le MJ le décide ; animation 3D qui tombe sur les faces du serveur ; historique rechargé depuis le serveur ; noms de tokens envoyés aux seuls propriétaires et au MJ, nom imposé par le MJ ; 5 échecs de connexion en 15 minutes bloquent l'adresse IP et le compte ; prise de contrôle avec accord ou accord automatique au bout de 30 secondes, joueur en lecture seule avec journal et « Reprendre la main », jets du MJ au nom du joueur, « voir comme » signalé au joueur ; page téléphone ouverte automatiquement sur téléphone (choix du token, dés, derniers jets, réponse au MJ). 113 tests client, 40 tests serveur, 18 tests Playwright. À publier après accord |
+| 2 | Réalisé le 22/12/2026 | `packages/srd-data` : texte français extrait du PDF officiel et rapproché de 5e-database par les valeurs de jeu (339 sorts, 341 créatures, 277 objets magiques, 182 pièces d'équipement, 12 classes, 12 sous-classes, 232 aptitudes, 9 espèces, 4 historiques, 17 dons, 15 états, chapitres de règles) ; écarts restants listés dans `data/report.json`. `packages/rules-5e` : effets et modificateurs, 15 états et épuisement, fiche dérivée, emplacements (classe unique, multiclassage, pacte), dégâts et défenses, jets contre la mort, concentration, attaques d'arme, repos 2024, budget de rencontre ; testé contre les tables du SRD (emplacements de chaque classe à chaque niveau, PX de chaque créature). Mod `senechal.srd-2024` : compendium en français (1 647 entrées), paquet `.pam` via `scripts/paquets_mods.py`. 60 tests unitaires, test Playwright du compendium. Le détail des valeurs dérivées (« CA 15 = 11 cuir + 2 Dex + 2 bouclier ») arrive avec la fiche au lot 3 |
 | 6 (en partie) | Déploiement anticipé le 21/12/2026 | PlanarAlly en ligne sur https://senechal.codebfu.fr, sans la couche 5e (lots 1 à 5) ; inscriptions fermées, compte `admin` unique ; sauvegardes automatiques et fail2ban restent à faire |
 
 ## 12. Stratégie de tests
