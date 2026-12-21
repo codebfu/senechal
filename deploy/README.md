@@ -58,6 +58,12 @@ Le script :
 3. Créer les comptes des joueurs et du MJ depuis `https://senechal.codebfu.fr/admin/users` (« Add User ») : l'interface affiche un mot de passe aléatoire à transmettre à chacun, qui le change ensuite dans ses paramètres.
 4. Une fois `/root/senechal-admin.txt` inutile, le supprimer.
 
+Pour avoir plusieurs administrateurs, donner une liste de comptes dans `/var/lib/senechal/data/config.toml` (relu à chaud, les noms respectent la casse) :
+
+```toml
+admin_user = ["admin", "autre"]
+```
+
 Les inscriptions libres restent fermées (`allow_signups = false`). Pour réinitialiser un mot de passe : bouton « Reset » de la page d'administration, ou en ligne de commande :
 
 ```sh

@@ -38,6 +38,15 @@ Il sert à garder les fusions avec PlanarAlly prévisibles : chaque modification
 
 Aucune modification du code source de PlanarAlly pour l'instant. Les modifications du cœur prévues (C1 à C8, voir `docs/PLAN.md` section 3.4) seront listées ici au fur et à mesure.
 
+## Plusieurs administrateurs
+
+`admin_user` (section `[general]` de `config.toml`) accepte un nom ou une liste de noms. Tous ont les mêmes droits ; ils peuvent créer des comptes même quand `allow_signups = false`.
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `server/src/config/types.py` | `admin_user` accepte une liste ; méthode `GeneralConfig.is_admin` | Garder notre version |
+| `server/src/api/socket/admin/__init__.py`, `server/src/api/socket/dashboard/__init__.py` | Contrôle par `is_admin` au lieu d'une comparaison directe | Garder l'appel à `is_admin` |
+
 ## Workflows GitHub hérités
 
 Les workflows de PlanarAlly (`pull_request.yaml`, `docker.yml`, `codeql-analysis.yml`) sont **conservés dans le dépôt mais désactivés sur GitHub** (`gh workflow disable`). Ils publient l'image Docker de PlanarAlly ou font doublon avec `ci.yml`. Ne pas les supprimer : cela créerait des conflits à chaque fusion.

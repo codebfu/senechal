@@ -14,7 +14,7 @@ async def dashboard_connect(sid: str, environ):
         config = cfg()
         if config.general.enable_export:
             await sio.emit("Export.Enabled", True, to=sid, namespace=DASHBOARD_NS)
-        if config.general.admin_user == user.name:
+        if config.general.is_admin(user.name):
             await sio.emit("Admin.Enabled", True, to=sid, namespace=DASHBOARD_NS)
 
 

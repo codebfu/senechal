@@ -8,7 +8,7 @@
 client_url = "https://senechal.codebfu.fr"
 # Pas d'inscription libre : l'administrateur crée les comptes depuis /admin/users.
 allow_signups = false
-# Compte qui a accès à l'administration
+# Compte qui a accès à l'administration, ou liste de comptes : admin_user = ["admin", "autre"]
 admin_user = "admin"
 
 [webserver]
