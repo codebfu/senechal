@@ -407,7 +407,8 @@ export type DiceSimplification =
 // The math library behind dice simplification is still loading
 export type PendingDiceSimplification = { kind: "pending" };
 
-export type DiceShareWith = "all" | "dm" | "none";
+// Sénéchal (C5) : "players" partage le jet avec les joueurs listés dans `targets`.
+export type DiceShareWith = "all" | "dm" | "none" | "players";
 
 export interface DiceRollOptions {
   // Shape that unqualified references resolve against, defaults to the focused shape like the dice tool
@@ -416,6 +417,9 @@ export interface DiceRollOptions {
   label?: string;
   // Defaults to the player's current dice tool setting
   shareWith?: DiceShareWith;
+  // Sénéchal (C5) : noms des joueurs destinataires quand shareWith vaut "players".
+  // Par défaut, la sélection courante de l'outil de dés.
+  targets?: string[];
   // Defaults to the player's current dice tool setting, falls back to 2D if 3D dice can't be loaded
   use3d?: boolean;
   // Don't show a toast when the roll fails, the promise still rejects

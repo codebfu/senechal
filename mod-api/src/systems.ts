@@ -694,7 +694,7 @@ export interface ModSystemsState {
     NonReactiveState<{ data: Map<LocalId, UiShapeCustomData[]> }>;
   dice: ReactiveState<{
     dice3d: "off" | "on" | "box";
-    shareResult: "all" | "dm" | "none";
+    shareResult: "all" | "dm" | "none" | "players";
   }>;
   floors: ReactiveState<{
     floors: Floor[];
