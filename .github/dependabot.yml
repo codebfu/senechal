@@ -1,0 +1,40 @@
+# Mises à jour automatiques des dépendances (propositions de pull requests hebdomadaires).
+# Les versions majeures connues comme incompatibles sont ignorées : voir docs/core-changes.md.
+version: 2
+updates:
+    - package-ecosystem: npm
+      directories: ["/client", "/mod-api", "/mods", "/e2e"]
+      schedule:
+          interval: weekly
+      groups:
+          npm-mineures:
+              update-types: [minor, patch]
+      ignore:
+          # vue-tsc ne fonctionne pas avec TypeScript 7 (plus d'API JavaScript).
+          - dependency-name: typescript
+            update-types: [version-update:semver-major]
+          # Vite 8 n'accepte que sass-embedded 1.x (dépendance pair).
+          - dependency-name: sass-embedded
+            update-types: [version-update:semver-major]
+
+    - package-ecosystem: uv
+      directory: /server
+      schedule:
+          interval: weekly
+      groups:
+          python-mineures:
+              update-types: [minor, patch]
+      ignore:
+          # peewee 4 supprime SqliteExtDatabase, utilisé par le cœur de PlanarAlly.
+          - dependency-name: peewee
+            update-types: [version-update:semver-major]
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+
+    - package-ecosystem: docker
+      directory: /
+      schedule:
+          interval: weekly
