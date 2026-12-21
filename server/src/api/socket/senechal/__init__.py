@@ -1,0 +1,3 @@
+"""Évènements Socket.IO propres à Sénéchal (chargés par load_socket_commands)."""
+
+from . import room  # noqa: F401

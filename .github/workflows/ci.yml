@@ -50,7 +50,7 @@ jobs:
               run: npm run build:ci
 
     server:
-        name: Serveur (format, lint)
+        name: Serveur (format, lint, tests)
         runs-on: ubuntu-latest
         defaults:
             run:
@@ -67,6 +67,9 @@ jobs:
             - name: Lint
               if: ${{ !cancelled() }}
               run: uv run ruff check src
+            - name: Tests
+              if: ${{ !cancelled() }}
+              run: uv run pytest
 
     mods:
         name: Mods (types, build)

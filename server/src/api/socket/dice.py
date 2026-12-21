@@ -1,24 +1,91 @@
+# Sénéchal (C1) : les dés sont tirés par le serveur.
+# Ce fichier remplace le relais de PlanarAlly, qui diffusait tel quel le résultat calculé par le navigateur
+# (« Dice.Roll.Result » envoyé par le client) : un joueur pouvait donc le falsifier.
+import json
 from typing import Any
+
+from pydantic import ValidationError
 
 from ... import auth
 from ...api.socket.constants import GAME_NS
 from ...app import app, sio
 from ...db.models.player_room import PlayerRoom
+from ...logs import logger
 from ...models.role import Role
+from ...senechal import dice as dx
+from ...senechal.models import SenechalDiceRoll, SenechalRoomSettings
+from ...senechal.rolls import to_api, visible_to
 from ...state.game import game_state
 from ..helpers import _send_game
-from ..models.dice.roll import DiceRollResult
+from ..models.dice.roll import DiceHistory, DiceRollRequest, DiceRollResponse
+
+# Nombre de jets renvoyés à l'ouverture de la partie, et nombre maximal de jets parcourus pour les trouver
+HISTORY_SIZE = 100
+HISTORY_SCAN = 1000
 
 
-@sio.on("Dice.Roll.Result", namespace=GAME_NS)
+def _error(message: str) -> dict[str, Any]:
+    return DiceRollResponse(error=message).model_dump()
+
+
+@sio.on("Dice.Roll", namespace=GAME_NS)
 @auth.login_required(app, sio, "game")
-async def on_dice_roll(sid: str, raw_data: Any):
-    roll_info = DiceRollResult(**raw_data)
-
+async def roll_dice(sid: str, raw_data: Any):
     pr: PlayerRoom = game_state.get(sid)
-    for p_sid, p_pr in game_state.get_t(room=pr.room):
-        if p_sid != sid and roll_info.shareWith != "none":
-            if roll_info.shareWith == "dm" and p_pr.role != Role.DM:
-                continue
 
-            await _send_game("Dice.Roll.Result", roll_info, room=p_sid)
+    try:
+        request = DiceRollRequest(**raw_data)
+    except (TypeError, ValidationError):
+        logger.warning(f"{pr.player.name} sent an invalid dice roll request")
+        return _error("Demande de jet invalide")
+
+    if not pr.room.enable_dice:
+        return _error("Les dés sont désactivés dans cette campagne")
+    if request.manual is not None and not SenechalRoomSettings.for_room(pr.room).manual_dice:
+        return _error("Le MJ a désactivé les jets manuels")
+
+    try:
+        result = dx.roll(request.expression, request.manual)
+    except dx.DiceError as error:
+        return _error(str(error))
+
+    record = SenechalDiceRoll.create(
+        room=pr.room,
+        rolled_by=pr.player,
+        by_dm=pr.role == Role.DM,
+        player=pr.player.name,
+        input=request.input,
+        expression=request.expression,
+        share_with=request.shareWith,
+        targets=json.dumps(request.targets if request.shareWith == "players" else []),
+        manual=request.manual is not None,
+        result=json.dumps(result),
+    )
+    roll = to_api(record)
+
+    for p_sid, p_pr in game_state.get_t(room=pr.room):
+        if p_sid != sid and visible_to(record, p_pr):
+            await _send_game("Dice.Roll.Result", roll, room=p_sid)
+
+    return DiceRollResponse(result=roll).model_dump()
+
+
+@sio.on("Dice.History", namespace=GAME_NS)
+@auth.login_required(app, sio, "game")
+async def get_dice_history(sid: str, _data: Any = None):
+    pr: PlayerRoom = game_state.get(sid)
+
+    query = (
+        SenechalDiceRoll.select()
+        .where(SenechalDiceRoll.room == pr.room)
+        .order_by(SenechalDiceRoll.id.desc())
+        .limit(HISTORY_SCAN)
+    )
+    rolls = []
+    for record in query:
+        if visible_to(record, pr):
+            rolls.append(to_api(record))
+            if len(rolls) >= HISTORY_SIZE:
+                break
+    rolls.reverse()
+    return DiceHistory(rolls=rolls).model_dump()

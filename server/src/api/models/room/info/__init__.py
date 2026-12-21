@@ -7,6 +7,8 @@ from .player import *
 class RoomFeatures(BaseModel):
     chat: bool
     dice: bool
+    # Sénéchal : saisie des résultats de vrais dés autorisée
+    manualDice: bool = True
 
 
 class RoomInfoSet(BaseModel):

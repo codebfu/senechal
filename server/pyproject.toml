@@ -23,7 +23,16 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pydantic-to-typescript==2.0.0", "ruff==0.17.8"]
+dev = [
+    "pydantic-to-typescript==2.0.0",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+]
+
+# Sénéchal : tests serveur
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 120

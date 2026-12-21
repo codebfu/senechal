@@ -19,6 +19,7 @@ def load_socket_commands():
         note,  # noqa: F401
         player,  # noqa: F401
         room,  # noqa: F401
+        senechal,  # noqa: F401  (Sénéchal)
         shape,  # noqa: F401
         user,  # noqa: F401
     )

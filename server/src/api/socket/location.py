@@ -26,6 +26,7 @@ from ...logs import logger
 from ...models.access import has_ownership
 from ...models.role import Role
 from ...mods.dev import load_dev_mods
+from ...senechal.models import SenechalRoomSettings
 from ...state.game import game_state
 from ...transform.to_api.asset import transform_asset_entry
 from ...transform.to_api.floor import transform_floor
@@ -117,7 +118,12 @@ async def load_location(sid: str, location: Location, *, complete=False):
                 invitationCode=str(pr.room.invitation_code),
                 isLocked=pr.room.is_locked,
                 clientUrl=cfg().general.client_url or "",
-                features=RoomFeatures(chat=pr.room.enable_chat, dice=pr.room.enable_dice),
+                features=RoomFeatures(
+                    chat=pr.room.enable_chat,
+                    dice=pr.room.enable_dice,
+                    # Sénéchal : jets manuels
+                    manualDice=SenechalRoomSettings.for_room(pr.room).manual_dice,
+                ),
                 mods=mods,
             ),
             room=sid,
