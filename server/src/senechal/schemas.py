@@ -52,3 +52,19 @@ class TakeoverResponse(BaseModel):
 class ViewAsSet(BaseModel):
     # Joueur dont le MJ prend la vue, ou None pour arrêter
     player: str | None = Field(default=None, max_length=200)
+
+
+class PhoneToken(BaseModel):
+    uuid: str
+    name: str
+    # Carte où se trouve le token
+    location: str
+
+
+class PhoneInfo(BaseModel):
+    """Ce que la page téléphone affiche, sans charger la carte."""
+
+    room: str
+    diceEnabled: bool
+    isDm: bool
+    tokens: list[PhoneToken]
