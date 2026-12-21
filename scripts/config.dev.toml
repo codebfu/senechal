@@ -1,0 +1,7 @@
+# Configuration du serveur pour le développement et les tests de bout en bout.
+# Copiée dans server/data/config.toml par scripts/prepare-dev.sh si ce fichier n'existe pas encore.
+
+[mods]
+# Mods non empaquetés chargés depuis le dépôt (chemin relatif au dossier server/).
+# Ne jamais utiliser en production.
+dev_directories = ["../mods"]
