@@ -176,7 +176,8 @@ export interface Origin {
     id: string;
     name: Text;
     data: Record<string, unknown>;
-    description: { fr: string[] | null };
+    /** Absent pour les traits et lignages : leur texte français fait partie de la description de l'espèce. */
+    description?: { fr: string[] | null };
 }
 
 export interface Condition {
