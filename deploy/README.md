@@ -70,6 +70,18 @@ Les inscriptions libres restent fermées (`allow_signups = false`). Pour réinit
 docker exec -it senechal uv run planarally.py reset <utilisateur>
 ```
 
+## Installer les mods Sénéchal
+
+En production, les mods ne sont pas lus depuis le dépôt : chacun s'installe sous forme de paquet `.pam`.
+
+1. Sur un poste de développement : `cd mods && npm ci && npm run build`, puis `python scripts/paquets_mods.py`
+   (les paquets sont écrits dans `.cache/pam/`).
+2. Dans la partie, en MJ : « Paramètres MJ » → « Mods » → choisir le fichier `.pam`, l'envoyer, puis cocher le mod
+   pour l'activer dans la campagne.
+
+`senechal.srd-2024` ajoute le compendium du SRD 5.2.1 en français (menu « Compendium »). `senechal.bonjour` ne sert
+qu'aux tests : inutile de l'installer.
+
 ## Mise à jour
 
 ```sh
