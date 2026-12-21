@@ -1109,3 +1109,15 @@ export interface TakeoverResponse {
 export interface ViewAsSet {
   player?: string | null;
 }
+// Sénéchal (C6) : page téléphone
+export interface PhoneToken {
+  uuid: string;
+  name: string;
+  location: string;
+}
+export interface PhoneInfo {
+  room: string;
+  diceEnabled: boolean;
+  isDm: boolean;
+  tokens: PhoneToken[];
+}

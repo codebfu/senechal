@@ -60,6 +60,28 @@
                 "give_back_title": "Rendre la main à {player}",
                 "view_title": "Voir comme {player} (le joueur en est averti)"
             }
+        },
+        "phone": {
+            "phone_page": "Page téléphone",
+            "full_view": "Vue normale",
+            "offline": "hors ligne",
+            "character": "Personnage",
+            "no_character": "— Choisir un token —",
+            "unnamed": "sans nom",
+            "no_token": "Aucun token ne vous appartient dans cette campagne.",
+            "dice_disabled": "Les dés sont désactivés par le MJ.",
+            "advantage": "Avantage",
+            "disadvantage": "Désavantage",
+            "expression": "ex. 2d6+3",
+            "clear": "Effacer",
+            "roll": "Lancer",
+            "history": "Derniers jets",
+            "share": {
+                "all": "Tous",
+                "dm": "MJ",
+                "none": "Moi seul",
+                "players": "Joueurs choisis"
+            }
         }
     }
 }

@@ -1,0 +1,146 @@
+import type { Part, RollResult } from "@planarally/dice/core";
+import { reactive } from "vue";
+
+import type {
+    DiceHistory,
+    DiceRollRequest,
+    DiceRollResponse,
+    DiceRollResult,
+    PhoneInfo,
+    TakeoverInfo,
+    TakeoverResponse,
+    TakeoverSnapshot,
+} from "../../apiTypes";
+import { createNewManager } from "../../core/socket";
+
+// Sénéchal (C6) : connexion de la page téléphone à la partie. Elle utilise le même espace Socket.IO que la partie,
+// mais avec sa propre connexion et ses seuls évènements ; elle ne demande pas la carte (`Location.Load`).
+
+export interface PhoneRoll {
+    id: number;
+    player: string;
+    rolledBy: string;
+    input: string;
+    total: string;
+    details: string;
+    shareWith: DiceRollResult["shareWith"];
+    manual: boolean;
+}
+
+export const phoneState = reactive({
+    connected: false,
+    roomName: "",
+    diceEnabled: true,
+    isDm: false,
+    rolls: [] as PhoneRoll[],
+    tokens: [] as PhoneInfo["tokens"],
+    takeovers: [] as TakeoverInfo[],
+    viewedBy: [] as string[],
+});
+
+const socket = createNewManager().socket("/planarally");
+let username = "";
+
+function toPhoneRoll(data: DiceRollResult): PhoneRoll {
+    const roll = JSON.parse(data.roll) as RollResult<Part>;
+    const details = roll.parts
+        .map((part) => part.shortResult)
+        .filter((text) => text !== "")
+        .join(" ");
+    return {
+        id: data.id,
+        player: data.player,
+        rolledBy: data.rolledBy,
+        input: data.input ?? "",
+        total: roll.result,
+        details,
+        shareWith: data.shareWith,
+        manual: data.manual ?? false,
+    };
+}
+
+function addRoll(data: DiceRollResult): void {
+    if (phoneState.rolls.some((roll) => roll.id === data.id)) return;
+    phoneState.rolls.unshift(toPhoneRoll(data));
+    phoneState.rolls.splice(50);
+}
+
+// À la connexion (et à la reconnexion) : campagne, tokens, historique des dés et prises de contrôle
+socket.on("connect", async () => {
+    phoneState.connected = true;
+    try {
+        const [info, history, snapshot] = await Promise.all([
+            socket.emitWithAck("Senechal.Phone.Info") as Promise<PhoneInfo>,
+            socket.emitWithAck("Dice.History") as Promise<DiceHistory>,
+            socket.emitWithAck("Senechal.Takeover.Get") as Promise<TakeoverSnapshot>,
+        ]);
+        phoneState.roomName = info.room;
+        phoneState.diceEnabled = info.diceEnabled;
+        phoneState.isDm = info.isDm;
+        phoneState.tokens = info.tokens;
+        phoneState.rolls = history.rolls.map(toPhoneRoll).toReversed();
+        phoneState.takeovers = snapshot.takeovers;
+        phoneState.viewedBy = snapshot.viewedBy;
+    } catch (error) {
+        console.error("Could not load the phone page", error);
+    }
+});
+
+socket.on("disconnect", () => {
+    phoneState.connected = false;
+});
+
+socket.on("Room.Features.Dice.Set", (enabled: boolean) => {
+    phoneState.diceEnabled = enabled;
+});
+
+socket.on("Dice.Roll.Result", addRoll);
+
+socket.on("Senechal.Takeover.State", (takeovers: TakeoverInfo[]) => {
+    const before = new Set(phoneState.takeovers.map((takeover) => takeover.id));
+    phoneState.takeovers = takeovers;
+    // Une nouvelle demande du MJ fait vibrer le téléphone
+    if (takeovers.some((takeover) => takeover.player === username && !before.has(takeover.id))) {
+        navigator.vibrate?.([200, 100, 200]);
+    }
+});
+
+socket.on("Senechal.ViewAs.State", (viewers: string[]) => {
+    phoneState.viewedBy = viewers;
+});
+
+export function connectPhone(creator: string, room: string, user: string): void {
+    username = user;
+    socket.io.opts.query = { user: creator, room };
+    socket.connect();
+}
+
+export function disconnectPhone(): void {
+    socket.disconnect();
+    phoneState.rolls = [];
+    phoneState.tokens = [];
+    phoneState.takeovers = [];
+    phoneState.viewedBy = [];
+}
+
+export async function rollOnPhone(request: DiceRollRequest): Promise<PhoneRoll> {
+    const response = (await socket.emitWithAck("Dice.Roll", request)) as DiceRollResponse;
+    if (response.result === undefined || response.result === null) {
+        throw new Error(response.error ?? "Le serveur n'a pas pu lancer les dés");
+    }
+    addRoll(response.result);
+    return phoneState.rolls[0]!;
+}
+
+async function emitTakeover(event: string, data: object): Promise<void> {
+    const response = (await socket.emitWithAck(event, data)) as TakeoverResponse;
+    if (response.error !== undefined && response.error !== null) throw new Error(response.error);
+}
+
+export async function answerOnPhone(id: number, accept: boolean): Promise<void> {
+    await emitTakeover("Senechal.Takeover.Answer", { id, accept });
+}
+
+export async function takeBackOnPhone(id: number): Promise<void> {
+    await emitTakeover("Senechal.Takeover.End", { id });
+}

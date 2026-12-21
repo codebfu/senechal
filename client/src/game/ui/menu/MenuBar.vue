@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 
 import type { LocalId } from "../../../core/id";
+import { setPrefersFullView } from "../../../senechal/phone/device";
 import TakeoverMenu from "../../../senechal/takeover/TakeoverMenu.vue";
 import { coreStore } from "../../../store/core";
 import { clearGame } from "../../clear";
@@ -77,6 +78,13 @@ function jumpToClient(client: ClientId): void {
     setCenterPosition(location);
 }
 
+// Sénéchal (C6) : passer sur la page téléphone (elle redevient la vue par défaut sur téléphone)
+async function phonePage(): Promise<void> {
+    setPrefersFullView(false);
+    clearGame("leaving");
+    await router.push({ name: "phone", params: router.currentRoute.value.params });
+}
+
 const openDmSettings = (): void => uiSystem.showDmSettings(!uiState.raw.showDmSettings);
 const openClientSettings = (): void => uiSystem.showClientSettings(!uiState.raw.showClientSettings);
 </script>
@@ -141,6 +149,10 @@ const openClientSettings = (): void => uiSystem.showClientSettings(!uiState.raw.
                     </div>
                 </div>
             </div>
+            <!-- Sénéchal (C6) : page téléphone -->
+            <button id="menu-phone-page" class="menu-accordion" @click="phonePage">
+                {{ t("senechal.phone.phone_page") }}
+            </button>
             <!-- CLIENT SETTINGS -->
             <button class="menu-accordion" @click="openClientSettings">
                 {{ t("game.ui.menu.MenuBar.client_settings") }}

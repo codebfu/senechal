@@ -4,6 +4,7 @@ import type { RouteRecordRaw } from "vue-router";
 import { AdminSection } from "../admin/types";
 import { Logout } from "../auth/logout";
 import Invitation from "../invitation";
+import { phoneRedirect } from "../senechal/phone/device";
 
 import { router } from ".";
 
@@ -25,6 +26,8 @@ const ImportGame = () => import("../dashboard/games/ImportGame.vue");
 const ExportGame = () => import("../dashboard/games/ExportGame.vue");
 // Main game
 const Game = () => import("../game/Game.vue");
+// Sénéchal (C6) : page téléphone
+const PhonePage = () => import("../senechal/phone/PhonePage.vue");
 
 const routes: RouteRecordRaw[] = [
     {
@@ -155,6 +158,16 @@ const routes: RouteRecordRaw[] = [
         path: "/game/:creator/:room",
         component: Game,
         name: "game",
+        meta: {
+            auth: true,
+        },
+        // Sénéchal (C6) : sur téléphone, la page téléphone, sauf si le joueur a choisi la vue normale
+        beforeEnter: phoneRedirect,
+    },
+    {
+        path: "/telephone/:creator/:room",
+        component: PhonePage,
+        name: "phone",
         meta: {
             auth: true,
         },
