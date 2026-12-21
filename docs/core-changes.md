@@ -95,6 +95,28 @@ le serveur refuse leurs modifications et leur renvoie la valeur en vigueur. Les 
 
 Les tables Sénéchal ne font pas partie de l'export de campagne de PlanarAlly (`.pac`) : un export puis un import perd l'historique des dés, le réglage des jets manuels et les noms imposés.
 
+### Lot 1 — prise de contrôle d'un joueur par le MJ (C3)
+
+« Jouer en tant que » : le MJ demande le contrôle d'un joueur (menu « Prise de contrôle ») ; le joueur accepte ou refuse, et sans réponse au bout de 30 secondes,
+même hors ligne, le contrôle est accordé (minuterie du serveur, et vérification à chaque lecture de l'état). Pendant la prise de contrôle, l'écran du joueur est en
+lecture seule (calque qui intercepte souris et clavier) avec le journal des actions du MJ et un bouton « Reprendre la main » ; le serveur refuse ses jets de dés.
+Le MJ lance les dés au nom du joueur (`asPlayer` de `Dice.Roll`, choix « Lancer pour » de l'outil de dés) ; ses jets et ses déplacements des tokens du joueur
+sont notés au journal. Tous les participants voient quels joueurs sont contrôlés. Les tables sont `senechal_takeover` et `senechal_takeover_action`
+(`server/src/senechal/takeover.py`, `server/src/api/socket/senechal/takeover.py`, `client/src/senechal/takeover/`).
+
+« Voir comme » : accès direct, sans accord, mais le joueur voit « X voit votre écran ». Le MJ passe en mode faux joueur de PlanarAlly, avec les accès du seul
+joueur choisi (vision, tokens possédés). Le serveur oublie « voir comme » quand le MJ se déconnecte. Les notes privées du joueur ne sont pas encore filtrées
+en « voir comme » : le MJ continue de voir les notes auxquelles il a accès (à reprendre avec les fiches, lot 2).
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `server/src/api/models/dice/roll.py`, `server/src/api/socket/dice.py` | Champ `asPlayer` ; jet au nom du joueur contrôlé et journal ; refus des jets d'un joueur contrôlé | Garder nos blocs |
+| `server/src/api/socket/shape/__init__.py` | `update_shape_positions` note au journal les déplacements faits par le MJ | Garder l'appel à `log_dm_moves` |
+| `server/src/api/socket/connection.py` | La déconnexion arrête « voir comme » | Garder l'appel à `forget_view_as` |
+| `client/src/game/systems/access/index.ts` | `_hasAccessTo` avec les accès du joueur regardé ; `refreshOwnedStates()` | Garder nos blocs |
+| `client/src/game/tools/variants/dice.ts` | Envoie `asPlayer` | Garder la ligne |
+| `client/src/game/Game.vue`, `client/src/game/ui/menu/MenuBar.vue` | Montent `TakeoverLayer` (hors de `#ui`) et `TakeoverMenu` | Garder nos lignes |
+
 ### Lot 1 — limitation des tentatives de connexion (C8)
 
 Après 5 échecs en 15 minutes, la connexion est refusée (HTTP 429, en-tête `Retry-After`) pour le reste de la fenêtre, depuis la même adresse IP et pour le même compte, même avec le bon mot de passe.
