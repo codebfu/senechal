@@ -136,7 +136,13 @@ class GeneralConfig(ConfigModel):
     # If disabled, users will not be able to export campaigns
     enable_export: bool = True
     # The User identifier that has access to administrative functions
-    admin_user: str | None = None
+    # Sénéchal : un seul nom, ou une liste de noms pour avoir plusieurs administrateurs
+    admin_user: str | list[str] | None = None
+
+    def is_admin(self, username: str) -> bool:
+        if isinstance(self.admin_user, list):
+            return username in self.admin_user
+        return username == self.admin_user
 
 
 class MailConfig(ConfigModel):

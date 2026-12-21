@@ -16,7 +16,7 @@ from ....state.admin import admin_state
 
 
 def is_admin(user: User) -> bool:
-    return user.name == cfg().general.admin_user
+    return cfg().general.is_admin(user.name)
 
 
 @sio.on("connect", namespace=ADMIN_NS)
