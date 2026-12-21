@@ -19,9 +19,24 @@ describe("contenu du SRD 5.2.1", () => {
     });
 
     it("a un nom français pour chaque entrée", () => {
-        for (const kind of ["spells", "classes", "subclasses", "features", "feats", "species", "backgrounds", "conditions", "equipment"] as const) {
-            const missing = (srd[kind] as { id: string; name: { fr: string | null } }[]).filter((entry) => !entry.name.fr);
-            expect(missing.map((entry) => entry.id), kind).toEqual([]);
+        for (const kind of [
+            "spells",
+            "classes",
+            "subclasses",
+            "features",
+            "feats",
+            "species",
+            "backgrounds",
+            "conditions",
+            "equipment",
+        ] as const) {
+            const missing = (srd[kind] as { id: string; name: { fr: string | null } }[]).filter(
+                (entry) => !entry.name.fr,
+            );
+            expect(
+                missing.map((entry) => entry.id),
+                kind,
+            ).toEqual([]);
         }
         expect(srd.monsters.filter((monster) => !monster.name.fr).map((monster) => monster.id)).toEqual([]);
         expect(srd.magicItems.filter((item) => !item.name.fr).map((item) => item.id)).toEqual([]);
@@ -47,7 +62,10 @@ describe("contenu du SRD 5.2.1", () => {
 
     it("a des niveaux de classe complets", () => {
         for (const klass of srd.classes) {
-            expect(klass.levels.map((level) => level.level), klass.id).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+            expect(
+                klass.levels.map((level) => level.level),
+                klass.id,
+            ).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
         }
     });
 });
