@@ -1,0 +1,10 @@
+# Lance deploy/installer.sh en tâche de fond, pour ne pas dépendre d'une session distante limitée dans le temps.
+# Installé par installer.sh. Usage : systemctl start --no-block senechal-installation ; suivi : journalctl -fu senechal-installation
+[Unit]
+Description=Installation de Senechal (deploy/installer.sh)
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/senechal/deploy/installer.sh
+TimeoutStartSec=1800

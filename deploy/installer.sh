@@ -34,13 +34,26 @@ else
     echo "config.toml de production installé"
 fi
 
+etape "Service systemd d'installation en tâche de fond"
+service="$(mktemp)"
+sed -e "s#/opt/senechal#$DEPOT#g" "$DEPOT/deploy/senechal-installation.service" > "$service"
+if cmp -s "$service" /etc/systemd/system/senechal-installation.service; then
+    echo "inchangé"
+else
+    install -m 644 "$service" /etc/systemd/system/senechal-installation.service
+    systemctl daemon-reload
+    echo "installé"
+fi
+rm -f "$service"
+
 etape "Image Docker et conteneur"
 if [ -z "$(docker ps -q --filter name='^senechal$')" ] && ss -Htln "sport = :$SENECHAL_PORT" | grep -q .; then
     echec "le port $SENECHAL_PORT est déjà utilisé par un autre service"
 fi
 docker compose -f "$DEPOT/deploy/compose.yaml" up -d --build
-# L'ancienne image, devenue anonyme après la reconstruction, n'est plus utile.
+# L'ancienne image, devenue anonyme après la reconstruction, n'est plus utile ; le cache de build est plafonné.
 docker image prune -f > /dev/null
+docker builder prune -f --max-used-space 3GB > /dev/null
 
 etape "Démarrage du serveur"
 for _ in $(seq 90); do

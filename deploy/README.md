@@ -8,7 +8,7 @@ Apache sert le site en HTTPS (certificat Let's Encrypt obtenu par validation DNS
 | Adresse publique | `https://senechal.codebfu.fr` |
 | Code (clone Git) | `/opt/senechal` |
 | Données (base SQLite, `config.toml`, images, mods) | `/var/lib/senechal/{data,assets,mods}`, propriétaire uid 9000 |
-| Conteneur | `senechal`, port `127.0.0.1:8100`, journaux Docker limités à 3 × 50 Mo |
+| Conteneur | `senechal`, port `127.0.0.1:8100`, journaux Docker limités à 3 × 50 Mo, cache de build plafonné à 3 Go |
 | Hôte virtuel Apache | `/etc/apache2/sites-available/senechal.conf` |
 | Identifiants initiaux de l'administrateur | `/root/senechal-admin.txt` (root seulement) |
 
@@ -21,6 +21,7 @@ Apache sert le site en HTTPS (certificat Let's Encrypt obtenu par validation DNS
 | `apache/senechal.conf` | Redirection HTTP → HTTPS et proxy inverse vers le conteneur |
 | `creer_admin.py` | Crée le compte administrateur dans la base (exécuté dans le conteneur) |
 | `installer.sh` | Enchaîne toutes les étapes ; peut être relancé sans risque |
+| `senechal-installation.service` | Service systemd qui lance `installer.sh` en tâche de fond |
 
 ## Prérequis sur le serveur
 
@@ -43,11 +44,12 @@ bash /opt/senechal/deploy/installer.sh
 Le script :
 
 1. crée les dossiers de données et y installe `config.prod.toml` comme `data/config.toml` ;
-2. construit l'image et démarre le conteneur ;
-3. crée le compte `admin` avec un mot de passe aléatoire, écrit dans `/root/senechal-admin.txt` (jamais affiché) ;
-4. obtient le certificat avec certbot (validation DNS, environ deux minutes) ;
-5. installe l'hôte virtuel Apache, vérifie la configuration (`apache2ctl configtest`) puis recharge Apache ; si la configuration est invalide, il annule sa modification ;
-6. vérifie que `https://<domaine>/api/version` répond.
+2. installe le service `senechal-installation` (voir « Mise à jour ») ;
+3. construit l'image et démarre le conteneur ;
+4. crée le compte `admin` avec un mot de passe aléatoire, écrit dans `/root/senechal-admin.txt` (jamais affiché) ;
+5. obtient le certificat avec certbot (validation DNS, environ deux minutes) ;
+6. installe l'hôte virtuel Apache, vérifie la configuration (`apache2ctl configtest`) puis recharge Apache ; si la configuration est invalide, il annule sa modification ;
+7. vérifie que `https://<domaine>/api/version` répond.
 
 ## Après l'installation
 
@@ -66,6 +68,12 @@ docker exec -it senechal uv run planarally.py reset <utilisateur>
 
 ```sh
 git -C /opt/senechal pull --ff-only && bash /opt/senechal/deploy/installer.sh
+```
+
+La construction de l'image prend quelques minutes. Si la session distante risque d'être coupée, lancer plutôt l'installation en tâche de fond :
+
+```sh
+git -C /opt/senechal pull --ff-only && systemctl start --no-block senechal-installation && journalctl -fu senechal-installation
 ```
 
 Le `config.toml` du serveur n'est jamais écrasé : une nouvelle option de `config.prod.toml` se reporte à la main dans `/var/lib/senechal/data/config.toml` (le serveur le relit à chaud).
