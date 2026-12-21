@@ -58,9 +58,10 @@ Pour travailler sur le client avec rechargement à chaud : `cd server && uv run 
 | `cd client && npx vitest run` | Tests unitaires du client |
 | `cd client && npm run vue-tsc && npm run lint:ci && npm run format:ci` | Types, lint, formatage du client |
 | `cd server && uv run ruff format --check src && uv run ruff check src` | Formatage et lint du serveur |
+| `cd server && uv run pytest` | Tests du serveur (dés, visibilité des jets) |
 | `cd mods && npm run typecheck && npm run build` | Types et build des mods |
 | `python scripts/smoke_http.py` | Test de fumée HTTP (serveur lancé) |
-| `cd e2e && npx playwright test` | Tests de bout en bout |
+| `cd e2e && npx playwright test` | Tests de bout en bout (serveur sur un autre port : `SENECHAL_URL=http://127.0.0.1:8123 npx playwright test`) |
 
 La CI GitHub Actions (`.github/workflows/ci.yml`) lance tout cela à chaque push et pull request, ainsi que le build de l'image Docker.
 

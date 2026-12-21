@@ -34,9 +34,47 @@ Il sert à garder les fusions avec PlanarAlly prévisibles : chaque modification
 | `Dockerfile` | Images de base : `node:26-alpine` et `python:3.15-slim-trixie` + binaire uv copié depuis `ghcr.io/astral-sh/uv` | Garder nos images, reprendre le reste de PlanarAlly |
 | `client/package.json`, `client/package-lock.json` | Versions des dépendances (section suivante) | Reprendre les versions les plus récentes des deux côtés, puis régénérer le verrou avec `npm install` |
 | `mod-api/package.json`, `mod-api/package-lock.json` | `@types/node` 26, Vite 8.4.5 | Idem |
-| `server/pyproject.toml`, `server/uv.lock` | python-socketio 5.20.0, python-engineio 4.15.3, ruff 0.17.8 ; dépendances indirectes mises à jour | Reprendre les versions les plus récentes, puis `uv lock --upgrade` |
+| `server/pyproject.toml`, `server/uv.lock` | python-socketio 5.20.0, python-engineio 4.15.3, ruff 0.17.8 ; dépendances indirectes mises à jour ; pytest 9.2.0 (dev) et section `[tool.pytest.ini_options]` pour les tests Sénéchal (`server/tests/`) | Reprendre les versions les plus récentes, garder pytest et sa section, puis `uv lock --upgrade` |
 
-Aucune modification du code source de PlanarAlly pour l'instant. Les modifications du cœur prévues (C1 à C8, voir `docs/PLAN.md` section 3.4) seront listées ici au fur et à mesure.
+## Modifications du cœur (C1 à C8)
+
+Les modifications du cœur prévues dans `docs/PLAN.md` (section 3.4). Le code Sénéchal est rangé à part autant que possible :
+`server/src/senechal/`, `server/src/api/socket/senechal/`, `client/src/senechal/` ; les fichiers d'origine n'appellent que ce code.
+Les ajouts dans les fichiers d'origine sont signalés par un commentaire « Sénéchal ».
+
+### Lot 1 — dés tirés par le serveur (C1), animation 3D forcée (C2), partage avec des joueurs choisis (C5), jets manuels
+
+**Fonctionnement.** Le client résout les variables et le calcul, puis envoie l'expression au serveur (`Dice.Roll`, avec accusé de réception).
+Le serveur tire les dés (`secrets`), enregistre le jet (table `senechal_dice_roll`) et l'envoie aux seuls joueurs autorisés à le voir.
+`Dice.History` renvoie à l'ouverture de la partie les 100 derniers jets visibles.
+Règles de visibilité : le lanceur et le joueur concerné voient toujours le jet ; « Tous » → tout le monde ; un MJ voit tout sauf le jet « Aucun » d'un autre MJ ; « Joueurs » → les joueurs choisis (et le MJ).
+Jets manuels : le joueur saisit les valeurs de ses vrais dés, que le serveur vérifie ; le jet est marqué « manuel » pour tous ; le MJ peut les interdire (paramètres MJ → Fonctionnalités).
+L'animation 3D rejoue une simulation physique faite à l'avance, en tournant chaque dé par une symétrie pour qu'il tombe sur la face tirée par le serveur.
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `server/src/api/socket/dice.py` | Réécrit : `Dice.Roll` tire les dés côté serveur et répond par accusé de réception ; `Dice.History` | Garder notre version, reporter à la main les évolutions de PlanarAlly |
+| `server/src/api/models/dice/roll.py` | `DiceShareWith` accepte `"players"` ; `DiceRollResult` enrichi (`id`, `rolledBy`, `targets`, `manual`, `timestamp`) ; `DiceRollRequest`, `DiceRollResponse`, `DiceHistory` | Idem |
+| `server/src/api/models/room/info/__init__.py` | `RoomFeatures.manualDice` | Garder le champ |
+| `server/src/api/socket/location.py` | Envoie `manualDice` dans les fonctionnalités de la campagne | Garder l'argument et l'import |
+| `server/src/api/socket/__init__.py` | Charge les gestionnaires `senechal` | Garder la ligne |
+| `server/src/api/http/__init__.py` | L'arrivée d'un joueur invité est annoncée à tous les participants connectés, et plus seulement au MJ (pour pouvoir lui destiner un jet sans recharger la page) | Garder `get_sids(room=room)` |
+| `client/src/apiTypes.ts` | Types ci-dessus, **modifiés à la main** : `server/generate_types.sh` reformate tout le fichier avec les versions installées de pydantic2ts / json2ts | Reprendre le fichier de PlanarAlly puis rajouter nos types ; ou régénérer et accepter le reformatage |
+| `client/src/game/tools/variants/dice.ts` | `roll()` demande le jet au serveur (plus de `rollString` local) ; options `targets` et `manual` ; `resolve()` séparé ; renvoie aussi `meta` | Garder notre `roll()` |
+| `client/src/game/systems/dice/index.ts`, `events.ts`, `emits.ts`, `state.ts` | Historique avec les informations du jet (`meta`) et dédoublonné ; chargement de l'historique du serveur (et du dernier jet du joueur) ; toasts étiquetés ; `animate3d` via `senechal/dice/forced3d` ; option de partage `"players"`, destinataires, mode manuel | Garder nos ajouts |
+| `client/src/game/ui/tools/dice/DiceCore.vue` | Options Sénéchal (`DiceOptions`), étiquettes dans l'historique, branche des jets manuels, libellé « Joueurs » | Garder nos ajouts |
+| `client/src/game/ui/toasts/DiceRollToast.vue` | Étiquettes du jet | Garder nos ajouts |
+| `client/src/game/systems/room/*.ts`, `client/src/game/ui/settings/dm/FeatureSettings.vue` | Réglage « Jets manuels » de la campagne | Garder nos ajouts |
+| `client/src/mods/dice.ts` | Transmet `targets` et les informations du jet au toast | Garder nos ajouts |
+| `mod-api/src/index.ts`, `mod-api/src/systems.ts` | `DiceShareWith` et `shareResult` acceptent `"players"` ; `DiceRollOptions.targets` (C7) | Garder nos ajouts |
+| `client/src/i18n.ts`, `client/.env` | Langue par défaut française ; textes Sénéchal (`client/src/senechal/locales/fr.json`) fusionnés dans les messages, avec repli sur le français | Garder nos ajouts |
+
+**Membres internes utilisés.** `client/src/senechal/dice/forced3d.ts` utilise des membres non publics de `DiceThrower` (`@planarally/dice` 0.9) : `meshMap`, `createDie`, `thresholds`, `stableFrames`, `clearAfter`, ainsi que `_step` du moteur physique de Babylon.
+La table des valeurs des faces (`FACE_VALUES`) est recopiée de la bibliothèque, qui ne l'exporte pas.
+À revérifier à chaque mise à jour de `@planarally/dice` ou de Babylon : le test `e2e/tests/des-3d.spec.ts` échoue si l'animation retombe en 2D.
+
+**Maillages des dés.** `server/static/all_dice.babylon` n'est pas parfaitement régulier : sommets dupliqués de façon inégale, d12 décalé par rapport à son origine, d10 et d100 asymétriques (jusqu'à 6 % du rayon).
+La géométrie en tient compte (centre calculé sur les sommets distincts, translation de recentrage, tolérance de 10 %), et `client/test/senechal/dice/geometry.test.ts` vérifie toutes les paires de faces de chaque dé du fichier réel.
 
 ## Workflows GitHub hérités
 
