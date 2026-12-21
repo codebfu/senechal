@@ -1,0 +1,12 @@
+{
+    "name": "@senechal/mod-bonjour",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Mod de test : vérifie la chaîne de construction et de chargement des mods.",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+    }
+}

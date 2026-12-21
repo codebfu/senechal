@@ -1,0 +1,22 @@
+{
+    "name": "senechal-mods",
+    "private": true,
+    "type": "module",
+    "description": "Espace de travail des mods Sénéchal (couche D&D 5e 2014 au-dessus de PlanarAlly).",
+    "workspaces": [
+        "bonjour"
+    ],
+    "scripts": {
+        "build": "npm run build --workspaces",
+        "typecheck": "npm run typecheck --workspaces"
+    },
+    "devDependencies": {
+        "@planarally/mod-api": "file:../mod-api",
+        "@types/node": "^26.6.12",
+        "@vitejs/plugin-vue": "^6.1.2",
+        "typescript": "^6.0.3",
+        "vite": "^8.4.5",
+        "vue": "^3.5.48",
+        "vue-tsc": "3.4.4"
+    }
+}

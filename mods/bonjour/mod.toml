@@ -1,0 +1,14 @@
+manifestVersion = 2
+
+[mod]
+tag = "senechal.bonjour"
+name = "Sénéchal — Bonjour"
+version = "0.1.0"
+modApi = "^0.8.0"
+author = "Sénéchal"
+shortDescription = "Mod de test du socle Sénéchal"
+
+description = """
+Mod minimal qui vérifie que la chaîne de construction et de chargement des mods fonctionne :
+il signale son chargement dans la console du navigateur et par un attribut sur la page.
+"""
