@@ -1,10 +1,11 @@
-import { expect, type Browser, type Locator, type Page } from "@playwright/test";
+import { devices, expect, type Browser, type Locator, type Page } from "@playwright/test";
 
 // Outils partagés par les tests de bout en bout : comptes, campagnes et outil de dés.
 
 export interface Participant {
     name: string;
     page: Page;
+    password: string;
 }
 
 function suffixe(): string {
@@ -19,7 +20,16 @@ export async function creerCompte(browser: Browser, prefixe: string): Promise<Pa
     const password = `Mdp-${suffixe()}-${suffixe()}`;
     expect((await page.request.post("/api/register", { data: { username: name, password } })).ok()).toBe(true);
     expect((await page.request.post("/api/login", { data: { username: name, password } })).ok()).toBe(true);
-    return { name, page };
+    return { name, page, password };
+}
+
+// Ouvre une deuxième session du même compte sur un téléphone émulé (écran tactile étroit)
+export async function surTelephone(browser: Browser, participant: Participant): Promise<Participant> {
+    const context = await browser.newContext({ ...devices["Pixel 7"] });
+    const page = await context.newPage();
+    const data = { username: participant.name, password: participant.password };
+    expect((await page.request.post("/api/login", { data })).ok()).toBe(true);
+    return { ...participant, page };
 }
 
 export function urlPartie(mj: Participant, campagne: string): string {

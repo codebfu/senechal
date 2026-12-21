@@ -7,6 +7,8 @@ const BASE_URL = process.env.SENECHAL_URL ?? "http://localhost:8000";
 export default defineConfig({
     testDir: "./tests",
     fullyParallel: false,
+    // Chaque fichier ouvre 2 ou 3 navigateurs (dés 3D en WebGL) face à un seul serveur : peu de fichiers à la fois
+    workers: 4,
     retries: process.env.CI ? 1 : 0,
     reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
     use: {
