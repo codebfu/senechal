@@ -1,0 +1,20 @@
+{
+    "name": "@senechal/mod-sheet",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Mod : fiche de personnage 5e 2024, création, montée de niveau et import AideDD.",
+    "license": "MIT",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "test": "vitest run",
+        "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+    },
+    "dependencies": {
+        "@senechal/aidedd": "0.1.0",
+        "@senechal/character": "0.1.0",
+        "@senechal/rules-5e": "0.1.0",
+        "@senechal/srd-data": "0.1.0"
+    }
+}

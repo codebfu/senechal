@@ -6,6 +6,7 @@
     "workspaces": [
         "bonjour",
         "srd-2024",
+        "sheet",
         "packages/*"
     ],
     "scripts": {
