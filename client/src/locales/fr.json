@@ -95,7 +95,8 @@
         "apply": "Appliquer",
         "type": "Type",
         "background": "Arrière-plan",
-        "mods": "Mods"
+        "mods": "Mods",
+        "compendium": "Compendium"
     },
     "assets": {
         "add_shortcut": "Ajouter un raccourci",
@@ -702,6 +703,16 @@
                 "view": "afficher",
                 "edit": "modifier",
                 "access": "accès"
+            },
+            "compendium": {
+                "title": "Compendium",
+                "search": "Rechercher dans le compendium",
+                "alphabetical": "A-Z",
+                "source": "Mod d'origine",
+                "empty": "Le compendium est vide. Les mods de système peuvent y ajouter des entrées.",
+                "copy_link": "Copier le lien",
+                "missing": "Cette entrée n'est pas disponible. Le mod de système est peut-être désactivé.",
+                "insert_hint": "Dans les notes et le chat, tapez [[ pour insérer un lien vers le compendium."
             }
         },
         "layer": {
