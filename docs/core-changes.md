@@ -76,6 +76,25 @@ La table des valeurs des faces (`FACE_VALUES`) est recopiée de la bibliothèque
 **Maillages des dés.** `server/static/all_dice.babylon` n'est pas parfaitement régulier : sommets dupliqués de façon inégale, d12 décalé par rapport à son origine, d10 et d100 asymétriques (jusqu'à 6 % du rayon).
 La géométrie en tient compte (centre calculé sur les sommets distincts, translation de recentrage, tolérance de 10 %), et `client/test/senechal/dice/geometry.test.ts` vérifie toutes les paires de faces de chaque dé du fichier réel.
 
+### Lot 1 — noms des tokens (C4)
+
+Le nom d'un token n'est envoyé qu'à ses propriétaires et au MJ : les autres joueurs reçoivent une chaîne vide (PlanarAlly envoyait « ? »), et l'initiative n'affiche rien pour eux.
+Les nouveaux tokens ont un nom caché par défaut ; le propriétaire ou le MJ peut le révéler (œil des propriétés).
+Le MJ peut imposer un nom (case « Nom imposé » des propriétés) : les propriétaires ne peuvent alors ni le changer, ni le montrer ou le cacher ;
+le serveur refuse leurs modifications et leur renvoie la valeur en vigueur. Les verrous sont dans la table `senechal_shape_name` (`server/src/senechal/names.py`, `server/src/api/socket/senechal/shape.py`, `client/src/senechal/names/`).
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `server/src/transform/to_api/shape.py` | Nom vide (au lieu de « ? ») pour les joueurs qui ne doivent pas le voir | Garder `HIDDEN_NAME` et ne pas remplacer un nom caché par « Unknown Shape » |
+| `server/src/api/socket/shape/options.py` | `set_name` et `set_name_visible` refusent les modifications d'un nom imposé ; nom vide au lieu de « ? » quand le nom redevient caché | Garder nos blocs |
+| `client/src/game/systems/properties/state.ts` | `nameVisible` à `false` par défaut | Garder `false` |
+| `client/src/game/ui/initiative/Initiative.vue` | Nom vide au lieu de « ? » | Garder la chaîne vide |
+| `client/src/game/ui/tools/dice/DiceAutoComplete.vue`, `DiceMacroMenu.vue` | Initiale d'un nom vide : « · » au lieu d'une erreur | Garder la protection |
+| `client/src/game/ui/settings/shape/PropertySettings.vue` | Case « Nom imposé » (MJ) ; nom et visibilité non modifiables par les joueurs quand le nom est imposé | Garder nos ajouts |
+| `client/src/game/api/events.ts` | Charge les évènements Sénéchal (`client/src/senechal/events.ts`) | Garder la ligne |
+
+Les tables Sénéchal ne font pas partie de l'export de campagne de PlanarAlly (`.pac`) : un export puis un import perd l'historique des dés, le réglage des jets manuels et les noms imposés.
+
 ### Lot 1 — limitation des tentatives de connexion (C8)
 
 Après 5 échecs en 15 minutes, la connexion est refusée (HTTP 429, en-tête `Retry-After`) pour le reste de la fenêtre, depuis la même adresse IP et pour le même compte, même avec le bon mot de passe.
