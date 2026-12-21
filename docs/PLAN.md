@@ -1,6 +1,6 @@
 # Sénéchal — Plan du projet
 
-> **Statut :** plan validé le 21/12/2026 — lot 0 réalisé (voir section 11)
+> **Statut :** plan validé le 21/12/2026 — lot 0 réalisé, publié sur GitHub et déployé sur https://senechal.codebfu.fr (voir section 11)
 >
 > **Nom :** Sénéchal, l'intendant qui fait tourner le château, comme l'outil au service du MJ. Dépôt : `codebfu/senechal`.
 >
@@ -305,7 +305,7 @@ senechal/
 ├─ e2e/               tests de bout en bout (Playwright)
 ├─ scripts/           environnement de dev, préparation, test de fumée HTTP
 ├─ docs/              PLAN.md, core-changes.md, mentions légales
-├─ deploy/            docker compose, exemple de proxy inverse, scripts de sauvegarde
+├─ deploy/            Docker Compose, configuration de production, hôte virtuel Apache, script d'installation
 └─ tests-prives/      fichiers réels de joueurs, jamais versionnés (ignoré par git)
 ```
 
@@ -356,12 +356,13 @@ Dependabot (intégré à GitHub) propose chaque semaine les mises à jour ; les 
 
 ## 9. Hébergement et sécurité
 
-- Déploiement avec Docker Compose sur le serveur public du propriétaire, derrière un proxy inverse en HTTPS (par exemple Caddy avec certificats automatiques).
-- Comptes identifiant / mot de passe (PlanarAlly, bcrypt). **Inscriptions fermées** (`allow_signups = false`) une fois les 5 comptes créés.
-- Limitation des tentatives de connexion (proxy inverse ou fail2ban), cookies sécurisés, CORS restrictif.
-- Sauvegardes quotidiennes de la base SQLite et des images, avec rétention ; procédure de restauration documentée et testée.
+- Serveur public du propriétaire (`dedi02`, Ubuntu) : https://senechal.codebfu.fr. Procédure complète dans `deploy/README.md`.
+- Docker Compose : conteneur `senechal` qui n'écoute que sur `127.0.0.1:8100` ; données dans `/var/lib/senechal` (base SQLite, `config.toml`, images, mods).
+- Apache, déjà présent sur le serveur, sert le HTTPS et relaie vers le conteneur, WebSocket compris. Certificat Let's Encrypt obtenu par validation DNS Cloudflare, renouvelé par certbot. Enregistrement DNS sans le proxy Cloudflare.
+- Comptes identifiant / mot de passe (PlanarAlly, bcrypt). **Inscriptions fermées** (`allow_signups = false`) dès l'installation : un seul compte `admin`, créé par `deploy/installer.sh`, crée les comptes du MJ et des joueurs depuis la page d'administration.
+- CORS restreint à l'adresse publique ; aucune statistique envoyée aux serveurs de PlanarAlly.
 - Journaux Docker bornés (`max-size` 50m × `max-file` 3).
-- Les détails du serveur (système, Docker, nom de domaine, proxy inverse) seront fournis au moment du déploiement (lot 6).
+- Reste à faire au lot 6 : limitation des tentatives de connexion (fail2ban), sauvegardes quotidiennes automatiques avec rétention et restauration testée (la commande de sauvegarde manuelle est dans `deploy/README.md`).
 
 ## 10. Aspects légaux
 
@@ -391,7 +392,8 @@ Tout est livré ensemble en v1 ; les lots définissent l'ordre de construction e
 
 | Lot | État | Détail |
 |---|---|---|
-| 0 | Réalisé le 21/12/2026, en attente de publication sur GitHub | Dépendances à jour (section 8) ; 101 tests client, lint, types, formatage et build OK ; serveur Python 3.15 OK (Ruff, test de fumée HTTP) ; mod `senechal.bonjour` chargé dans une vraie partie (test Playwright) ; CI GitHub Actions et Dependabot écrits |
+| 0 | Réalisé le 21/12/2026, publié sur GitHub (`codebfu/senechal`) | Dépendances à jour (section 8) ; 101 tests client, lint, types, formatage et build OK ; serveur Python 3.15 OK (Ruff, test de fumée HTTP) ; mod `senechal.bonjour` chargé dans une vraie partie (test Playwright) ; CI GitHub Actions et Dependabot écrits |
+| 6 (en partie) | Déploiement anticipé le 21/12/2026 | PlanarAlly en ligne sur https://senechal.codebfu.fr, sans la couche 5e (lots 1 à 5) ; inscriptions fermées, compte `admin` unique ; sauvegardes automatiques et fail2ban restent à faire |
 
 ## 12. Stratégie de tests
 
@@ -415,7 +417,7 @@ Tout est livré ensemble en v1 ; les lots définissent l'ordre de construction e
 
 ## 14. Points ouverts
 
-1. **Détails du serveur** : fournis au moment du déploiement (lot 6).
+Aucun pour l'instant.
 
 ### Points tranchés
 
@@ -425,6 +427,7 @@ Tout est livré ensemble en v1 ; les lots définissent l'ordre de construction e
 - Prise de contrôle par le MJ : accord automatique après 30 s, y compris si le joueur est hors ligne ; le joueur peut reprendre la main à tout moment (section 4.2).
 - Noms de tokens masqués : les autres joueurs ne voient aucun nom (section 4.3).
 - Page téléphone : vue compacte ou fiche complète, au choix du joueur (section 5.9).
+- Hébergement : serveur `dedi02`, https://senechal.codebfu.fr, Apache + Let's Encrypt ; un compte `admin` crée les autres comptes (section 9).
 
 ## 15. Références
 
