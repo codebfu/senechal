@@ -1,0 +1,18 @@
+manifestVersion = 2
+
+[mod]
+tag = "senechal.srd-2024"
+name = "Sénéchal — SRD 5.2.1"
+version = "0.1.0"
+modApi = "^0.8.0"
+author = "Sénéchal"
+shortDescription = "Compendium D&D 5e 2024 (SRD 5.2.1) en français"
+
+description = """
+Ajoute au compendium tout le contenu du SRD 5.2.1 en français : règles, classes et aptitudes, espèces,
+historiques, dons, sorts, équipement, objets magiques, créatures et états.
+
+Cette œuvre inclut du matériel issu du System Reference Document 5.2.1 (« SRD 5.2.1 ») de Wizards of the Coast LLC,
+disponible à l'adresse https://www.dndbeyond.com/srd. Le SRD 5.2.1 est régi par la Licence Creative Commons
+Attribution 4.0 International, disponible à l'adresse https://creativecommons.org/licenses/by/4.0/legalcode.
+"""

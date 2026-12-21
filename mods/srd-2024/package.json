@@ -1,0 +1,17 @@
+{
+    "name": "@senechal/mod-srd-2024",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Mod : compendium du SRD 5.2.1 (règles 2024) en français.",
+    "license": "MIT",
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "test": "vitest run",
+        "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+    },
+    "dependencies": {
+        "@senechal/srd-data": "0.1.0"
+    }
+}
