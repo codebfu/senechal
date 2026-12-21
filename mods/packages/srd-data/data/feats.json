@@ -1,0 +1,346 @@
+[
+ {
+  "id": "alert",
+  "name": {
+   "fr": "Vigilant",
+   "en": "Alert"
+  },
+  "type": "origin",
+  "prerequisites": null,
+  "description": {
+   "fr": [
+    "Don d'origines Vous recevez les bénéfices suivants.",
+    "Maîtrise de l'Initiative. Lorsque vous jouez l'Initiative, ajoutez votre bonus de maîtrise au jet.",
+    "Échange d'Initiative. Aussitôt après avoir joué l'Initiative, vous pouvez échanger votre Initiative avec celle d'un allié volontaire pour le combat à venir. Un tel échange est impossible si vous-même ou l'allié désigné subissez l'état Neutralisé."
+   ],
+   "en": [
+    "You gain the following benefits.\n**Initiative Proficiency.** When you roll Initiative, you can add your Proficiency Bonus to the roll.\n**Initiative Swap.** Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can't make this swap if you or the ally has the Incapacitated condition."
+   ]
+  }
+ },
+ {
+  "id": "magic-initiate",
+  "name": {
+   "fr": "Initié à la magie",
+   "en": "Magic Initiate"
+  },
+  "type": "origin",
+  "prerequisites": null,
+  "description": {
+   "fr": [
+    "Don d'origines Vous recevez les bénéfices suivants.",
+    "Deux sorts mineurs. Vous apprenez deux sorts mineurs de votre choix issus de la liste de sorts du Clerc, du Druide ou du Magicien. L'Intelligence, la Sagesse ou le Charisme est votre caractéristique d'incantation pour les sorts de ce don (décidez laquelle à l'acquisition du don).",
+    "Sort du 1er niveau. Choisissez un sort du 1er niveau dans la même liste de sorts où vous avez choisi les sorts mineurs de ce don. Ce sort est toujours considéré comme préparé pour vous. Vous pouvez le lancer une fois sans dépenser d'emplacement de sort et récupérez cette aptitude en terminant un Repos long. Vous pouvez aussi lancer ce même sort avec vos éventuels emplacements de sort.",
+    "Changement de sort. Chaque fois que vous gagnez un niveau, vous pouvez remplacer l'un des sorts choisis dans le cadre de ce don par un autre sort du même niveau figurant dans la liste de sorts choisie.",
+    "Répétable. Vous pouvez sélectionner ce don plus d'une fois, mais devez choisir une liste de sorts différente à chaque fois."
+   ],
+   "en": [
+    "You gain the following benefits.\n**Two Cantrips.** You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat's spells (choose when you select this feat).\n**Level 1 Spell.** Choose a level 1 spell from the same list you selected for this feat's cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have.\n**Spell Change.** Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list."
+   ]
+  }
+ },
+ {
+  "id": "savage-attacker",
+  "name": {
+   "fr": "Sauvagerie martiale",
+   "en": "Savage Attacker"
+  },
+  "type": "origin",
+  "prerequisites": null,
+  "description": {
+   "fr": [
+    "Don d'origines Vous êtes formé à porter des coups dévastateurs. Une fois par tour, lorsque vous touchez une cible avec une arme, vous pouvez lancer deux fois les dés de dégâts de l'arme et utiliser l'un ou l'autre résultat contre la cible."
+   ],
+   "en": [
+    "You've trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon's damage dice twice and use either roll against the target."
+   ]
+  }
+ },
+ {
+  "id": "skilled",
+  "name": {
+   "fr": "Doué",
+   "en": "Skilled"
+  },
+  "type": "origin",
+  "prerequisites": null,
+  "description": {
+   "fr": [
+    "Don d'origines Vous recevez la maîtrise d'une combinaison au choix de trois compétences ou outils.",
+    "Répétable. Vous pouvez sélectionner ce don plus d'une fois."
+   ],
+   "en": [
+    "You gain proficiency in any combination of three skills or tools of your choice."
+   ]
+  }
+ },
+ {
+  "id": "ability-score-improvement",
+  "name": {
+   "fr": "Amélioration de caractéristique",
+   "en": "Ability Score Improvement"
+  },
+  "type": "general",
+  "prerequisites": {
+   "minimum_level": 4
+  },
+  "description": {
+   "fr": [
+    "Don général (prérequis : niveau 4 ou supérieur) Augmentez de 2 la valeur de caractéristique de votre choix, ou augmentez de 1 deux valeurs de caractéristique de votre choix. Ce don ne peut pas porter une valeur de caractéristique au-delà de 20.",
+    "Répétable. Vous pouvez sélectionner ce don plus d'une fois."
+   ],
+   "en": [
+    "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20."
+   ]
+  }
+ },
+ {
+  "id": "grappler",
+  "name": {
+   "fr": "Empoigneur",
+   "en": "Grappler"
+  },
+  "type": "general",
+  "prerequisites": {
+   "minimum_level": 4
+  },
+  "description": {
+   "fr": [
+    "Don général (prérequis : niveau 4 ou supérieur, Force ou Dextérité 13 ou plus) Vous recevez les bénéfices suivants.",
+    "Augmentation de caractéristique. Votre valeur de Force ou de Dextérité augmente de 1, jusqu'à un maximum de 20.",
+    "Frappe et empoignade. Lorsque vous touchez une créature avec une attaque à mains nues dans le cadre de l'action Attaque à votre tour, vous pouvez recourir simultanément aux options Dégâts et Lutte. Vous ne pouvez recourir à ce bénéfice qu'une seule fois par tour.",
+    "Attaque avec avantage. Vous avez l'Avantage aux jets d'attaque contre une créature à laquelle vous imposez l'état Agrippé.",
+    "Lutteur rapide. Votre Vitesse n'est pas réduite de moitié lorsque vous déplacez une créature à laquelle vous imposez l'état Agrippé, à condition que cette créature soit de votre taille ou d'une catégorie inférieure."
+   ],
+   "en": [
+    "You gain the following benefits.\n**Ability Score Increase.** Increase your Strength or Dexterity score by 1, to a maximum of 20.\n**Punch and Grab.** When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn.\n**Attack Advantage.** You have Advantage on attack rolls against a creature Grappled by you.\n**Fast Wrestler.** You don't have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller."
+   ]
+  }
+ },
+ {
+  "id": "archery",
+  "name": {
+   "fr": "Archerie",
+   "en": "Archery"
+  },
+  "type": "fighting-style",
+  "prerequisites": {
+   "feature_named": "Fighting Style"
+  },
+  "description": {
+   "fr": [
+    "Don de Style de combat (prérequis : aptitude Style de combat) Vous recevez un bonus de +2 aux jets d'attaque effectués avec des armes à distance."
+   ],
+   "en": [
+    "You gain a +2 bonus to attack rolls you make with Ranged weapons."
+   ]
+  }
+ },
+ {
+  "id": "defense",
+  "name": {
+   "fr": "Défense",
+   "en": "Defense"
+  },
+  "type": "fighting-style",
+  "prerequisites": {
+   "feature_named": "Fighting Style"
+  },
+  "description": {
+   "fr": [
+    "Don de Style de combat (prérequis : aptitude Style de combat) Tant que vous portez une armure légère, intermédiaire ou lourde, vous recevez un bonus de +1 à la Classe d'armure."
+   ],
+   "en": [
+    "While you're wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class."
+   ]
+  }
+ },
+ {
+  "id": "great-weapon-fighting",
+  "name": {
+   "fr": "Armes à deux mains",
+   "en": "Great Weapon Fighting"
+  },
+  "type": "fighting-style",
+  "prerequisites": {
+   "feature_named": "Fighting Style"
+  },
+  "description": {
+   "fr": [
+    "Don de Style de combat (prérequis : aptitude Style de combat) Lorsque vous lancez les dégâts d'une attaque effectuée avec une arme de corps à corps tenue à deux mains, vous pouvez considérer tous les 1 et 2 obtenus aux dés de dégâts comme des 3. Pour que vous puissiez recevoir ce bénéfice, l'arme doit afficher la propriété Deux mains ou Polyvalente."
+   ],
+   "en": [
+    "When you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a 3. The weapon must have the Two-Handed or Versatile property to gain this benefit."
+   ]
+  }
+ },
+ {
+  "id": "two-weapon-fighting",
+  "name": {
+   "fr": "Combat à deux armes",
+   "en": "Two Weapon Fighting"
+  },
+  "type": "fighting-style",
+  "prerequisites": {
+   "feature_named": "Fighting Style"
+  },
+  "description": {
+   "fr": [
+    "Don de Style de combat (prérequis : aptitude Style de combat) Lorsque vous effectuez une attaque supplémentaire résultant de l'emploi d'une arme avec la propriété Légère, vous pouvez ajouter votre modificateur de caractéristique aux dégâts de cette attaque si vous ne l'ajoutiez pas déjà."
+   ],
+   "en": [
+    "When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack if you aren't already adding it to the damage."
+   ]
+  }
+ },
+ {
+  "id": "boon-of-combat-prowess",
+  "name": {
+   "fr": "Faveur de prouesse martiale",
+   "en": "Boon of Combat Prowess"
+  },
+  "type": "epic-boon",
+  "prerequisites": {
+   "minimum_level": 19
+  },
+  "description": {
+   "fr": [
+    "Don de faveur épique (prérequis : niveau 19 ou supérieur) Vous recevez les bénéfices suivants.",
+    "Augmentation de caractéristique. Une valeur de caractéristique de votre choix augmente de 1, jusqu'à un maximum de 30.",
+    "Visée infaillible. Lorsque vous échouez à un jet d'attaque, vous pouvez décider que cette attaque touche. Une fois ce bénéfice utilisé, vous ne pouvez plus y recourir jusqu'au début de votre tour suivant."
+   ],
+   "en": [
+    "You gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Peerless Aim.** When you miss with an attack roll, you can hit instead. Once you use this benefit, you can't use it again until the start of your next turn."
+   ]
+  }
+ },
+ {
+  "id": "boon-of-dimensional-travel",
+  "name": {
+   "fr": "Faveur de déplacement dimensionnel",
+   "en": "Boon of Dimensional Travel"
+  },
+  "type": "epic-boon",
+  "prerequisites": {
+   "minimum_level": 19
+  },
+  "description": {
+   "fr": [
+    "Don de faveur épique (prérequis : niveau 19 ou supérieur) Vous recevez les bénéfices suivants.",
+    "Augmentation de caractéristique. Une valeur de caractéristique de votre choix augmente de 1, jusqu'à un maximum de 30.",
+    "Entrechats dimensionnels. Aussitôt après avoir effectué l'action Attaque ou Magie, vous pouvez vous téléporter d'un maximum de 9 m dans un espace inoccupé que vous voyez."
+   ],
+   "en": [
+    "You gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Blink Steps.** Immediately after you take the Attack action or the Magic action, you can teleport up to 30 feet to an unoccupied space you can see."
+   ]
+  }
+ },
+ {
+  "id": "boon-of-fate",
+  "name": {
+   "fr": "Faveur du destin",
+   "en": "Boon of Fate"
+  },
+  "type": "epic-boon",
+  "prerequisites": {
+   "minimum_level": 19
+  },
+  "description": {
+   "fr": [
+    "Don de faveur épique (prérequis : niveau 19 ou supérieur) Vous recevez les bénéfices suivants.",
+    "Augmentation de caractéristique. Une valeur de caractéristique de votre choix augmente de 1, jusqu'à un maximum de 30.",
+    "Destin aiguillé. Lorsque vous-même ou une autre créature dans un rayon de 18 m réussissez ou échouez à un Test d20, vous pouvez lancer 2d4 et appliquer le total obtenu comme bonus ou malus au résultat du d20. Une fois ce bénéfice utilisé, vous devez jouer l'Initiative ou terminer un Repos court ou long pour pouvoir y recourir de nouveau."
+   ],
+   "en": [
+    "You gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Improve Fate.** When you or another creature within 60 feet of you succeeds on or fails a D20 Test, you can roll 2d4 and apply the total rolled as a bonus or penalty to the d20 roll. Once you use this benefit, you can't use it again until you roll Initiative or finish a Short or Long Rest."
+   ]
+  }
+ },
+ {
+  "id": "boon-of-irresistible-offense",
+  "name": {
+   "fr": "Faveur d'attaque irrésistible",
+   "en": "Boon of Irresistible Offense"
+  },
+  "type": "epic-boon",
+  "prerequisites": {
+   "minimum_level": 19
+  },
+  "description": {
+   "fr": [
+    "Don de faveur épique (prérequis : niveau 19 ou supérieur) Vous recevez les bénéfices suivants.",
+    "Augmentation de caractéristique. Votre valeur de Force ou de Dextérité augmente de 1, jusqu'à un maximum de 30.",
+    "Défenses surmontées. Les dégâts contondants, perforants et tranchants que vous infligez ne sont pas affectés par la Résistance.",
+    "Frappe écrasante. Lorsque vous obtenez un 20 au d20 d'un jet d'attaque, vous pouvez infliger des dégâts supplémentaires à la cible à hauteur de la valeur de caractéristique augmentée par ce don. Ces dégâts supplémentaires sont du même type que celui de l'attaque."
+   ],
+   "en": [
+    "You gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Overcome Defenses.** The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance.\n**Overwhelming Strike.** When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to the ability score increased by this feat. The extra damage's type is the same as the attack's type."
+   ]
+  }
+ },
+ {
+  "id": "boon-of-spell-recall",
+  "name": {
+   "fr": "Faveur de mémoire magique",
+   "en": "Boon of Spell Recall"
+  },
+  "type": "epic-boon",
+  "prerequisites": {
+   "minimum_level": 19,
+   "feature_named": "Spellcasting"
+  },
+  "description": {
+   "fr": [
+    "Don de faveur épique (prérequis : niveau 19 ou supérieur, aptitude Sorts) Vous recevez les bénéfices suivants.",
+    "Augmentation de caractéristique. Votre valeur d'Intelligence, de Sagesse ou de Charisme augmente de 1, jusqu'à un maximum de 30.",
+    "Incantation gratuite. Chaque fois que vous lancez un sort avec un emplacement de sort du 1er au 4e niveau, lancez 1d4. Si le résultat obtenu est égal au niveau de l'emplacement, celui-ci n'est pas dépensé."
+   ],
+   "en": [
+    "You gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Free Casting.** Whenever you cast a spell with a level 1–4 spell slot, roll 1d4. If the number you roll is the same as the slot's level, the slot isn't expended."
+   ]
+  }
+ },
+ {
+  "id": "boon-of-the-night-spirit",
+  "name": {
+   "fr": "Faveur de l'esprit nocturne",
+   "en": "Boon of the Night Spirit"
+  },
+  "type": "epic-boon",
+  "prerequisites": {
+   "minimum_level": 19
+  },
+  "description": {
+   "fr": [
+    "Don de faveur épique (prérequis : niveau 19 ou supérieur) Vous recevez les bénéfices suivants.",
+    "Augmentation de caractéristique. Une valeur de caractéristique de votre choix augmente de 1, jusqu'à un maximum de 30.",
+    "Fusion avec l'ombre. Tant vous êtes dans une zone de Lumière faible ou de Ténèbres, vous pouvez vous octroyer l'état Invisible par une action Bonus. Cet état prend fin aussitôt après que vous avez entrepris une action, une action Bonus ou joué votre Réaction.",
+    "Forme ombreuse. Tant que vous êtes dans une zone de Lumière faible ou de Ténèbres, vous avez la Résistance à tous les dégâts hormis les dégâts psychiques et radiants."
+   ],
+   "en": [
+    "You gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Merge with Shadows.** While within Dim Light or Darkness, you can give yourself the Invisible condition as a Bonus Action. The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction.\n**Shadowy form.** While within Dim Light or Darkness, you have Resistance to all damage except Psychic and Radiant."
+   ]
+  }
+ },
+ {
+  "id": "boon-of-truesight",
+  "name": {
+   "fr": "Faveur de Vision lucide",
+   "en": "Boon of Truesight"
+  },
+  "type": "epic-boon",
+  "prerequisites": {
+   "minimum_level": 19
+  },
+  "description": {
+   "fr": [
+    "Don de faveur épique (prérequis : niveau 19 ou supérieur) Vous recevez les bénéfices suivants.",
+    "Augmentation de caractéristique. Une valeur de caractéristique de votre choix augmente de 1, jusqu'à un maximum de 30.",
+    "Vision lucide. Vous disposez de la Vision lucide sur 18 m."
+   ],
+   "en": [
+    "You gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Truesight.** You have Truesight with a range of 60 feet."
+   ]
+  }
+ }
+]

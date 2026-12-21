@@ -1,0 +1,161 @@
+[
+ {
+  "id": "path-of-the-berserker",
+  "class": "barbarian",
+  "name": {
+   "fr": "Voie du Berserker",
+   "en": "Path of the Berserker"
+  },
+  "intro": {
+   "fr": [
+    "Convertissez la Rage en déchaînement de violence Les Barbares qui empruntent la Voie du Berserker transforment l'essentiel de leur Rage en violence. C'est la voie de la fureur débridée, dans laquelle on se laisse dominer et animer par la Rage pour s'abandonner dans le chaos des batailles."
+   ]
+  }
+ },
+ {
+  "id": "college-of-lore",
+  "class": "bard",
+  "name": {
+   "fr": "Collège du Savoir",
+   "en": "College of Lore"
+  },
+  "intro": {
+   "fr": [
+    "Sondez les profondeurs du savoir magique Les Bardes du Collège du Savoir récoltent leurs sorts et secrets de sources aussi diverses que les tomes académiques, les rites mystiques et les contes paysans. Les membres du collège se réunissent au sein de bibliothèques et universités pour s'échanger leurs trésors de sapience. Ils se rencontrent aussi à l'occasion de festivals ou lors d'une réunion entre gens de pouvoir, où il leur est loisible de dénoncer la corruption, de démêler les mensonges et de railler ces figures d'autorité gonflées d'importance."
+   ]
+  }
+ },
+ {
+  "id": "life-domain",
+  "class": "cleric",
+  "name": {
+   "fr": "Domaine de la Vie",
+   "en": "Life Domain"
+  },
+  "intro": {
+   "fr": [
+    "Apaisez les peines de ce monde Le Domaine de la Vie se concentre sur les énergies positives qui préservent toute vie à travers le multivers. Les Clercs qui puisent dans ce domaine excellent en guérison, en profitant de cette force vitale pour soigner de nombreuses blessures.",
+    "L'existence même compte sur les énergies positives associées à ce domaine, si bien que tout Clerc, quelle que soit sa confession, peut le choisir. Ce domaine est grandement associé aux divinités agricoles, aux dieux de la guérison ou de l'endurance, du foyer et de la communauté. Les ordres religieux dévoués aux soins prisent aussi la magie de ce domaine."
+   ]
+  }
+ },
+ {
+  "id": "circle-of-the-land",
+  "class": "druid",
+  "name": {
+   "fr": "Cercle de la Terre",
+   "en": "Circle of the Land"
+  },
+  "intro": {
+   "fr": [
+    "Glorifiez le lien avec le monde naturel Le Cercle de la Terre accueille les mystes et les sages qui veillent sur les rites et savoirs ancestraux. Ces Druides se rassemblent dans des cercles sacrés faits d'arbres ou de menhirs pour se murmurer des secrets primitifs en langue druidique. Les membres les plus sagaces du cercle officient comme grands prêtres de leur communauté."
+   ]
+  }
+ },
+ {
+  "id": "champion",
+  "class": "fighter",
+  "name": {
+   "fr": "Champion",
+   "en": "Champion"
+  },
+  "intro": {
+   "fr": [
+    "Visez l'excellence physique au combat Un Champion cherche à tirer le meilleur parti de ses qualités martiales au service obstiné de la victoire. Les Champions conjuguent entraînement draconien et condition physique d'exception pour asséner des coups dévastateurs et endurer les périls, et enfin en récolter les lauriers. Qu'ils s'engagent dans une épreuve purement physique ou une bataille sanguinaire, ils n'ont qu'un objectif : le triomphe."
+   ]
+  }
+ },
+ {
+  "id": "warrior-of-the-open-hand",
+  "class": "monk",
+  "name": {
+   "fr": "Credo de la Paume",
+   "en": "Warrior of the Open Hand"
+  },
+  "intro": {
+   "fr": [
+    "Maîtrisez les techniques du combat à mains nues Les Moines du Credo de la Paume excellent au combat à mains nues. Ils apprennent à bousculer et faire tomber leurs adversaires et à manipuler leur propre énergie pour consolider leur corps."
+   ]
+  }
+ },
+ {
+  "id": "oath-of-devotion",
+  "class": "paladin",
+  "name": {
+   "fr": "Serment de Dévotion",
+   "en": "Oath of Devotion"
+  },
+  "intro": {
+   "fr": [
+    "Défendez les idéaux d'ordre et de justice Le Serment de Dévotion lie les Paladins aux idéaux de justice et d'ordre. Ces Paladins sont la vivante incarnation du preux chevalier en armure rutilante. Ils respectent un code de conduite des plus rigoureux et certains, pour le meilleur ou le pire, imposent au reste du monde cette même rigueur.",
+    "Beaucoup de ceux qui prêtent ce serment sont les fidèles serviteurs d'une divinité Loyale Bonne et mesurent leur propre dévotion à l'aune des préceptes de ce dieu. Certains considèrent les anges comme leur idéal et intègrent des images d'ailes angéliques à leur casque ou à leurs armoiries.",
+    "Ces Paladins partagent les préceptes suivants : • Faire en sorte que sa parole ait toujours valeur de promesse. • Veiller sur les faibles et ne jamais avoir peur d'agir. • Servir d'exemple en accomplissant des actes honorables."
+   ]
+  }
+ },
+ {
+  "id": "hunter",
+  "class": "ranger",
+  "name": {
+   "fr": "Chasseur",
+   "en": "Hunter"
+  },
+  "intro": {
+   "fr": [
+    "Protégez la nature et les braves gens de la destruction Vous traquez des proies en pleine nature ou ailleurs, utilisant vos capacités de chasseur pour protéger la faune, la flore et les braves gens partout où menacent les forces de la destruction."
+   ]
+  }
+ },
+ {
+  "id": "thief",
+  "class": "rogue",
+  "name": {
+   "fr": "Voleur",
+   "en": "Thief"
+  },
+  "intro": {
+   "fr": [
+    "Chassez les trésors dans la peau de l'aventurier classique Mélange de cambrioleur, de chasseur de trésor et d'explorateur, vous êtes la parfaite incarnation de l'aventurier. En plus d'améliorer votre agilité et votre discrétion, vous recevez des aptitudes utiles pour l'exploration des ruines et tirer le meilleur parti des objets magiques que vous y trouvez."
+   ]
+  }
+ },
+ {
+  "id": "draconic-sorcery",
+  "class": "sorcerer",
+  "name": {
+   "fr": "Sorcellerie draconique",
+   "en": "Draconic Sorcery"
+  },
+  "intro": {
+   "fr": [
+    "Respirez la magie des dragons Votre magie innée est le cadeau d'un dragon. Il se peut qu'un dragon vénérable, sentant la mort arriver, vous ait légué, à vous-même ou à un ancêtre, une partie de son pouvoir magique. Vous pourriez aussi avoir absorbé de la magie en un lieu imprégné de puissance draconique. À moins que vous ayez manipulé par mégarde un trésor provenant de l'antre d'un dragon, nimbé de pouvoir draconique. Vous pouvez enfin avoir un dragon comme ancêtre."
+   ]
+  }
+ },
+ {
+  "id": "fiend-patron",
+  "class": "warlock",
+  "name": {
+   "fr": "Protecteur Fiélon",
+   "en": "Fiend Patron"
+  },
+  "intro": {
+   "fr": [
+    "Concluez un accord avec les Plans Inférieurs Ce pacte vous permet de puiser dans les Plans Inférieurs, les royaumes de la perdition. Vous avez conclu un marché avec un seigneur démon, un archidiable ou autre fiélon particulièrement puissant. Les visées de ce protecteur sont maléfiques : corruption ou destruction de toute chose, y compris vous-même, et votre destin personnel peuvent vous opposer à ces mêmes objectifs."
+   ]
+  }
+ },
+ {
+  "id": "evoker",
+  "class": "wizard",
+  "name": {
+   "fr": "Évocateur",
+   "en": "Evoker"
+  },
+  "intro": {
+   "fr": [
+    "Créez des effets élémentaires détonants Vos études magiques ont essentiellement porté sur les effets élémentaires les plus puissants : gel intense, flammes ardentes, tonnerre roulant, crépitements de la foudre et corrosions de l'acide. Certains évocateurs œuvrent au service d'armées comme artilleurs spécialisés. D'autres utilisent leur pouvoir pour protéger autrui, tandis que d'autres encore cherchent avant tout à briller."
+   ]
+  }
+ }
+]

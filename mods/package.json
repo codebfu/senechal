@@ -4,11 +4,13 @@
     "type": "module",
     "description": "Espace de travail des mods Sénéchal (couche D&D 5e 2024 au-dessus de PlanarAlly).",
     "workspaces": [
-        "bonjour"
+        "bonjour",
+        "packages/*"
     ],
     "scripts": {
-        "build": "npm run build --workspaces",
-        "typecheck": "npm run typecheck --workspaces"
+        "build": "npm run build --workspaces --if-present",
+        "typecheck": "npm run typecheck --workspaces --if-present",
+        "test": "npm run test --workspaces --if-present"
     },
     "devDependencies": {
         "@planarally/mod-api": "file:../mod-api",
@@ -17,6 +19,7 @@
         "typescript": "^6.0.3",
         "vite": "^8.4.5",
         "vue": "^3.5.48",
-        "vue-tsc": "3.4.4"
+        "vue-tsc": "3.4.4",
+        "vitest": "^5.1.2"
     }
 }

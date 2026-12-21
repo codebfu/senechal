@@ -1,0 +1,69 @@
+{
+ "spells": [
+  "339 sorts"
+ ],
+ "monsters": [
+  "341 monstres",
+  "rapproché par FP et CA (valeurs différentes) : Young White Dragon = Jeune dragon blanc",
+  "Ancient Copper Dragon / legendaryActions : 4 entrées en anglais, 3 en français",
+  "Pirate Captain / bonusActions : 0 entrées en anglais, 1 en français",
+  "Sphinx of Valor / actions : 7 entrées en anglais, 4 en français",
+  "Unicorn / bonusActions : 0 entrées en anglais, 1 en français",
+  "Vampire Spawn / traits : 6 entrées en anglais, 2 en français",
+  "Vampire, Vampire Form / traits : 8 entrées en anglais, 4 en français",
+  "sans texte français : Vampire, Bat Form",
+  "sans texte français : Vampire, Mist Form",
+  "Werebear, Human Form / actions : 2 entrées en anglais, 4 en français",
+  "sans texte français : Werebear, Hybrid Form",
+  "sans texte français : Werebear, Bear Form",
+  "Wereboar, Human Form / actions : 2 entrées en anglais, 4 en français",
+  "sans texte français : Wereboar, Hybrid Form",
+  "sans texte français : Wereboar, Boar Form",
+  "Wererat, Human Form / actions : 3 entrées en anglais, 4 en français",
+  "sans texte français : Wererat, Hybrid Form",
+  "sans texte français : Wererat, Rat Form",
+  "Weretiger, Human Form / actions : 3 entrées en anglais, 4 en français",
+  "Weretiger, Human Form / bonusActions : 1 entrées en anglais, 2 en français",
+  "sans texte français : Weretiger, Hybrid Form",
+  "sans texte français : Weretiger, Tiger Form",
+  "Werewolf, Human Form / actions : 3 entrées en anglais, 4 en français",
+  "sans texte français : Werewolf, Hybrid Form",
+  "sans texte français : Werewolf, Wolf Form",
+  "Mule / traits : 2 entrées en anglais, 1 en français",
+  "Mule / reactions : 1 entrées en anglais, 0 en français",
+  "profils français non rapprochés : Pieuvre"
+ ],
+ "magicItems": [
+  "277 objets magiques",
+  "absent des données anglaises, ajouté en français seul : Arc à énergie",
+  "absent des données anglaises, ajouté en français seul : Bâton de l'acrobate",
+  "absent des données anglaises, ajouté en français seul : Bouclier du hussard",
+  "absent des données anglaises, ajouté en français seul : Bouclier sentinelle",
+  "absent des données anglaises, ajouté en français seul : Cape d'invisibilité",
+  "absent des données anglaises, ajouté en français seul : Chapeau mille-sorts",
+  "absent des données anglaises, ajouté en français seul : Élixir de jouvence",
+  "absent des données anglaises, ajouté en français seul : Élixir de santé",
+  "absent des données anglaises, ajouté en français seul : Gants de chapardeur",
+  "absent des données anglaises, ajouté en français seul : Massue tonnante",
+  "absent des données anglaises, ajouté en français seul : Perle nutritive",
+  "absent des données anglaises, ajouté en français seul : Pierres messagères",
+  "absent des données anglaises, ajouté en français seul : Potion d'invulnérabilité",
+  "absent des données anglaises, ajouté en français seul : Potion de vitalité",
+  "absent des données anglaises, ajouté en français seul : Sceptre de résurrection"
+ ],
+ "rules": [
+  "15 conditions",
+  "17 feats",
+  "4 backgrounds",
+  "9 species",
+  "24 subspecies",
+  "67 traits",
+  "12 classes",
+  "12 subclasses",
+  "232 features"
+ ],
+ "equipment": [
+  "182 objets",
+  "182 entrées françaises lues"
+ ]
+}

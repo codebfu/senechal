@@ -1,0 +1,80 @@
+{
+    "_comment": "Termes de jeu du SRD 5.2.1 : identifiant 5e-database → nom français officiel (vérifiés dans le PDF par build.py).",
+    "abilities": {"str": "Force", "dex": "Dextérité", "con": "Constitution", "int": "Intelligence", "wis": "Sagesse", "cha": "Charisme"},
+    "abilityAbbreviations": {"str": "For", "dex": "Dex", "con": "Con", "int": "Int", "wis": "Sag", "cha": "Cha"},
+    "skills": {
+        "acrobatics": "Acrobaties", "animal-handling": "Dressage", "arcana": "Arcanes", "athletics": "Athlétisme",
+        "deception": "Tromperie", "history": "Histoire", "insight": "Perspicacité", "intimidation": "Intimidation",
+        "investigation": "Investigation", "medicine": "Médecine", "nature": "Nature", "perception": "Perception",
+        "performance": "Représentation", "persuasion": "Persuasion", "religion": "Religion",
+        "sleight-of-hand": "Escamotage", "stealth": "Discrétion", "survival": "Survie"
+    },
+    "conditions": {
+        "blinded": "Aveuglé", "charmed": "Charmé", "deafened": "Assourdi", "exhaustion": "Épuisement",
+        "frightened": "Effrayé", "grappled": "Agrippé", "incapacitated": "Neutralisé", "invisible": "Invisible",
+        "paralyzed": "Paralysé", "petrified": "Pétrifié", "poisoned": "Empoisonné", "prone": "À terre",
+        "restrained": "Entravé", "stunned": "Étourdi", "unconscious": "Inconscient"
+    },
+    "damageTypes": {
+        "acid": "acide", "bludgeoning": "contondants", "cold": "froid", "fire": "feu", "force": "force",
+        "lightning": "foudre", "necrotic": "nécrotiques", "piercing": "perforants", "poison": "poison",
+        "psychic": "psychiques", "radiant": "radiants", "slashing": "tranchants", "thunder": "tonnerre"
+    },
+    "classes": {
+        "barbarian": "Barbare", "bard": "Barde", "cleric": "Clerc", "druid": "Druide", "fighter": "Guerrier",
+        "monk": "Moine", "paladin": "Paladin", "ranger": "Rôdeur", "rogue": "Roublard", "sorcerer": "Ensorceleur",
+        "warlock": "Occultiste", "wizard": "Magicien"
+    },
+    "subclasses": {
+        "path-of-the-berserker": "Voie du Berserker", "college-of-lore": "Collège du Savoir",
+        "life-domain": "Domaine de la Vie", "circle-of-the-land": "Cercle de la Terre", "champion": "Champion",
+        "warrior-of-the-open-hand": "Credo de la Paume", "oath-of-devotion": "Serment de Dévotion",
+        "hunter": "Chasseur", "thief": "Voleur", "draconic-sorcery": "Sorcellerie draconique",
+        "fiend-patron": "Protecteur Fiélon", "evoker": "Évocateur"
+    },
+    "species": {
+        "dragonborn": "Drakéide", "dwarf": "Nain", "elf": "Elfe", "gnome": "Gnome", "goliath": "Goliath",
+        "halfling": "Halfelin", "human": "Humain", "orc": "Orc", "tiefling": "Tieffelin"
+    },
+    "backgrounds": {"acolyte": "Acolyte", "criminal": "Criminel", "sage": "Sage", "soldier": "Soldat"},
+    "feats": {
+        "alert": "Vigilant", "magic-initiate": "Initié à la magie", "savage-attacker": "Sauvagerie martiale",
+        "skilled": "Doué", "ability-score-improvement": "Amélioration de caractéristique", "grappler": "Empoigneur",
+        "archery": "Archerie", "defense": "Défense", "great-weapon-fighting": "Armes à deux mains",
+        "two-weapon-fighting": "Combat à deux armes", "boon-of-combat-prowess": "Faveur de prouesse martiale",
+        "boon-of-dimensional-travel": "Faveur de déplacement dimensionnel", "boon-of-fate": "Faveur du destin",
+        "boon-of-irresistible-offense": "Faveur d'attaque irrésistible", "boon-of-spell-recall": "Faveur de mémoire magique",
+        "boon-of-the-night-spirit": "Faveur de l'esprit nocturne", "boon-of-truesight": "Faveur de Vision lucide"
+    },
+    "weaponProperties": {
+        "ammunition": "Munitions", "finesse": "Finesse", "heavy": "Lourde", "light": "Légère", "loading": "Chargement",
+        "range": "Portée", "reach": "Allonge", "thrown": "Lancer", "two-handed": "Deux mains", "versatile": "Polyvalente"
+    },
+    "weaponMasteries": {
+        "cleave": "Enchaînement", "graze": "Écorchure", "nick": "Coup double", "push": "Poussée", "sap": "Sape",
+        "slow": "Ralentissement", "topple": "Renversement", "vex": "Ouverture"
+    },
+    "schools": {
+        "abjuration": "Abjuration", "conjuration": "Invocation", "divination": "Divination", "enchantment": "Enchantement",
+        "evocation": "Évocation", "illusion": "Illusion", "necromancy": "Nécromancie", "transmutation": "Transmutation"
+    },
+    "alignments": {
+        "lawful-good": "Loyal Bon", "neutral-good": "Neutre Bon", "chaotic-good": "Chaotique Bon",
+        "lawful-neutral": "Loyal Neutre", "neutral": "Neutre", "chaotic-neutral": "Chaotique Neutre",
+        "lawful-evil": "Loyal Mauvais", "neutral-evil": "Neutre Mauvais", "chaotic-evil": "Chaotique Mauvais",
+        "unaligned": "non aligné"
+    },
+    "sizes": {"Tiny": "TP", "Small": "P", "Medium": "M", "Large": "G", "Huge": "TG", "Gargantuan": "Gig"},
+    "creatureTypes": {
+        "aberration": "Aberration", "beast": "Bête", "celestial": "Céleste", "construct": "Artificiel",
+        "dragon": "Dragon", "elemental": "Élémentaire", "fey": "Fée", "fiend": "Fiélon", "giant": "Géant",
+        "humanoid": "Humanoïde", "monstrosity": "Monstruosité", "ooze": "Vase", "plant": "Plante", "undead": "Mort-vivant"
+    },
+    "languages": {
+        "common": "commun", "common-sign-language": "langue multiverselle des signes", "draconic": "draconique",
+        "dwarvish": "nain", "elvish": "elfique", "giant": "géant", "gnomish": "gnome", "goblin": "gobelin",
+        "halfling": "halfelin", "orc": "orc", "abyssal": "abyssal", "celestial": "céleste", "deep-speech": "profond",
+        "druidic": "druidique", "infernal": "infernal", "primordial": "primordial", "sylvan": "sylvestre",
+        "thieves-cant": "argot des voleurs", "undercommon": "commun des profondeurs"
+    }
+}

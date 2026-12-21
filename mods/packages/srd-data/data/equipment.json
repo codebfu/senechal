@@ -1,0 +1,6562 @@
+[
+ {
+  "id": "acid",
+  "name": {
+   "fr": "Acide",
+   "en": "Acid"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Lorsque vous effectuez l'action Attaque, vous pouvez remplacer l'une de vos attaques par le jet d'une fiole d'acide. Ciblez une créature ou un objet que vous voyez dans un rayon de 6 m. La cible doit réussir un jet de sauvegarde de Dextérité (DD égal à 8 + votre modificateur de Dextérité + votre bonus de maîtrise) sous peine de subir 2d6 dégâts d'acide.",
+   "en": "When you take the Attack action, you can replace one of your attacks with throwing a vial of Acid. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d6 Acid damage."
+  }
+ },
+ {
+  "id": "alchemists-fire",
+  "name": {
+   "fr": "Feu grégeois",
+   "en": "Alchemist's Fire"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Lorsque vous effectuez l'action Attaque, vous pouvez remplacer l'une de vos attaques par le jet d'une flasque de feu grégeois. Ciblez une créature ou un objet que vous voyez dans un rayon de 6 m. La cible doit réussir un jet de sauvegarde de Dextérité (DD égal à 8 + votre modificateur de Dextérité + votre bonus de maîtrise) sous peine de subir 1d4 dégâts de feu et de prendre feu (cf. « Glossaire de règles »).",
+   "en": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Alchemist's Fire. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 1d4 Fire damage and start burning (see “Rules Glossary”)."
+  }
+ },
+ {
+  "id": "alchemists-supplies",
+  "name": {
+   "fr": "Matériel d'alchimiste",
+   "en": "Alchemist's Supplies"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 8,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Intelligence Poids : 4 kg | Utilisation : identifier une substance (DD 15), allumer un | feu (DD 15) | Artisanat : acide, feu grégeois, huile, papier, parfum, | sacoche à composantes",
+   "en": null
+  }
+ },
+ {
+  "id": "amulet",
+  "name": {
+   "fr": "Amulette",
+   "en": "Amulet"
+  },
+  "categories": [
+   "adventuring-gear",
+   "holy-symbols"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield."
+  }
+ },
+ {
+  "id": "antitoxin",
+  "name": {
+   "fr": "Antidote",
+   "en": "Antitoxin"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Par une action Bonus, vous pouvez boire le contenu d'une fiole d'antidote pour recevoir l'Avantage aux jets de sauvegarde visant à éviter l'état Empoisonné pendant 1 heure ou à y mettre un terme.",
+   "en": "As a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour."
+  }
+ },
+ {
+  "id": "arrows",
+  "name": {
+   "fr": "Flèches",
+   "en": "Arrows"
+  },
+  "categories": [
+   "ammunition"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "backpack",
+  "name": {
+   "fr": "Sac à dos",
+   "en": "Backpack"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un sac à dos contient jusqu'à 15 kg pour un volume de 30 litres ou 0,03 m3. Il peut également servir de sacoche de selle.",
+   "en": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag."
+  }
+ },
+ {
+  "id": "bagpipes",
+  "name": {
+   "fr": "Cornemuse",
+   "en": "Bagpipes"
+  },
+  "categories": [
+   "musical-instruments",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 30,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "ball-bearings",
+  "name": {
+   "fr": "Billes",
+   "en": "Ball bearings"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Par une action Utilisation, vous pouvez déverser les billes de leur sacoche. Elles se répandent sur une suface plane de 3 m x 3 m, à une distance maximale de 3 m. Une créature qui traverse cette zone pour la première fois d'un tour doit réussir un jet de sauvegarde de Dextérité DD 10 sous peine de subir l'état À terre. 10 minutes sont nécessaires pour récupérer les billes.",
+   "en": "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-footsquare area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings."
+  }
+ },
+ {
+  "id": "barrel",
+  "name": {
+   "fr": "Tonneau",
+   "en": "Barrel"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 70,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un tonneau contient jusqu'à 140 litres de liquide ou 0,12 m3 de solide.",
+   "en": "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
+  }
+ },
+ {
+  "id": "basket",
+  "name": {
+   "fr": "Panier",
+   "en": "Basket"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un panier contient jusqu'à 20 kg pour un volume de 60 litres ou 0,06 m3.",
+   "en": "A Basket holds up to 40 pounds within 2 cubic feet."
+  }
+ },
+ {
+  "id": "battleaxe",
+  "name": {
+   "fr": "Hache d'armes",
+   "en": "Battleaxe"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 4,
+  "damage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "twoHandedDamage": {
+   "damage_dice": "1d10",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "versatile"
+  ],
+  "mastery": "topple",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "bedroll",
+  "name": {
+   "fr": "Sac de couchage",
+   "en": "Bedroll"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 25,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un sac de couchage permet à une créature de taille P ou M de dormir. Dans un sac de couchage, vous réussissez automatiquement vos jets de sauvegarde contre le froid extrême (cf. « Boîte à outils ludique »).",
+   "en": "A Bedroll sleeps one Small or Medium creature. While in a Bedroll, you automatically succeed on saving throws against extreme cold (see “Gameplay Toolbox”)."
+  }
+ },
+ {
+  "id": "bell",
+  "name": {
+   "fr": "Cloche",
+   "en": "Bell"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Actionnée par une action Utilisation, une cloche produit un son audible à 18 m.",
+   "en": "When rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away."
+  }
+ },
+ {
+  "id": "blanket",
+  "name": {
+   "fr": "Couverture",
+   "en": "Blanket"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Enveloppé dans une couverture, vous avez l'Avantage aux jets de sauvegarde contre le froid extrême (cf. « Boîte à outils ludique »).",
+   "en": "While wrapped in a blanket, you have Advantage on saving throws against extreme cold (see “Gameplay Toolbox”)."
+  }
+ },
+ {
+  "id": "block-and-tackle",
+  "name": {
+   "fr": "Palan",
+   "en": "Block and tackle"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un palan vous permet de soulever jusqu'à quatre fois le poids que vous pouvez normalement soulever.",
+   "en": "A Block and Tackle allows you to hoist up to four times the weight you can normally lift."
+  }
+ },
+ {
+  "id": "blowgun",
+  "name": {
+   "fr": "Sarbacane",
+   "en": "Blowgun"
+  },
+  "categories": [
+   "martial-weapons",
+   "martial-ranged-weapons",
+   "ranged-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": {
+   "damage_dice": "1",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 25,
+   "long": 100
+  },
+  "throwRange": null,
+  "properties": [
+   "ammunition",
+   "loading"
+  ],
+  "mastery": "vex",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "book",
+  "name": {
+   "fr": "Livre",
+   "en": "Book"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un livre traite de fiction ou de non-fiction. Si vous consultez un livre de non-fiction précis sur son sujet, vous recevez un bonus de +5 aux tests d'Intelligence (Arcanes, Histoire, Nature ou Religion) que vous effectuez sur ce sujet.",
+   "en": "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic."
+  }
+ },
+ {
+  "id": "bolts",
+  "name": {
+   "fr": "Carreaux",
+   "en": "Bolts"
+  },
+  "categories": [
+   "ammunition"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 1.5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "bottle-glass",
+  "name": {
+   "fr": "Bouteille, verre",
+   "en": "Bottle, Glass"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une bouteille en verre peut contenir jusqu'à 75 cl.",
+   "en": "A Glass Bottle holds up to 11/2 pints."
+  }
+ },
+ {
+  "id": "breastplate",
+  "name": {
+   "fr": "Cuirasse",
+   "en": "Breastplate"
+  },
+  "categories": [
+   "armor",
+   "medium-armor"
+  ],
+  "cost": {
+   "quantity": 400,
+   "unit": "gp"
+  },
+  "weight": 20,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 14,
+   "dex_bonus": true,
+   "max_bonus": 2
+  },
+  "strMinimum": 0,
+  "stealthDisadvantage": false,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "brewers-supplies",
+  "name": {
+   "fr": "Matériel de brasseur",
+   "en": "Brewer's Supplies"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 20,
+   "unit": "gp"
+  },
+  "weight": 9,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Intelligence Poids : 4,5 kg | Utilisation : détecter qu'une boisson est empoisonnée | (DD 15), identifier un alcool (DD 10) | Artisanat : antidote",
+   "en": null
+  }
+ },
+ {
+  "id": "bucket",
+  "name": {
+   "fr": "Seau",
+   "en": "Bucket"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "cp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un seau contient 15 litres de liquide ou 0,015 m3.",
+   "en": "A Bucket holds up to half a cubic foot of contents."
+  }
+ },
+ {
+  "id": "bullets-firearm",
+  "name": {
+   "fr": "Balles d'arme à feu",
+   "en": "Bullets, Firearm"
+  },
+  "categories": [
+   "ammunition"
+  ],
+  "cost": {
+   "quantity": 3,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "bullets-sling",
+  "name": {
+   "fr": "Billes de fronde",
+   "en": "Bullets, Sling"
+  },
+  "categories": [
+   "ammunition"
+  ],
+  "cost": {
+   "quantity": 4,
+   "unit": "cp"
+  },
+  "weight": 1.5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "burglars-pack",
+  "name": {
+   "fr": "Paquetage de cambrioleur",
+   "en": "Burglar's Pack"
+  },
+  "categories": [
+   "adventuring-gear",
+   "equipment-packs"
+  ],
+  "cost": {
+   "quantity": 16,
+   "unit": "gp"
+  },
+  "weight": 20,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": [
+   {
+    "item": {
+     "index": "backpack",
+     "name": "Backpack",
+     "url": "/api/2024/equipment/backpack"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "ball-bearings",
+     "name": "Ball bearings",
+     "url": "/api/2024/equipment/ball-bearings"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "bell",
+     "name": "Bell",
+     "url": "/api/2024/equipment/bell"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "candle",
+     "name": "Candle",
+     "url": "/api/2024/equipment/candle"
+    },
+    "quantity": 10
+   },
+   {
+    "item": {
+     "index": "crowbar",
+     "name": "Crowbar",
+     "url": "/api/2024/equipment/crowbar"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "lantern-hooded",
+     "name": "Lantern, Hooded",
+     "url": "/api/2024/equipment/lantern-hooded"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "flask",
+     "name": "Flask",
+     "url": "/api/2024/equipment/flask"
+    },
+    "quantity": 7
+   },
+   {
+    "item": {
+     "index": "oil",
+     "name": "Oil",
+     "url": "/api/2024/equipment/oil"
+    },
+    "quantity": 7
+   },
+   {
+    "item": {
+     "index": "rations",
+     "name": "Rations",
+     "url": "/api/2024/equipment/rations"
+    },
+    "quantity": 5
+   },
+   {
+    "item": {
+     "index": "rope",
+     "name": "Rope",
+     "url": "/api/2024/equipment/rope"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "tinderbox",
+     "name": "Tinderbox",
+     "url": "/api/2024/equipment/tinderbox"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "waterskin",
+     "name": "Waterskin",
+     "url": "/api/2024/equipment/waterskin"
+    },
+    "quantity": 1
+   }
+  ],
+  "description": {
+   "fr": "Le paquetage de cambrioleur contient les objets suivants : sac à dos, billes, boîte à amadou, 10 bougies, cloche, corde, 7 flasques d'huile, lanterne à capote, outre, pied-de-biche, 5 jours de rations.",
+   "en": "A Burglar's Pack contains the following items: Backpack, Ball Bearings, Bell, 10 Candles, Crowbar, Hooded Lantern, 7 flasks of Oil, 5 days of Rations, Rope, Tinderbox, and Waterskin."
+  }
+ },
+ {
+  "id": "calligraphers-supplies",
+  "name": {
+   "fr": "Matériel de calligraphe",
+   "en": "Calligrapher's Supplies"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Dextérité Poids : 2,5 kg | Utilisation : écrire des textes avec des fioritures impres- | sionnantes qui le prémunissent contre la contrefaçon | (DD 15) | Artisanat : encre, parchemin de sort",
+   "en": null
+  }
+ },
+ {
+  "id": "caltrops",
+  "name": {
+   "fr": "Chausse-trappes",
+   "en": "Caltrops"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Par une action Utilisation, vous pouvez répandre les chausse-trappes depuis leur sac pour couvrir une zone de 1,50 m x 1,50 m à une distance maximale de 1,50 m. Une créature qui traverse cette zone pour la première fois d'un tour doit réussir un jet de sauvegarde de Dextérité DD 15 sous peine de subir 1 dégât perforant et voir sa vitesse réduite à 0 jusqu'au début de son tour suivant. 10 minutes sont nécessaires pour récupérer les chausse-trappes.",
+   "en": "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops."
+  }
+ },
+ {
+  "id": "candle",
+  "name": {
+   "fr": "Bougie",
+   "en": "Candle"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "cp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Après allumage et pendant 1 heure, une bougie produit une Lumière vive sur un rayon de 1,50 m et une Lumière faible sur 1,50 m de plus.",
+   "en": "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
+  }
+ },
+ {
+  "id": "carpenters-tools",
+  "name": {
+   "fr": "Outils de charpentier",
+   "en": "Carpenter's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 8,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Force Poids : 3 kg | Utilisation : sceller ou forcer une porte ou un contenant | (DD 20) | Artisanat : bâton de combat, bélier portable, coffre, | échelle, gourdin, massue, perche, tonneau, torche",
+   "en": null
+  }
+ },
+ {
+  "id": "cartographer-tools",
+  "name": {
+   "fr": "Outils de cartographe",
+   "en": "Cartographer's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 15,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Sagesse Poids : 3 kg | Utilisation : cartographier une petite région (DD 15) | Artisanat : carte",
+   "en": null
+  }
+ },
+ {
+  "id": "case-crossbow-bolt",
+  "name": {
+   "fr": "Étui pour carreaux d'arbalète",
+   "en": "Case, Crossbow Bolt"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Cet étui peut contenir 20 carreaux d'arbalète.",
+   "en": "A Crossbow Bolt Case holds up to 20 Bolts."
+  }
+ },
+ {
+  "id": "case-map-or-scroll",
+  "name": {
+   "fr": "Étui à cartes ou à parchemins",
+   "en": "Case, Map or Scroll"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "L'étui à cartes ou à parchemins peut contenir 10 feuilles de papier ou 5 feuilles de parchemin.",
+   "en": "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
+  }
+ },
+ {
+  "id": "chain",
+  "name": {
+   "fr": "Chaîne",
+   "en": "Chain"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Par une action Utilisation, vous enroulez une chaîne autour d'une créature non consentante dans un rayon de 1,50 m subissant l'état Agrippé, Entravé ou Neutralisé pour peu que vous réussissiez un test de Force (Athlétisme) DD 13. Si la créature a les jambes enchaînées, elle subit l'état Entravé jusqu'à ce qu'elle se libère. Se libérer de la chaîne nécessite que la créature réussisse un test de Dextérité (Acrobaties) DD 18 au prix d'une action. Briser cette chaîne nécessite de réussir un test de Force (Athlétisme) DD 20 au prix d'une action.",
+   "en": "As a Utilize action, you can wrap a Chain around an unwilling creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Strength (Athletics) check. If the creature's legs are bound, the creature has the Restrained condition until it escapes. Escaping the Chain requires the creature to make a successful DC 18 Dexterity (Acrobatics) check as an action. Bursting the Chain requires a successful DC 20 Strength (Athletics) check as an action."
+  }
+ },
+ {
+  "id": "chain-mail",
+  "name": {
+   "fr": "Cotte de mailles",
+   "en": "Chain Mail"
+  },
+  "categories": [
+   "armor",
+   "heavy-armor"
+  ],
+  "cost": {
+   "quantity": 75,
+   "unit": "gp"
+  },
+  "weight": 55,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 16,
+   "dex_bonus": false,
+   "max_bonus": 0
+  },
+  "strMinimum": 13,
+  "stealthDisadvantage": true,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "chain-shirt",
+  "name": {
+   "fr": "Chemise de mailles",
+   "en": "Chain Shirt"
+  },
+  "categories": [
+   "armor",
+   "medium-armor"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 14,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 13,
+   "dex_bonus": true,
+   "max_bonus": 2
+  },
+  "strMinimum": 0,
+  "stealthDisadvantage": false,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "chest",
+  "name": {
+   "fr": "Coffre",
+   "en": "Chest"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 20,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un coffre contient jusqu'à 0,36 m3.",
+   "en": "A Chest holds up to 12 cubic feet of contents."
+  }
+ },
+ {
+  "id": "climbers-kit",
+  "name": {
+   "fr": "Matériel d'escalade",
+   "en": "Climber's Kit"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 8,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Le matériel d'escalade comprend des crampons de chaussures, des gants, des pitons et un harnais. Par une action Utilisation, vous pouvez recourir au matériel d'escalade pour vous ancrer ; cette précaution prise, vous ne pouvez pas tomber à plus de 7,50 m du point d'ancrage, et vous ne pouvez pas vous en éloigner de plus de 7,50 m sans défaire préalablement l'ancrage par une action Bonus.",
+   "en": "A Climber's Kit includes boot tips, gloves, pitons, and a harness. As a Utilize action, you can use the Climber's Kit to anchor yourself; when you do, you can't fall more than 25 feet from the anchor point, and you can't move more than 25 feet from there without undoing the anchor as a Bonus Action."
+  }
+ },
+ {
+  "id": "clothes-fine",
+  "name": {
+   "fr": "Beaux habits",
+   "en": "Clothes, Fine"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 15,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Les beaux habits sont fabriqués dans des tissus coûteux et dotés d'ornements élaborés. Certains événements et lieux n'acceptent que les personnes portant de tels vêtements.",
+   "en": "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes."
+  }
+ },
+ {
+  "id": "clothes-travelers",
+  "name": {
+   "fr": "Tenue de voyage",
+   "en": "Clothes, Traveler's"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 4,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "La tenue de voyage comprend des vêtements résistants, conçus pour voyager dans divers environnements.",
+   "en": "Traveler's Clothes are resilient garments designed for travel in various environments."
+  }
+ },
+ {
+  "id": "club",
+  "name": {
+   "fr": "Gourdin",
+   "en": "Club"
+  },
+  "categories": [
+   "melee-weapons",
+   "simple-melee-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "sp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d4",
+   "damage_type": {
+    "index": "bludgeoning",
+    "name": "Bludgeoning",
+    "url": "/api/2024/damage-types/bludgeoning"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "light"
+  ],
+  "mastery": "slow",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "cobblers-tools",
+  "name": {
+   "fr": "Outils de cordonnier",
+   "en": "Cobbler's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Dextérité Poids : 2,5 kg | Utilisation : modifier des chaussures afin d'octroyer | l'Avantage au prochain test de Dextérité (Acrobaties) | de leur porteur (DD 10) | Artisanat : matériel d'escalade",
+   "en": null
+  }
+ },
+ {
+  "id": "component-pouch",
+  "name": {
+   "fr": "Sacoche à composantes",
+   "en": "Component Pouch"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une sacoche à composantes est étanche et divisée en compartiments qui permettent d'y ranger toutes les composantes matérielles gratuites de vos sorts.",
+   "en": "A Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells."
+  }
+ },
+ {
+  "id": "cooks-utensils",
+  "name": {
+   "fr": "Ustensiles de cuisinier",
+   "en": "Cook's Utensils"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 8,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Sagesse Poids : 4 kg | Utilisation : améliorer la saveur des aliments (DD 10), | détecter si un plat est avarié ou empoisonné (DD 15) | Artisanat : rations",
+   "en": null
+  }
+ },
+ {
+  "id": "costume",
+  "name": {
+   "fr": "Costume",
+   "en": "Costume"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 4,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Vêtu d'un costume, vous avez l'Avantage aux tests de caractéristique visant à vous faire passer pour la personne ou le type de personne qu'il représente.",
+   "en": "While wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents."
+  }
+ },
+ {
+  "id": "crowbar",
+  "name": {
+   "fr": "Pied-de-biche",
+   "en": "Crowbar"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Le pied-de-biche vous octroie l'Avantage aux tests de Force chaque fois que son effet de levier peut être pris en compte.",
+   "en": "Using a Crowbar gives you Advantage on Strength checks where the Crowbar's leverage can be applied."
+  }
+ },
+ {
+  "id": "crystal",
+  "name": {
+   "fr": "Cristal",
+   "en": "Crystal"
+  },
+  "categories": [
+   "arcane-foci",
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "dagger",
+  "name": {
+   "fr": "Dague",
+   "en": "Dagger"
+  },
+  "categories": [
+   "melee-weapons",
+   "simple-melee-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": {
+   "damage_dice": "1d4",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": {
+   "normal": 20,
+   "long": 60
+  },
+  "properties": [
+   "finesse",
+   "light",
+   "thrown"
+  ],
+  "mastery": "nick",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "dart",
+  "name": {
+   "fr": "Fléchette",
+   "en": "Dart"
+  },
+  "categories": [
+   "ranged-weapons",
+   "simple-ranged-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 0.25,
+  "damage": {
+   "damage_dice": "1d4",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 20,
+   "long": 60
+  },
+  "throwRange": {
+   "normal": 20,
+   "long": 60
+  },
+  "properties": [
+   "finesse",
+   "thrown"
+  ],
+  "mastery": "vex",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "dice",
+  "name": {
+   "fr": "Dés",
+   "en": "Dice"
+  },
+  "categories": [
+   "gaming-sets",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "sp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "diplomat-pack",
+  "name": {
+   "fr": "Paquetage de diplomate",
+   "en": "Diplomat's Pack"
+  },
+  "categories": [
+   "adventuring-gear",
+   "equipment-packs"
+  ],
+  "cost": {
+   "quantity": 39,
+   "unit": "gp"
+  },
+  "weight": 20,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": [
+   {
+    "item": {
+     "index": "chest",
+     "name": "Chest",
+     "url": "/api/2024/equipment/chest"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "clothes-fine",
+     "name": "Clothes, Fine",
+     "url": "/api/2024/equipment/clothes-fine"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "ink",
+     "name": "Ink",
+     "url": "/api/2024/equipment/ink"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "ink-pen",
+     "name": "Ink Pen",
+     "url": "/api/2024/equipment/ink-pen"
+    },
+    "quantity": 5
+   },
+   {
+    "item": {
+     "index": "lamp",
+     "name": "Lamp",
+     "url": "/api/2024/equipment/lamp"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "case-map-or-scroll",
+     "name": "Case, Map or Scroll",
+     "url": "/api/2024/equipment/case-map-or-scroll"
+    },
+    "quantity": 2
+   },
+   {
+    "item": {
+     "index": "flask",
+     "name": "Flask",
+     "url": "/api/2024/equipment/flask"
+    },
+    "quantity": 4
+   },
+   {
+    "item": {
+     "index": "oil",
+     "name": "Oil",
+     "url": "/api/2024/equipment/oil"
+    },
+    "quantity": 4
+   },
+   {
+    "item": {
+     "index": "paper",
+     "name": "Paper",
+     "url": "/api/2024/equipment/paper"
+    },
+    "quantity": 5
+   },
+   {
+    "item": {
+     "index": "parchment",
+     "name": "Parchment",
+     "url": "/api/2024/equipment/parchment"
+    },
+    "quantity": 5
+   },
+   {
+    "item": {
+     "index": "perfume",
+     "name": "Perfume",
+     "url": "/api/2024/equipment/perfume"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "tinderbox",
+     "name": "Tinderbox",
+     "url": "/api/2024/equipment/tinderbox"
+    },
+    "quantity": 1
+   }
+  ],
+  "description": {
+   "fr": "Le paquetage de diplomate contient les objets suivants : beaux habits, boîte à amadou, coffre, encre, 2 étuis à cartes et à parchemins, 5 feuilles de papier, 5 feuilles de parchemin, 4 flasques d'huile, lampe, 5 porte-plume, parfum.",
+   "en": "A Diplomat's Pack contains the following items: Chest, Fine Clothes, Ink, 5 Ink Pens, Lamp, 2 Map or Scroll Cases, 4 flasks of Oil, 5 sheets of Paper, 5 sheets of Parchment, Perfume, and Tinderbox."
+  }
+ },
+ {
+  "id": "disguise-kit",
+  "name": {
+   "fr": "Accessoires de déguisement",
+   "en": "Disguise Kit"
+  },
+  "categories": [
+   "adventuring-gear",
+   "other-tools"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Charisme Poids : 1,5 kg | Utilisation : appliquer du maquillage (DD 10) | Artisanat : costume",
+   "en": null
+  }
+ },
+ {
+  "id": "dragonchess",
+  "name": {
+   "fr": "Échecs draconiques",
+   "en": "Dragonchess"
+  },
+  "categories": [
+   "gaming-sets",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "drum",
+  "name": {
+   "fr": "Tambour",
+   "en": "Drum"
+  },
+  "categories": [
+   "musical-instruments",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 6,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "dulcimer",
+  "name": {
+   "fr": "Tympanon",
+   "en": "Dulcimer"
+  },
+  "categories": [
+   "musical-instruments",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 10,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "dungeoneer-pack",
+  "name": {
+   "fr": "Paquetage d'exploration souterraine",
+   "en": "Dungeoneer's Pack"
+  },
+  "categories": [
+   "adventuring-gear",
+   "equipment-packs"
+  ],
+  "cost": {
+   "quantity": 12,
+   "unit": "gp"
+  },
+  "weight": 55,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": [
+   {
+    "item": {
+     "index": "backpack",
+     "name": "Backpack",
+     "url": "/api/2024/equipment/backpack"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "caltrops",
+     "name": "Caltrops",
+     "url": "/api/2024/equipment/caltrops"
+    },
+    "quantity": 10
+   },
+   {
+    "item": {
+     "index": "crowbar",
+     "name": "Crowbar",
+     "url": "/api/2024/equipment/crowbar"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "flask",
+     "name": "Flask",
+     "url": "/api/2024/equipment/flask"
+    },
+    "quantity": 2
+   },
+   {
+    "item": {
+     "index": "oil",
+     "name": "Oil",
+     "url": "/api/2024/equipment/oil"
+    },
+    "quantity": 2
+   },
+   {
+    "item": {
+     "index": "rations",
+     "name": "Rations",
+     "url": "/api/2024/equipment/rations"
+    },
+    "quantity": 10
+   },
+   {
+    "item": {
+     "index": "rope",
+     "name": "Rope",
+     "url": "/api/2024/equipment/rope"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "tinderbox",
+     "name": "Tinderbox",
+     "url": "/api/2024/equipment/tinderbox"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "torch",
+     "name": "Torch",
+     "url": "/api/2024/equipment/torch"
+    },
+    "quantity": 10
+   },
+   {
+    "item": {
+     "index": "waterskin",
+     "name": "Waterskin",
+     "url": "/api/2024/equipment/waterskin"
+    },
+    "quantity": 1
+   }
+  ],
+  "description": {
+   "fr": "Le paquetage d'exploration souterraine contient les objets suivants : sac à dos, boîte à amadou, chaussetrappes, corde, 2 flasques d'huile, 10 jours de rations, outre, pied-de-biche, 10 torches.",
+   "en": "A Dungeoneer's Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+  }
+ },
+ {
+  "id": "emblem",
+  "name": {
+   "fr": "Emblème",
+   "en": "Emblem"
+  },
+  "categories": [
+   "adventuring-gear",
+   "holy-symbols"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield."
+  }
+ },
+ {
+  "id": "entertainers-pack",
+  "name": {
+   "fr": "Paquetage d'artiste",
+   "en": "Entertainer's Pack"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 40,
+   "unit": "gp"
+  },
+  "weight": null,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": [
+   {
+    "item": {
+     "index": "backpack",
+     "name": "Backpack",
+     "url": "/api/2024/equipment/backpack"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "bedroll",
+     "name": "Bedroll",
+     "url": "/api/2024/equipment/bedroll"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "costume",
+     "name": "Costume",
+     "url": "/api/2024/equipment/costume"
+    },
+    "quantity": 2
+   },
+   {
+    "item": {
+     "index": "candle",
+     "name": "Candle",
+     "url": "/api/2024/equipment/candle"
+    },
+    "quantity": 5
+   },
+   {
+    "item": {
+     "index": "rations",
+     "name": "Rations",
+     "url": "/api/2024/equipment/rations"
+    },
+    "quantity": 5
+   },
+   {
+    "item": {
+     "index": "waterskin",
+     "name": "Waterskin",
+     "url": "/api/2024/equipment/waterskin"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "disguise-kit",
+     "name": "Disguise Kit",
+     "url": "/api/2024/equipment/disguise-kit"
+    },
+    "quantity": 1
+   }
+  ],
+  "description": {
+   "fr": "Le paquetage d'artiste contient les objets suivants : sac à dos, boîte à amadou, cloche, 3 costumes, 8 flasques d'huile, 9 jours de rations, lanterne sourde, miroir, outre, sac de couchage.",
+   "en": null
+  }
+ },
+ {
+  "id": "explorers-pack",
+  "name": {
+   "fr": "Paquetage d'explorateur",
+   "en": "Explorer's Pack"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 55,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": [
+   {
+    "item": {
+     "index": "backpack",
+     "name": "Backpack",
+     "url": "/api/2024/equipment/backpack"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "bedroll",
+     "name": "Bedroll",
+     "url": "/api/2024/equipment/bedroll"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "oil",
+     "name": "Oil",
+     "url": "/api/2024/equipment/oil"
+    },
+    "quantity": 2
+   },
+   {
+    "item": {
+     "index": "rations",
+     "name": "Rations",
+     "url": "/api/2024/equipment/rations"
+    },
+    "quantity": 10
+   },
+   {
+    "item": {
+     "index": "rope",
+     "name": "Rope",
+     "url": "/api/2024/equipment/rope"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "tinderbox",
+     "name": "Tinderbox",
+     "url": "/api/2024/equipment/tinderbox"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "torch",
+     "name": "Torch",
+     "url": "/api/2024/equipment/torch"
+    },
+    "quantity": 10
+   },
+   {
+    "item": {
+     "index": "waterskin",
+     "name": "Waterskin",
+     "url": "/api/2024/equipment/waterskin"
+    },
+    "quantity": 1
+   }
+  ],
+  "description": {
+   "fr": "Le paquetage d'explorateur contient les objets suivants : sac à dos, sac de couchage, boîte à amadou, corde, 2 flasques d'huile, 10 jours de rations, outre, 10 torches.",
+   "en": "An Explorer’s Pack contains the following items: Backpack, Bedroll, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+  }
+ },
+ {
+  "id": "flail",
+  "name": {
+   "fr": "Fléau d'armes",
+   "en": "Flail"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "bludgeoning",
+    "name": "Bludgeoning",
+    "url": "/api/2024/damage-types/bludgeoning"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [],
+  "mastery": "sap",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "flask",
+  "name": {
+   "fr": "Flasque",
+   "en": "Flask"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "cp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une flasque contient 0,5 litre de liquide.",
+   "en": "A Flask holds up to 1 pint."
+  }
+ },
+ {
+  "id": "flute",
+  "name": {
+   "fr": "Flûte",
+   "en": "Flute"
+  },
+  "categories": [
+   "musical-instruments",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "forgery-kit",
+  "name": {
+   "fr": "Matériel de contrefaçon",
+   "en": "Forgery Kit"
+  },
+  "categories": [
+   "other-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 15,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Dextérité Poids : 2,5 kg | Utilisation : imiter 10 mots ou moins de l'écriture | d'autrui (DD 15), reproduire un cachet de cire (DD 20)",
+   "en": null
+  }
+ },
+ {
+  "id": "glaive",
+  "name": {
+   "fr": "Coutille",
+   "en": "Glaive"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 20,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": {
+   "damage_dice": "1d10",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "heavy",
+   "reach",
+   "two-handed"
+  ],
+  "mastery": "graze",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "glassblowers-tools",
+  "name": {
+   "fr": "Outils de souffleur de verre",
+   "en": "Glassblower's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 30,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Intelligence Poids : 2,5 kg | Utilisation : déterminer ce qu'a contenu un objet en | verre lors des dernières 24 heures (DD 15) | Artisanat : bouteille en verre, fiole, longue-vue, loupe",
+   "en": null
+  }
+ },
+ {
+  "id": "grappling-hook",
+  "name": {
+   "fr": "Grappin",
+   "en": "Grappling Hook"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 4,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Par une action Utilisation, vous lancez le grappin sur une balustrade, un rebord ou une autre prise à une distance maximale de 15 m, et le grappin s'accroche si vous réussissez un test de Dextérité (Acrobaties) DD 13. Si vous aviez attaché une corde au grappin, vous pouvez y grimper.",
+   "en": "As a Utilize action, you can throw the Grappling Hook at a railing, a ledge, or another catch within 50 feet of yourself, and the hook catches on if you succeed on a DC 13 Dexterity (Acrobatics) check. If you tied a Rope to the hook, you can then climb it."
+  }
+ },
+ {
+  "id": "greataxe",
+  "name": {
+   "fr": "Hache à deux mains",
+   "en": "Greataxe"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 30,
+   "unit": "gp"
+  },
+  "weight": 7,
+  "damage": {
+   "damage_dice": "1d12",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "heavy",
+   "two-handed"
+  ],
+  "mastery": "cleave",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "greatclub",
+  "name": {
+   "fr": "Massue",
+   "en": "Greatclub"
+  },
+  "categories": [
+   "melee-weapons",
+   "simple-melee-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "sp"
+  },
+  "weight": 10,
+  "damage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "bludgeoning",
+    "name": "Bludgeoning",
+    "url": "/api/2024/damage-types/bludgeoning"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "two-handed"
+  ],
+  "mastery": "push",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "greatsword",
+  "name": {
+   "fr": "Épée à deux mains",
+   "en": "Greatsword"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": {
+   "damage_dice": "2d6",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "heavy",
+   "two-handed"
+  ],
+  "mastery": "graze",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "halberd",
+  "name": {
+   "fr": "Hallebarde",
+   "en": "Halberd"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 20,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": {
+   "damage_dice": "1d10",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "heavy",
+   "reach",
+   "two-handed"
+  ],
+  "mastery": "cleave",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "half-plate-armor",
+  "name": {
+   "fr": "Demi-plate",
+   "en": "Half-Plate Armor"
+  },
+  "categories": [
+   "armor",
+   "medium-armor"
+  ],
+  "cost": {
+   "quantity": 750,
+   "unit": "gp"
+  },
+  "weight": 40,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 15,
+   "dex_bonus": true,
+   "max_bonus": 2
+  },
+  "strMinimum": 0,
+  "stealthDisadvantage": true,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "hand-crossbow",
+  "name": {
+   "fr": "Arbalète de poing",
+   "en": "Hand Crossbow"
+  },
+  "categories": [
+   "martial-ranged-weapons",
+   "martial-weapons",
+   "ranged-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d6",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 30,
+   "long": 120
+  },
+  "throwRange": null,
+  "properties": [
+   "ammunition",
+   "light",
+   "loading"
+  ],
+  "mastery": "vex",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "handaxe",
+  "name": {
+   "fr": "Hachette",
+   "en": "Handaxe"
+  },
+  "categories": [
+   "melee-weapons",
+   "simple-melee-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d6",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": {
+   "normal": 20,
+   "long": 60
+  },
+  "properties": [
+   "light",
+   "thrown"
+  ],
+  "mastery": "vex",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "healers-kit",
+  "name": {
+   "fr": "Trousse de soins",
+   "en": "Healer's Kit"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une trousse de soins dispose de dix charges. Par une action Utilisation, dépenser une charge permet de stabiliser une créature avec l'état Inconscient et tombée à 0 point de vie sans passer par un test de Sagesse (Médecine).",
+   "en": "A Healer's Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check."
+  }
+ },
+ {
+  "id": "heavy-crossbow",
+  "name": {
+   "fr": "Arbalète lourde",
+   "en": "Heavy Crossbow"
+  },
+  "categories": [
+   "martial-ranged-weapons",
+   "martial-weapons",
+   "ranged-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 18,
+  "damage": {
+   "damage_dice": "1d10",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 100,
+   "long": 400
+  },
+  "throwRange": null,
+  "properties": [
+   "ammunition",
+   "heavy",
+   "loading",
+   "two-handed"
+  ],
+  "mastery": "push",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "herbalism-kit",
+  "name": {
+   "fr": "Matériel d'herboriste",
+   "en": "Herbalism Kit"
+  },
+  "categories": [
+   "other-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Intelligence Poids : 1,5 kg | Utilisation : identifier une plante (DD 10) | Artisanat : antidote, bougie, trousse de soins, | potion de guérison",
+   "en": null
+  }
+ },
+ {
+  "id": "hide-armor",
+  "name": {
+   "fr": "Armure de peaux",
+   "en": "Hide Armor"
+  },
+  "categories": [
+   "armor",
+   "light-armor"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 12,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 12,
+   "dex_bonus": true,
+   "max_bonus": 2
+  },
+  "strMinimum": 0,
+  "stealthDisadvantage": false,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "holy-water",
+  "name": {
+   "fr": "Eau bénite",
+   "en": "Holy Water"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Lorsque vous effectuez l'action Attaque, vous pouvez remplacer l'une de vos attaques par le jet d'une flasque d'eau bénite. Ciblez une créature que vous voyez dans un rayon de 6 m. La cible doit réussir un jet de sauvegarde de Dextérité (DD égal à 8 + votre modificateur de Dextérité + votre bonus de maîtrise) sous peine de subir 2d8 dégâts radiants si elle est de type Fiélon ou Mort-vivant.",
+   "en": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead."
+  }
+ },
+ {
+  "id": "horn",
+  "name": {
+   "fr": "Cor",
+   "en": "Horn"
+  },
+  "categories": [
+   "musical-instruments",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 3,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "hunting-trap",
+  "name": {
+   "fr": "Piège à mâchoires",
+   "en": "Hunting Trap"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 25,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Par une action Utilisation, vous posez un piège à mâchoires, anneau d'acier en dents de scie qui se referme lorsqu'une créature marche sur la plaque de pression centrale. Le piège est ancré par une lourde chaîne à un objet immobile, comme un arbre ou une pointe enfoncée dans le sol. Une créature qui marche sur la plaque doit réussir un jet de sauvegarde de Dextérité DD 13 sous peine de subir 1d4 dégâts perforants et de voir sa Vitesse réduite à 0 jusqu'au début de son tour suivant. Par la suite et jusqu'à ce que la créature se libère du piège, son déplacement est limité par la taille de la chaîne (en règle générale 90 cm de long). Toute créature peut consacrer son action à effectuer un test de Force (Athlétisme) DD 13 et se libère, ou en extrait une autre créature à portée d'allonge, en cas de réussite. Chaque échec au test inflige 1 dégât perforant à la créature piégée.",
+   "en": "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to 0 until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature."
+  }
+ },
+ {
+  "id": "ink",
+  "name": {
+   "fr": "Encre",
+   "en": "Ink"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Conditionnée en bouteille de 30 ml, cette quantité d'encre permet de noircir environ 500 pages.",
+   "en": "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages."
+  }
+ },
+ {
+  "id": "ink-pen",
+  "name": {
+   "fr": "Porte-plume",
+   "en": "Ink Pen"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "cp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Combiné à l'encre, le porte-plume permet d'écrire ou de dessiner.",
+   "en": "Using Ink, an Ink Pen is used to write or draw."
+  }
+ },
+ {
+  "id": "javelin",
+  "name": {
+   "fr": "Javeline",
+   "en": "Javelin"
+  },
+  "categories": [
+   "melee-weapons",
+   "simple-melee-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d6",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": {
+   "normal": 30,
+   "long": 120
+  },
+  "properties": [
+   "thrown"
+  ],
+  "mastery": "slow",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "jewelers-tools",
+  "name": {
+   "fr": "Outils de joaillier",
+   "en": "Jeweler's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Intelligence Poids : 1 kg | Utilisation : déterminer la valeur d'une gemme (DD 15) | Artisanat : focaliseur arcanique, symbole sacré",
+   "en": null
+  }
+ },
+ {
+  "id": "jug",
+  "name": {
+   "fr": "Cruche",
+   "en": "Jug"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "cp"
+  },
+  "weight": 4,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une cruche contient jusqu'à 4 litres de liquide.",
+   "en": "A Jug holds up to 1 gallon."
+  }
+ },
+ {
+  "id": "ladder",
+  "name": {
+   "fr": "Échelle",
+   "en": "Ladder"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "sp"
+  },
+  "weight": 25,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une échelle mesure 3 m de haut. Grimper dessus permet de monter ou descendre.",
+   "en": "A Ladder is 10 feet tall. You must climb to move up or down it. Lamp (5 SP)"
+  }
+ },
+ {
+  "id": "lamp",
+  "name": {
+   "fr": "Lampe",
+   "en": "Lamp"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "sp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une lampe brûle de l'huile comme combustible et produit une Lumière vive sur un rayon de 4,50 m, ainsi qu'une Lumière faible sur 9 m de plus.",
+   "en": "A Lamp burns Oil as fuel to cast Bright Light in a 15- foot radius and Dim Light for an additional 30 feet"
+  }
+ },
+ {
+  "id": "lance",
+  "name": {
+   "fr": "Lance d'arçon",
+   "en": "Lance"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": {
+   "damage_dice": "1d10",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "heavy",
+   "reach",
+   "two-handed"
+  ],
+  "mastery": "topple",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "lantern-bullseye",
+  "name": {
+   "fr": "Lanterne sourde",
+   "en": "Lantern, Bullseye"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une lanterne sourde brûle de l'huile comme combustible et produit une Lumière vive sur un Cône de 18 m, ainsi qu'une Lumière faible sur 18 m de plus.",
+   "en": "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet."
+  }
+ },
+ {
+  "id": "lantern-hooded",
+  "name": {
+   "fr": "Lanterne à capote",
+   "en": "Lantern, Hooded"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une lanterne à capote brûle de l'huile comme combustible et produit une Lumière vive sur un rayon de 9 m, ainsi qu'une Lumière faible sur 9 m de plus. Abaisser la capote par une action Bonus permet de réduire l'éclairage à une Lumière faible sur un rayon de 1,50 m, et la relever de rétablir la pleine lumière.",
+   "en": "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again."
+  }
+ },
+ {
+  "id": "leather-armor",
+  "name": {
+   "fr": "Armure de cuir",
+   "en": "Leather Armor"
+  },
+  "categories": [
+   "armor",
+   "light-armor"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 10,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 11,
+   "dex_bonus": true
+  },
+  "strMinimum": 0,
+  "stealthDisadvantage": false,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "leatherworkers-tools",
+  "name": {
+   "fr": "Outils de tanneur",
+   "en": "Leatherworker's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Dextérité Poids : 2,5 kg | Utilisation : ajouter un motif à un objet en cuir (DD 10) | Artisanat : fouet, fronde, armure de cuir, armure de | cuir clouté, armure de peaux, carquois, étui à car- | reaux d'arbalète, étui à cartes ou à parchemins, outre, | parchemin, sacoche, sac à dos",
+   "en": null
+  }
+ },
+ {
+  "id": "light-crossbow",
+  "name": {
+   "fr": "Arbalète légère",
+   "en": "Light Crossbow"
+  },
+  "categories": [
+   "ranged-weapons",
+   "simple-ranged-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 80,
+   "long": 320
+  },
+  "throwRange": null,
+  "properties": [
+   "ammunition",
+   "loading",
+   "two-handed"
+  ],
+  "mastery": "slow",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "light-hammer",
+  "name": {
+   "fr": "Marteau léger",
+   "en": "Light Hammer"
+  },
+  "categories": [
+   "melee-weapons",
+   "simple-melee-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d4",
+   "damage_type": {
+    "index": "bludgeoning",
+    "name": "Bludgeoning",
+    "url": "/api/2024/damage-types/bludgeoning"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": {
+   "normal": 20,
+   "long": 60
+  },
+  "properties": [
+   "light",
+   "thrown"
+  ],
+  "mastery": "nick",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "lock",
+  "name": {
+   "fr": "Cadenas",
+   "en": "Lock"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un cadenas est livré avec une clef. Sans cette clef, une créature peut crocheter le cadenas à condition de réussir un test de Dextérité (Escamotage) DD 15 avec des outils de voleur.",
+   "en": "A Lock comes with a key. Without the key, a creature can use Thieves' Tools to pick this Lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+  }
+ },
+ {
+  "id": "longbow",
+  "name": {
+   "fr": "Arc long",
+   "en": "Longbow"
+  },
+  "categories": [
+   "martial-ranged-weapons",
+   "martial-weapons",
+   "ranged-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 150,
+   "long": 600
+  },
+  "throwRange": null,
+  "properties": [
+   "ammunition",
+   "heavy",
+   "two-handed"
+  ],
+  "mastery": "slow",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "longsword",
+  "name": {
+   "fr": "Épée longue",
+   "en": "Longsword"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 15,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "twoHandedDamage": {
+   "damage_dice": "1d10",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "versatile"
+  ],
+  "mastery": "sap",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "lute",
+  "name": {
+   "fr": "Luth",
+   "en": "Lute"
+  },
+  "categories": [
+   "musical-instruments",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 35,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "lyre",
+  "name": {
+   "fr": "Lyre",
+   "en": "Lyre"
+  },
+  "categories": [
+   "musical-instruments",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 30,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "mace",
+  "name": {
+   "fr": "Masse d'armes",
+   "en": "Mace"
+  },
+  "categories": [
+   "melee-weapons",
+   "simple-melee-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d6",
+   "damage_type": {
+    "index": "bludgeoning",
+    "name": "Bludgeoning",
+    "url": "/api/2024/damage-types/bludgeoning"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [],
+  "mastery": "sap",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "magnifying-glass",
+  "name": {
+   "fr": "Loupe",
+   "en": "Magnifying Glass"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 100,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une loupe octroie l'Avantage à tout test de caractéristique visant à inspecter ou estimer la valeur d'un objet très détaillé. Démarrer un feu avec une loupe nécessite une lumière aussi vive que celle du soleil, que la lentille concentre sur de l'amadou, lequel s'enflamme au bout d'environ 5 minutes.",
+   "en": "A Magnifying Glass grants Advantage on any ability check made to appraise or inspect a highly detailed item. Lighting a fire with a Magnifying Glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite."
+  }
+ },
+ {
+  "id": "manacles",
+  "name": {
+   "fr": "Menottes",
+   "en": "Manacles"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Par une action Utilisation, vous menottez une créature non consentante de taille P ou de taille M située dans un rayon de 1,50 m et qui subit l'état Agrippé, Entravé ou Neutralisé à condition de réussir un test de Dextérité (Escamotage) DD 13. Tant qu'elle est menottée, la créature subit le Désavantage aux jets d'attaque, ainsi que l'état Entravé si les menottes sont attachées à une chaîne ou à un crochet fixe. Se libérer des menottes nécessite de réussir un test de Dextérité (Escamotage) DD 20 au prix d'une action. Les briser nécessite de réussir un test de Force (Athlétisme) DD 25 au prix d'une action. Chaque paire de menottes est fournie avec une clef. Sans cette clef, une créature peut crocheter la serrure des menottes à condition de réussir un test de Dextérité (Escamotage) DD 15 avec des outils de voleur.",
+   "en": "As a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action.\nEach set of Manacles comes with a key. Without the key, a creature can use Thieves' Tools to pick the Manacles' lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+  }
+ },
+ {
+  "id": "masons-tools",
+  "name": {
+   "fr": "Outils de maçon",
+   "en": "Mason's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 8,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Force Poids : 4 kg | Utilisation : ciseler un symbole ou creuser un trou dans | la pierre (DD 10) | Artisanat : palan",
+   "en": null
+  }
+ },
+ {
+  "id": "map",
+  "name": {
+   "fr": "Carte",
+   "en": "Map"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Si vous consultez une carte précise, vous recevez un bonus de +5 aux tests de Sagesse (Survie) effectués pour trouver votre chemin dans le lieu représenté sur la carte.",
+   "en": "If you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it."
+  }
+ },
+ {
+  "id": "mirror",
+  "name": {
+   "fr": "Miroir",
+   "en": "Mirror"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 0.5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Ce miroir à main en acier est pratique pour se maquiller, mais aussi pour risquer un œil au détour d'un angle et réfléchir la lumière en guise de signal.",
+   "en": "A handheld steel Mirror is useful for personal cosmetics but also for peeking around corners and reflecting light as a signal."
+  }
+ },
+ {
+  "id": "maul",
+  "name": {
+   "fr": "Maillet d'armes",
+   "en": "Maul"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 10,
+  "damage": {
+   "damage_dice": "2d6",
+   "damage_type": {
+    "index": "bludgeoning",
+    "name": "Bludgeoning",
+    "url": "/api/2024/damage-types/bludgeoning"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "heavy",
+   "two-handed"
+  ],
+  "mastery": "topple",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "morningstar",
+  "name": {
+   "fr": "Morgenstern",
+   "en": "Morningstar"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 15,
+   "unit": "gp"
+  },
+  "weight": 4,
+  "damage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": "sap",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "musket",
+  "name": {
+   "fr": "Mousquet",
+   "en": "Musket"
+  },
+  "categories": [
+   "martial-ranged-weapons",
+   "martial-weapons",
+   "ranged-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 500,
+   "unit": "gp"
+  },
+  "weight": 10,
+  "damage": {
+   "damage_dice": "1d12",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 40,
+   "long": 120
+  },
+  "throwRange": null,
+  "properties": [
+   "ammunition",
+   "loading",
+   "two-handed"
+  ],
+  "mastery": "slow",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "navigators-tools",
+  "name": {
+   "fr": "Instruments de navigateur",
+   "en": "Navigator's Tools"
+  },
+  "categories": [
+   "other-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Sagesse Poids : 1 kg | Utilisation : tracer un cap (DD 10), déterminer sa | position en observant les étoiles (DD 15)",
+   "en": null
+  }
+ },
+ {
+  "id": "needles",
+  "name": {
+   "fr": "Dards de sarbacane",
+   "en": "Needles"
+  },
+  "categories": [
+   "ammunition"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "net",
+  "name": {
+   "fr": "Filet",
+   "en": "Net"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Lorsque vous effectuez l'action Attaque, vous pouvez remplacer l'une de vos attaques par le lancer d'un filet. Ciblez une créature que vous voyez à une distance maximale de 4,50 m. La cible doit réussir un jet de sauvegarde de Dextérité (DD égal à 8 + votre modificateur de Dextérité + votre bonus de maîtrise) sous peine de subir l'état Entravé jusqu'à sa libération. La cible réussit automatiquement si elle est de taille TG ou supérieure. Pour être libérée, la cible (ou une créature dans un rayon de 1,50 m d'elle) doit entreprendre une action et effectuer un test de Force (Athlétisme) DD 10, libérant la créature Entravée en cas de réussite. La destruction du filet (CA 10 ; 5 pv ; Immunité aux dégâts contondants, psychiques et de poison) libère également la cible, mettant un terme à l'effet Entravé.",
+   "en": "When you take the Attack action, you can replace one of your attacks with throwing a Net. Target a creature you can see within 15 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or have the Restrained condition until it escapes. The target succeeds automatically if it is Huge or larger.\nTo escape, the target or a creature within 5 feet of it must take an action to make a DC 10 Strength (Athletics) check, freeing the Restrained creature on a success. Destroying the Net (AC 10; 5 HP; Immunity to Bludgeoning, Poison, and Psychic damage) also frees the target, ending the effect."
+  }
+ },
+ {
+  "id": "oil",
+  "name": {
+   "fr": "Huile",
+   "en": "Oil"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "sp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Vous pouvez asperger une créature, un objet ou un espace avec de l'huile ou l'utiliser comme combustible, comme détaillé ci-dessous. Asperger une créature ou un objet. Lorsque vous effectuez l'action Attaque, vous pouvez remplacer l'une de vos attaques par le jet d'une flasque d'huile. Ciblez une créature ou un objet à une distance maximale de 6 m. La cible doit réussir un jet de sauvegarde de Dextérité (DD égal à 8 + votre modificateur de Dextérité + votre bonus de maîtrise) sous peine d'être couverte d'huile. Si elle subit des dégâts de feu avant que l'huile ait séché (ce qui demande 1 minute), la cible subit 5 dégâts de feu supplémentaires, provoqués par l'embrasement de l'huile. Asperger un espace. Entreprendre l'action Utilisation permet d'étaler le contenu d'une flasque d'huile sur un sol plan et de couvrir une zone de 1,50 m de côté dans un rayon de 1,50 m. Embrasée, l'huile brûle jusqu'à la fin du tour 2 rounds après son allumage (soit pendant 12 secondes) et inflige 5 dégâts de feu à toute créature qui pénètre dans la zone ou y termine son tour. Une même créature ne peut subir ces dégâts qu'une fois par tour. Combustible. L'huile sert de combustible pour les lampes et les lanternes. Le contenu d'une flasque d'huile embrasée brûle pendant 6 heures dans une lampe ou une lanterne. Cette durée n'est pas nécessairement consécutive ; vous pouvez éteindre l'huile (par une action Utilisation) et la rallumer jusqu'à ce qu'elle ait brûlé pendant un total de 6 heures.",
+   "en": "You can douse a creature, object, or space with Oil or use it as fuel, as detailed below.\n**Dousing a Creature or an Object.** When you take the Attack action, you can replace one of your attacks with throwing an Oil flask. Target one creature or object within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or be covered in oil. If the target takes Fire damage before the oil dries (after 1 minute), the target takes an extra 5 Fire damage from burning oil.\n**Dousing a Space.** You can take the Utilize action to pour an Oil flask on level ground to cover a 5-foot-square area within 5 feet of yourself. If lit, the oil burns until the end of the turn 2 rounds from when the oil was lit (or 12 seconds) and deals 5 Fire damage to any creature that enters the area or ends its turn there. A creature can take this damage only once per turn.\n**Fuel.**  Oil serves as fuel for Lamps and Lanterns. Once lit, a flask of Oil burns for 6 hours in a Lamp or Lantern. That duration doesn't need to be consecutive; you can extinguish the burning Oil (as a Utilize action) and rekindle it again until it has burned for a total of 6 hours"
+  }
+ },
+ {
+  "id": "orb",
+  "name": {
+   "fr": "Orbe",
+   "en": "Orb"
+  },
+  "categories": [
+   "arcane-foci",
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 20,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "padded-armor",
+  "name": {
+   "fr": "Armure matelassée",
+   "en": "Padded Armor"
+  },
+  "categories": [
+   "armor",
+   "light-armor"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 8,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 11,
+   "dex_bonus": true
+  },
+  "strMinimum": 0,
+  "stealthDisadvantage": true,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "painters-supplies",
+  "name": {
+   "fr": "Matériel de peintre",
+   "en": "Painter's Supplies"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Sagesse Poids : 2,5 kg | Utilisation : produire une image ressemblante de | quelque chose que vous avez vu (DD 10) | Artisanat : focaliseur druidique, symbole sacré",
+   "en": null
+  }
+ },
+ {
+  "id": "pan-flute",
+  "name": {
+   "fr": "Flûte de pan",
+   "en": "Pan flute"
+  },
+  "categories": [
+   "musical-instruments",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 12,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "paper",
+  "name": {
+   "fr": "Papier",
+   "en": "Paper"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "sp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une feuille de papier peut contenir environ 250 mots écrits à la main.",
+   "en": "One sheet of Paper can hold about 250 handwritten words."
+  }
+ },
+ {
+  "id": "parchment",
+  "name": {
+   "fr": "Parchemin",
+   "en": "Parchment"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 3,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une feuille de parchemin peut contenir environ 250 mots écrits à la main.",
+   "en": "One sheet of Parchment can hold about 250 handwritten words."
+  }
+ },
+ {
+  "id": "perfume",
+  "name": {
+   "fr": "Parfum",
+   "en": "Perfume"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Le parfum est présenté dans un flacon de 120 ml. Pendant 1 heure après vous être appliqué du parfum, vous avez l'Avantage aux tests de Charisme (Persuasion) effectués afin d'influencer un Humanoïde Indifférent dans un rayon de 1,5 m.",
+   "en": "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself."
+  }
+ },
+ {
+  "id": "pike",
+  "name": {
+   "fr": "Pique",
+   "en": "Pike"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": {
+   "damage_dice": "1d10",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "heavy",
+   "reach",
+   "two-handed"
+  ],
+  "mastery": "push",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "pistol",
+  "name": {
+   "fr": "Pistolet",
+   "en": "Pistol"
+  },
+  "categories": [
+   "martial-ranged-weapons",
+   "martial-weapons",
+   "ranged-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 250,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": {
+   "damage_dice": "1d10",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 30,
+   "long": 90
+  },
+  "throwRange": null,
+  "properties": [
+   "ammunition",
+   "loading"
+  ],
+  "mastery": "vex",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "poisoners-kit",
+  "name": {
+   "fr": "Matériel d'empoisonneur",
+   "en": "Poisoner's Kit"
+  },
+  "categories": [
+   "other-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Intelligence Poids : 1 kg | Utilisation : déterminer qu'un objet est empoisonné | (DD 10) | Artisanat : poison standard",
+   "en": null
+  }
+ },
+ {
+  "id": "plate-armor",
+  "name": {
+   "fr": "Harnois",
+   "en": "Plate Armor"
+  },
+  "categories": [
+   "armor",
+   "heavy-armor"
+  ],
+  "cost": {
+   "quantity": 1500,
+   "unit": "gp"
+  },
+  "weight": 65,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 18,
+   "dex_bonus": false,
+   "max_bonus": 0
+  },
+  "strMinimum": 15,
+  "stealthDisadvantage": true,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "playing-cards",
+  "name": {
+   "fr": "Cartes à jouer",
+   "en": "Playing Cards"
+  },
+  "categories": [
+   "gaming-sets",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "sp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "poison-basic",
+  "name": {
+   "fr": "Poison standard",
+   "en": "Poison, Basic"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 100,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Par une action Bonus, utiliser une fiole de poison standard vous permet d'enduire une arme ou jusqu'à trois munitions. Une créature qui subit des dégâts perforants ou tranchants de l'arme ou des munitions empoisonnées subit 1d4 dégâts de poison supplémentaires. Une fois appliqué, le poison conserve sa virulence pendant 1 minute ou jusqu'à ce que ces dégâts soient infligés, selon ce qui survient en premier.",
+   "en": "As a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first."
+  }
+ },
+ {
+  "id": "pole",
+  "name": {
+   "fr": "Perche",
+   "en": "Pole"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "cp"
+  },
+  "weight": 7,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une perche mesure 3 m de long. Vous pouvez l'utiliser pour toucher quelque chose à une distance maximale de 3 m. Si vous effectuez un test de Force (Athlétisme) dans le cadre d'un saut en hauteur ou en longueur, utiliser la perche pour sauter vous octroie l'Avantage à ce test.",
+   "en": "A Pole is 10 feet long. You can use it to touch something up to 10 feet away. If you must make a Strength (Athletics) check as part of a High or Long Jump, you can use the Pole to vault, giving yourself Advantage on the check."
+  }
+ },
+ {
+  "id": "pot-iron",
+  "name": {
+   "fr": "Pot en fer",
+   "en": "Pot, Iron"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 10,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un pot en fer contient jusqu'à 4 litres de liquide.",
+   "en": "An Iron Pot holds up to 1 gallon."
+  }
+ },
+ {
+  "id": "potion-of-healing",
+  "name": {
+   "fr": "Potion de guérison",
+   "en": "Potion of Healing"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 0.5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Cette potion est un objet magique. Par une action Bonus, vous pouvez boire une potion de guérison ou l'administrer à une autre créature dans un rayon de 1,50 m. La créature qui boit le liquide magique rouge contenu dans cette fiole récupère 2d4 + 2 points de vie.",
+   "en": "This potion is a magic item. As a Bonus Action, you can drink it or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points."
+  }
+ },
+ {
+  "id": "potters-tools",
+  "name": {
+   "fr": "Outils de potier",
+   "en": "Potter's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Intelligence Poids : 1,5 kg | Utilisation : déterminer ce qu'a contenu un objet en | céramique lors des dernières 24 heures (DD 15) | Artisanat : cruche, lampe",
+   "en": null
+  }
+ },
+ {
+  "id": "pouch",
+  "name": {
+   "fr": "Sacoche",
+   "en": "Pouch"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "sp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une sacoche contient jusqu'à 3 kg pour un volume de 0,006 m3.",
+   "en": "A Pouch holds up to 6 pounds within one-fifth of a cubic foot."
+  }
+ },
+ {
+  "id": "priests-pack",
+  "name": {
+   "fr": "Paquetage d'ecclésiastique",
+   "en": "Priest's Pack"
+  },
+  "categories": [
+   "adventuring-gear",
+   "equipment-packs"
+  ],
+  "cost": {
+   "quantity": 33,
+   "unit": "gp"
+  },
+  "weight": 29,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": [
+   {
+    "item": {
+     "index": "backpack",
+     "name": "Backpack",
+     "url": "/api/2024/equipment/backpack"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "blanket",
+     "name": "Blanket",
+     "url": "/api/2024/equipment/blanket"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "holy-water",
+     "name": "Holy Water",
+     "url": "/api/2024/equipment/holy-water"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "lamp",
+     "name": "Lamp",
+     "url": "/api/2024/equipment/lamp"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "rations",
+     "name": "Rations",
+     "url": "/api/2024/equipment/rations"
+    },
+    "quantity": 7
+   },
+   {
+    "item": {
+     "index": "robe",
+     "name": "Robe",
+     "url": "/api/2024/equipment/robe"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "tinderbox",
+     "name": "Tinderbox",
+     "url": "/api/2024/equipment/tinderbox"
+    },
+    "quantity": 1
+   }
+  ],
+  "description": {
+   "fr": "Le paquetage d'ecclésiastique contient les objets suivants : sac à dos, boîte à amadou, couverture, eau bénite, lampe, 7 jours de rations, robe.",
+   "en": "A Priest's Pack contains the following items: Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, and Tinderbox."
+  }
+ },
+ {
+  "id": "quarterstaff",
+  "name": {
+   "fr": "Bâton de combat",
+   "en": "Quarterstaff"
+  },
+  "categories": [
+   "arcane-foci",
+   "druidic-foci",
+   "melee-weapons",
+   "simple-melee-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "sp"
+  },
+  "weight": 4,
+  "damage": {
+   "damage_dice": "1d6",
+   "damage_type": {
+    "index": "bludgeoning",
+    "name": "Bludgeoning",
+    "url": "/api/2024/damage-types/bludgeoning"
+   }
+  },
+  "twoHandedDamage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "bludgeoning",
+    "name": "Bludgeoning",
+    "url": "/api/2024/damage-types/bludgeoning"
+   }
+  },
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "versatile"
+  ],
+  "mastery": "topple",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "quiver",
+  "name": {
+   "fr": "Carquois",
+   "en": "Quiver"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un carquois peut contenir jusqu'à 20 flèches.",
+   "en": "A Quiver holds up to 20 Arrows."
+  }
+ },
+ {
+  "id": "ram-portable",
+  "name": {
+   "fr": "Bélier portable",
+   "en": "Ram, Portable"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 4,
+   "unit": "gp"
+  },
+  "weight": 35,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Vous pouvez utiliser un bélier portable pour enfoncer les portes. Vous recevez alors un bonus de +4 au test de Force associé. Si un autre personnage vous aide à utiliser le bélier, vous recevez l'Avantage à ce test. | Matériel d'aventurier | Objet Poids Prix | Acide 0,5 kg 25 po | Antidote — 50 po | Beaux habits 3 kg 15 po | Bélier portable 17,5 kg 4 po | Billes 1 kg 1 po | Boîte à amadou 0,5 kg 5 pa | Bougie — 1 pc | Bouteille, verre 1 kg 2 po | Cadenas 0,5 kg 10 po | Carquois 0,5 kg 1 po | Carte — 1 po | Chaîne 5 kg 5 po | Chausse-trappes 1 kg 1 po | Cloche — 1 po | Coffre 12,5 kg 5 po | Corde 2,5 kg 1 po | Costume 2 kg 5 po | Couverture 1,5 kg 5 pa | Cruche 2 kg 2 pc | Eau bénite 0,5 kg 25 po | Échelle 12,5 kg 1 pa | Encre — 10 po | Étui à cartes ou à parchemins 0,5 kg 1 po | Étui pour carreaux d'arbalète 0,5 kg 1 po | Feu grégeois 0,5 kg 50 po | Ficelle — 1 pa | Filet 1,5 kg 1 po | Fiole — 1 po | Flasque 0,5 kg 2 pc | Focaliseur arcanique Variable Variable | Focaliseur druidique Variable Variable | Grappin 2 kg 2 po | Huile 0,5 kg 1 pa | Lampe 0,5 kg 5 pa | Lanterne à capote 1 kg 5 po | Lanterne sourde 1 kg 10 po | Livre 2,5 kg 25 po | Longue-vue 0,5 kg 1 000 po | Loupe — 100 po | Matériel d'escalade 6 kg 25 po | Menottes 3 kg 2 po | Objet Poids Prix | Miroir 250 g 5 po | Munitions Variable Variable | Outre 2,5 kg 2 pa | (pleine) | Palan 2,5 kg 1 po | Panier 1 kg 4 pa | Papier — 2 pa | Paquetage d'artiste 29 kg 40 po | Paquetage d'ecclésiastique 14,5 kg 33 po | Paquetage d'érudit 11 kg 40 po | Paquetage d'explorateur 27,5 kg 10 po | Paquetage d'exploration 27,5 kg 12 po | souterraine | Paquetage de cambrioleur 21 kg 16 po | Paquetage de diplomate 19,5 kg 39 po | Parchemin — 1 pa | Parchemin de sort (1er niveau) — 50 po | Parchemin de sort (sort mineur) — 30 po | Parfum — 5 po | Pelle 2,5 kg 2 po | Perche 3,5 kg 5 pc | Pied-de-biche 2,5 kg 2 po | Piège à mâchoires 12,5 kg 5 po | Pointes en fer 2,5 kg 1 po | Poison standard — 100 po | Porte-plume — 2 pc | Pot en fer 5 kg 2 po | Potion de guérison 250 g 50 po | Rations 1 kg 5 pa | Robe 2 kg 1 po | Sac 250 g 1 pc | Sac à dos 2,5 kg 2 po | Sac de couchage 3,5 kg 1 po | Sacoche 0,5 kg 5 pa | Sacoche à composantes 1 kg 25 po | Seau 1 kg 5 pc | Sifflet — 5 pc | Symbole sacré Variable Variable | Tente 10 kg 2 po | Tenue de voyage 2 kg 2 po | Tonneau 35 kg 2 po | Torche 0,5 kg 1 pc | Trousse de soins 1,5 kg 5 po",
+   "en": "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check."
+  }
+ },
+ {
+  "id": "rapier",
+  "name": {
+   "fr": "Rapière",
+   "en": "Rapier"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "finesse"
+  ],
+  "mastery": "vex",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "rations",
+  "name": {
+   "fr": "Rations",
+   "en": "Rations"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "sp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Les rations sont composées d'aliments de voyage, viande séchée, fruits secs, biscuits et fruits à coque. Voir à « Malnutrition » dans le « Glossaire de règles » pour les risques liés à l'absence de nourriture.",
+   "en": "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See \"Malnutrition\" in \"Rules Glossary\" for the risks of not eating."
+  }
+ },
+ {
+  "id": "reliquary",
+  "name": {
+   "fr": "Reliquaire",
+   "en": "Reliquary"
+  },
+  "categories": [
+   "adventuring-gear",
+   "holy-symbols"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield."
+  }
+ },
+ {
+  "id": "ring-mail",
+  "name": {
+   "fr": "Broigne",
+   "en": "Ring Mail"
+  },
+  "categories": [
+   "armor",
+   "heavy-armor"
+  ],
+  "cost": {
+   "quantity": 30,
+   "unit": "gp"
+  },
+  "weight": 40,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 14,
+   "dex_bonus": false,
+   "max_bonus": 0
+  },
+  "strMinimum": 0,
+  "stealthDisadvantage": true,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "robe",
+  "name": {
+   "fr": "Robe",
+   "en": "Robe"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une robe a une signification professionnelle ou cérémonielle. Certains événements et lieux n'admettent que les personnes vêtues d'une robe d'une couleur donnée ou arborant certains symboles.",
+   "en": "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols."
+  }
+ },
+ {
+  "id": "rod",
+  "name": {
+   "fr": "Sceptre",
+   "en": "Rod"
+  },
+  "categories": [
+   "arcane-foci",
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "rope",
+  "name": {
+   "fr": "Corde",
+   "en": "Rope"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Par une action Utilisation, vous pouvez nouer la corde à condition de réussir un test de Dextérité (Escamotage) DD 10. Rompre la corde nécessite de réussir un test de Force (Athlétisme) DD 20. Attacher une créature non consentante avec la corde nécessite que celle-ci subisse l'état Agrippé, Entravé ou Neutralisé. Si la créature a les jambes attachées, elle subit l'état Entravé jusqu'à ce qu'elle se libère. Se libérer de la corde nécessite que la créature réussisse un test de Dextérité (Acrobaties) DD 15 au prix d'une action.",
+   "en": "As a Utilize action, you can tie a knot with Rope if you succeed on a DC 10 Dexterity (Sleight of Hand) check. The Rope can be burst with a successful DC 20 Strength (Athletics) check.\n You can bind an unwilling creature with the Rope only if the creature has the Grappled, Incapacitated, or Restrained condition. If the creature's legs are bound, the creature has the Restrained condition until it escapes. Escaping the Rope requires the creature to make a successful DC 15 Dexterity (Acrobatics) check as an action."
+  }
+ },
+ {
+  "id": "sack",
+  "name": {
+   "fr": "Sac",
+   "en": "Sack"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "cp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Un sac contient jusqu'à 15 kg pour un volume de 0,03 m3.",
+   "en": "A Sack holds up to 30 pounds within 1 cubic foot."
+  }
+ },
+ {
+  "id": "scale-mail",
+  "name": {
+   "fr": "Armure d'écailles",
+   "en": "Scale Mail"
+  },
+  "categories": [
+   "armor",
+   "medium-armor"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 45,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 14,
+   "dex_bonus": true,
+   "max_bonus": 2
+  },
+  "strMinimum": 0,
+  "stealthDisadvantage": true,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "scholars-pack",
+  "name": {
+   "fr": "Paquetage d'érudit",
+   "en": "Scholar's Pack"
+  },
+  "categories": [
+   "adventuring-gear",
+   "equipment-packs"
+  ],
+  "cost": {
+   "quantity": 40,
+   "unit": "gp"
+  },
+  "weight": 22,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": [
+   {
+    "item": {
+     "index": "backpack",
+     "name": "Backpack",
+     "url": "/api/2024/equipment/backpack"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "blanket",
+     "name": "Blanket",
+     "url": "/api/2024/equipment/blanket"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "book",
+     "name": "Book",
+     "url": "/api/2024/equipment/book"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "ink",
+     "name": "Ink",
+     "url": "/api/2024/equipment/ink"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "ink-pen",
+     "name": "Ink Pen",
+     "url": "/api/2024/equipment/ink-pen"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "lamp",
+     "name": "Lamp",
+     "url": "/api/2024/equipment/lamp"
+    },
+    "quantity": 1
+   },
+   {
+    "item": {
+     "index": "oil",
+     "name": "Oil",
+     "url": "/api/2024/equipment/oil"
+    },
+    "quantity": 10
+   },
+   {
+    "item": {
+     "index": "parchment",
+     "name": "Parchment",
+     "url": "/api/2024/equipment/parchment"
+    },
+    "quantity": 10
+   },
+   {
+    "item": {
+     "index": "tinderbox",
+     "name": "Tinderbox",
+     "url": "/api/2024/equipment/tinderbox"
+    },
+    "quantity": 1
+   }
+  ],
+  "description": {
+   "fr": "Le paquetage d'érudit contient les objets suivants : sac à dos, boîte à amadou, encre, lampe, livre, porteplume, 10 flasques d'huile, 10 feuilles de parchemin.",
+   "en": "A Scholar's Pack contains the following items: Backpack, Blanket, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox."
+  }
+ },
+ {
+  "id": "scimitar",
+  "name": {
+   "fr": "Cimeterre",
+   "en": "Scimitar"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": {
+   "damage_dice": "1d6",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "finesse",
+   "light"
+  ],
+  "mastery": "nick",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "shawm",
+  "name": {
+   "fr": "Chalemie",
+   "en": "Shawm"
+  },
+  "categories": [
+   "musical-instruments",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "shield",
+  "name": {
+   "fr": "Bouclier",
+   "en": "Shield"
+  },
+  "categories": [
+   "armor",
+   "shields"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 6,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 2,
+   "dex_bonus": false
+  },
+  "strMinimum": 0,
+  "stealthDisadvantage": false,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "shortbow",
+  "name": {
+   "fr": "Arc court",
+   "en": "Shortbow"
+  },
+  "categories": [
+   "ranged-weapons",
+   "simple-ranged-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d6",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 80,
+   "long": 320
+  },
+  "throwRange": null,
+  "properties": [
+   "ammunition",
+   "two-handed"
+  ],
+  "mastery": "vex",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "shortsword",
+  "name": {
+   "fr": "Épée courte",
+   "en": "Shortsword"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d6",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "finesse",
+   "light"
+  ],
+  "mastery": "vex",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "shovel",
+  "name": {
+   "fr": "Pelle",
+   "en": "Shovel"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Au prix de 1 heure d'efforts, une pelle permet de creuser un trou de 1,5 m de côté pour autant de profondeur dans de la terre ou tout matériau similaire.",
+   "en": "Working for 1 hour, you can use a Shovel to dig a hole that is 5 feet on each side in soil or similar material."
+  }
+ },
+ {
+  "id": "sickle",
+  "name": {
+   "fr": "Serpe",
+   "en": "Sickle"
+  },
+  "categories": [
+   "melee-weapons",
+   "simple-melee-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d4",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "light"
+  ],
+  "mastery": "nick",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "signal-whistle",
+  "name": {
+   "fr": "Sifflet",
+   "en": "Signal Whistle"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "cp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Souffler dans le sifflet par une action Utilisation produit un son audible à 180 m.",
+   "en": "When blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away."
+  }
+ },
+ {
+  "id": "sling",
+  "name": {
+   "fr": "Fronde",
+   "en": "Sling"
+  },
+  "categories": [
+   "ranged-weapons",
+   "simple-ranged-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "sp"
+  },
+  "weight": 0,
+  "damage": {
+   "damage_dice": "1d4",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 30,
+   "long": 120
+  },
+  "throwRange": null,
+  "properties": [
+   "ammunition"
+  ],
+  "mastery": "slow",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "smiths-tools",
+  "name": {
+   "fr": "Outils de forgeron",
+   "en": "Smith's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 20,
+   "unit": "gp"
+  },
+  "weight": 8,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Force Poids : 4 kg | Utilisation : forcer une porte ou un contenant (DD 20) | Artisanat : toute arme de corps à corps (hormis bâton | de combat, gourdin, massue et fouet), toute armure | intermédiaire (hormis armure de peaux), toute armure | lourde, balles pour arme à feu, billes, billes de fronde, | chaîne, chausse-trappes, grappin, pied-de-biche, | pointes en fer, pot en fer, seau",
+   "en": null
+  }
+ },
+ {
+  "id": "spear",
+  "name": {
+   "fr": "Lance",
+   "en": "Spear"
+  },
+  "categories": [
+   "melee-weapons",
+   "simple-melee-weapons",
+   "simple-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d6",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "range": {
+   "normal": 5
+  },
+  "throwRange": {
+   "normal": 20,
+   "long": 60
+  },
+  "properties": [
+   "thrown",
+   "versatile"
+  ],
+  "mastery": "sap",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "spellbook",
+  "name": {
+   "fr": "Grimoire",
+   "en": "Spellbook"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": "Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells."
+  }
+ },
+ {
+  "id": "spell-scroll-cantrip",
+  "name": {
+   "fr": "Parchemin de sort (sort mineur)",
+   "en": "Spell Scroll, Cantrip"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 30,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": "A *Spell Scroll* (Cantrip) or *Spell Scroll* (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll's creator. If the spell is on your class's spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+  }
+ },
+ {
+  "id": "spell-scroll-level-1",
+  "name": {
+   "fr": "Parchemin de sort (1er niveau)",
+   "en": "Spell Scroll, Level 1"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": "A *Spell Scroll* (Cantrip) or *Spell Scroll* (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll's creator. If the spell is on your class's spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+  }
+ },
+ {
+  "id": "spikes-iron",
+  "name": {
+   "fr": "Pointes en fer",
+   "en": "Spikes, Iron"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Les pointes en fer sont vendues par paquets de dix. Par une action Utilisation, vous pouvez recourir à un objet contondant, par exemple un marteau léger, pour enfoncer une pointe dans du bois, de la terre ou tout matériau similaire. Faire ainsi permet de bloquer une porte ou d'attacher une corde ou une chaîne à la pointe.",
+   "en": "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike."
+  }
+ },
+ {
+  "id": "splint-armor",
+  "name": {
+   "fr": "Clibanion",
+   "en": "Splint Armor"
+  },
+  "categories": [
+   "armor",
+   "heavy-armor"
+  ],
+  "cost": {
+   "quantity": 200,
+   "unit": "gp"
+  },
+  "weight": 60,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 17,
+   "dex_bonus": false,
+   "max_bonus": 0
+  },
+  "strMinimum": 15,
+  "stealthDisadvantage": true,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "sprig-of-mistletoe",
+  "name": {
+   "fr": "Branche de gui",
+   "en": "Sprig of Mistletoe"
+  },
+  "categories": [
+   "druidic-foci",
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "spyglass",
+  "name": {
+   "fr": "Longue-vue",
+   "en": "Spyglass"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1000,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une longue-vue permet de grossir jusqu'à deux fois les objets que vous voyez à distance.",
+   "en": "Objects viewed through a Spyglass are magnified to twice their size."
+  }
+ },
+ {
+  "id": "staff",
+  "name": {
+   "fr": "Bâton",
+   "en": "Staff"
+  },
+  "categories": [
+   "arcane-foci",
+   "adventuring-gear",
+   "druidic-foci"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 4,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "string",
+  "name": {
+   "fr": "Ficelle",
+   "en": "String"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "sp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Cette ficelle mesure 3 m de long. Vous pouvez y faire un nœud par une action Utilisation.",
+   "en": "String is 10 feet long. You can tie a knot in it as a Utilize action."
+  }
+ },
+ {
+  "id": "studded-leather-armor",
+  "name": {
+   "fr": "Armure de cuir clouté",
+   "en": "Studded Leather Armor"
+  },
+  "categories": [
+   "armor",
+   "light-armor"
+  ],
+  "cost": {
+   "quantity": 45,
+   "unit": "gp"
+  },
+  "weight": 13,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": {
+   "base": 12,
+   "dex_bonus": true
+  },
+  "strMinimum": 0,
+  "stealthDisadvantage": false,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "tent",
+  "name": {
+   "fr": "Tente",
+   "en": "Tent"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 20,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Jusqu'à deux créatures de taille P ou M peuvent dormir sous la même tente.",
+   "en": "A Tent sleeps up to two Small or Medium creatures."
+  }
+ },
+ {
+  "id": "thieves-tools",
+  "name": {
+   "fr": "Outils de voleur",
+   "en": "Thieves' Tools"
+  },
+  "categories": [
+   "other-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 25,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Dextérité Poids : 0,5 kg | Utilisation : crocheter une serrure (DD 15), désamorcer | un piège (DD 15)",
+   "en": null
+  }
+ },
+ {
+  "id": "three-dragon-ante",
+  "name": {
+   "fr": "Jeu des dragons",
+   "en": "Three-Dragon Ante"
+  },
+  "categories": [
+   "gaming-sets",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "tinderbox",
+  "name": {
+   "fr": "Boîte à amadou",
+   "en": "Tinderbox"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "sp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Ce petit conteneur renferme silex, pierre à briquet et amorce (généralement un morceau de tissu imbibé d'huile), soit de quoi allumer un feu. L'utiliser pour allumer une bougie, une lampe, une lanterne ou une torche, ou tout autre objet dont le combustible est exposé, s'effectue par une action Bonus. Produire un autre type de flammes demande 1 minute.",
+   "en": "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute."
+  }
+ },
+ {
+  "id": "tinkers-tools",
+  "name": {
+   "fr": "Outils de bricoleur",
+   "en": "Tinker's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 50,
+   "unit": "gp"
+  },
+  "weight": 10,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Dextérité Poids : 5 kg | Utilisation : assembler un objet de taille TP composé de | ferraille, qui se désagrège au bout de 1 minute (DD 20) | Artisanat : mousquet, pistolet, boîte à amadou, cloche, | lanterne à capote, lanterne sourde, menottes, pelle, | piège à mâchoires, serrure, sifflet",
+   "en": null
+  }
+ },
+ {
+  "id": "torch",
+  "name": {
+   "fr": "Torche",
+   "en": "Torch"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "cp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une torche brûle pendant 1 heure, produit une Lumière vive sur un rayon de 6 m et une Lumière faible sur 6 m de plus. Dans le cadre de l'action Attaque, vous pouvez attaquer avec la torche, en considérant celle-ci comme une arme courante de corps à corps. Si l'attaque touche, la cible subit 1 dégât de feu.",
+   "en": "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage."
+  }
+ },
+ {
+  "id": "trident",
+  "name": {
+   "fr": "Trident",
+   "en": "Trident"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 4,
+  "damage": {
+   "damage_dice": "1d6",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "range": {
+   "normal": 5
+  },
+  "throwRange": {
+   "normal": 20,
+   "long": 60
+  },
+  "properties": [
+   "thrown",
+   "versatile"
+  ],
+  "mastery": "topple",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "vial",
+  "name": {
+   "fr": "Fiole",
+   "en": "Vial"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 0,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une fiole contient 120 ml de liquide.",
+   "en": "A Vial holds up to 4 ounces."
+  }
+ },
+ {
+  "id": "viol",
+  "name": {
+   "fr": "Viole",
+   "en": "Viol"
+  },
+  "categories": [
+   "musical-instruments",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 30,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "wand",
+  "name": {
+   "fr": "Baguette",
+   "en": "Wand"
+  },
+  "categories": [
+   "arcane-foci",
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "warhammer",
+  "name": {
+   "fr": "Marteau de guerre",
+   "en": "Warhammer"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 15,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "bludgeoning",
+    "name": "Bludgeoning",
+    "url": "/api/2024/damage-types/bludgeoning"
+   }
+  },
+  "twoHandedDamage": {
+   "damage_dice": "1d10",
+   "damage_type": {
+    "index": "bludgeoning",
+    "name": "Bludgeoning",
+    "url": "/api/2024/damage-types/bludgeoning"
+   }
+  },
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "versatile"
+  ],
+  "mastery": "push",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "war-pick",
+  "name": {
+   "fr": "Pic de guerre",
+   "en": "War Pick"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 5,
+   "unit": "gp"
+  },
+  "weight": 2,
+  "damage": {
+   "damage_dice": "1d8",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "twoHandedDamage": {
+   "damage_dice": "1d10",
+   "damage_type": {
+    "index": "piercing",
+    "name": "Piercing",
+    "url": "/api/2024/damage-types/piercing"
+   }
+  },
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "versatile"
+  ],
+  "mastery": "sap",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "waterskin",
+  "name": {
+   "fr": "Outre",
+   "en": "Waterskin"
+  },
+  "categories": [
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "sp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "Une outre contient 2 litres de liquide. Boire insuffisamment d'eau, c'est s'exposer à la déshydratation (cf. « Glossaire de règles »).",
+   "en": "A Waterskin holds up to 4 pints. If you don't drink sufficient water, you risk dehydration (see “Rules Glossary”)."
+  }
+ },
+ {
+  "id": "weavers-tools",
+  "name": {
+   "fr": "Outils de tisserand",
+   "en": "Weaver's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Dextérité Poids : 2,5 kg | Utilisation : raccommoder une déchirure dans un vête- | ment (DD 10), coudre un motif de taille TP (DD 10) | Artisanat : armure matelassée, beaux habits, corde, | couverture, ficelle, filet, panier, robe, sac, sac de | couchage, tente, tenue de voyage",
+   "en": null
+  }
+ },
+ {
+  "id": "whip",
+  "name": {
+   "fr": "Fouet",
+   "en": "Whip"
+  },
+  "categories": [
+   "martial-melee-weapons",
+   "martial-weapons",
+   "melee-weapons",
+   "weapons"
+  ],
+  "cost": {
+   "quantity": 2,
+   "unit": "gp"
+  },
+  "weight": 3,
+  "damage": {
+   "damage_dice": "1d4",
+   "damage_type": {
+    "index": "slashing",
+    "name": "Slashing",
+    "url": "/api/2024/damage-types/slashing"
+   }
+  },
+  "twoHandedDamage": null,
+  "range": {
+   "normal": 5
+  },
+  "throwRange": null,
+  "properties": [
+   "finesse",
+   "reach"
+  ],
+  "mastery": "slow",
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "id": "woodcarvers-tools",
+  "name": {
+   "fr": "Outils de menuisier",
+   "en": "Woodcarver's Tools"
+  },
+  "categories": [
+   "artisans-tools",
+   "tools"
+  ],
+  "cost": {
+   "quantity": 1,
+   "unit": "gp"
+  },
+  "weight": 5,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": "| Caractéristique : Dextérité Poids : 2,5 kg | Utilisation : sculpter un motif dans le bois (DD 10) | Artisanat : armes à distance (sauf fronde, mousquet et | pistolet), bâton de combat, carreaux d'arbalète, dards | de sarbacane, flèches, focaliseur arcanique, focaliseur | druidique, porte-plume",
+   "en": null
+  }
+ },
+ {
+  "id": "yew-wand",
+  "name": {
+   "fr": "Baguette en if",
+   "en": "Yew Wand"
+  },
+  "categories": [
+   "druidic-foci",
+   "adventuring-gear"
+  ],
+  "cost": {
+   "quantity": 10,
+   "unit": "gp"
+  },
+  "weight": 1,
+  "damage": null,
+  "twoHandedDamage": null,
+  "range": null,
+  "throwRange": null,
+  "properties": [],
+  "mastery": null,
+  "armorClass": null,
+  "strMinimum": null,
+  "stealthDisadvantage": null,
+  "contents": null,
+  "description": {
+   "fr": null,
+   "en": null
+  }
+ }
+]

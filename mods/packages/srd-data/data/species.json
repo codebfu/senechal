@@ -1,0 +1,594 @@
+[
+ {
+  "id": "dragonborn",
+  "name": {
+   "fr": "Drakéide",
+   "en": "Dragonborn"
+  },
+  "data": {
+   "type": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "subspecies": [
+    {
+     "index": "draconic-ancestor-black",
+     "url": "/api/2024/subspecies/draconic-ancestor-black",
+     "name": "Draconic Ancestor: Black"
+    },
+    {
+     "index": "draconic-ancestor-blue",
+     "url": "/api/2024/subspecies/draconic-ancestor-blue",
+     "name": "Draconic Ancestor: Blue"
+    },
+    {
+     "index": "draconic-ancestor-brass",
+     "url": "/api/2024/subspecies/draconic-ancestor-brass",
+     "name": "Draconic Ancestor: Brass"
+    },
+    {
+     "index": "draconic-ancestor-bronze",
+     "url": "/api/2024/subspecies/draconic-ancestor-bronze",
+     "name": "Draconic Ancestor: Bronze"
+    },
+    {
+     "index": "draconic-ancestor-copper",
+     "url": "/api/2024/subspecies/draconic-ancestor-copper",
+     "name": "Draconic Ancestor: Copper"
+    },
+    {
+     "index": "draconic-ancestor-gold",
+     "url": "/api/2024/subspecies/draconic-ancestor-gold",
+     "name": "Draconic Ancestor: Gold"
+    },
+    {
+     "index": "draconic-ancestor-green",
+     "url": "/api/2024/subspecies/draconic-ancestor-green",
+     "name": "Draconic Ancestor: Green"
+    },
+    {
+     "index": "draconic-ancestor-red",
+     "url": "/api/2024/subspecies/draconic-ancestor-red",
+     "name": "Draconic Ancestor: Red"
+    },
+    {
+     "index": "draconic-ancestor-silver",
+     "url": "/api/2024/subspecies/draconic-ancestor-silver",
+     "name": "Draconic Ancestor: Silver"
+    },
+    {
+     "index": "draconic-ancestor-white",
+     "url": "/api/2024/subspecies/draconic-ancestor-white",
+     "name": "Draconic Ancestor: White"
+    }
+   ],
+   "traits": [
+    {
+     "index": "darkvision-60",
+     "url": "/api/2024/traits/darkvision-60",
+     "name": "Darkvision (60 ft.)"
+    },
+    {
+     "index": "draconic-flight",
+     "url": "/api/2024/traits/draconic-flight",
+     "name": "Draconic Flight"
+    }
+   ]
+  },
+  "description": {
+   "fr": [
+    "| Type de créature : Humanoïde",
+    "| Catégorie de taille : M (moyenne, entre 1,50 m et",
+    "| 2,10 m)",
+    "| Vitesse : 9 m",
+    "En tant que drakéide, vous disposez des traits spéciaux suivants.",
+    "Ascendance draconique. Votre lignée remonte à un géniteur dragon. Choisissez le type de dragon dans la table « Ancêtres draconiques ». Ce choix affecte vos traits Souffle et Résistance aux dégâts, ainsi que votre apparence.",
+    "| Ancêtres draconiques",
+    "| Type de Type de",
+    "| Dragon dégâts Dragon dégâts",
+    "| Airain Feu Cuivre Acide",
+    "| Argent Froid Noir Acide",
+    "| Blanc Froid Or Feu",
+    "| Bleu Foudre Rouge Feu",
+    "| Bronze Foudre Vert Poison",
+    "Résistance aux dégâts. Vous bénéficiez de la résistance au type de dégâts déterminé par votre trait Ascendance draconique.",
+    "Souffle. Lorsque vous entreprenez l'action Attaque à votre tour, vous pouvez remplacer l'une de vos attaques par une expiration d'énergie magique sous la forme d'un Cône de 4,50 m ou d'une Ligne de 9 m de long et 1,50 m de large (choisissez la forme à chaque fois). Chaque créature prise dans la zone effectue un jet de sauvegarde de Dextérité (DD 8 + votre modificateur de Constitution + votre bonus de maîtrise). En cas d'échec, la créature subit 1d10 dégâts du type déterminé par votre trait Ascendance draconique. En cas de réussite, elle ne subit que la moitié de ces dégâts. Les dégâts augmentent de 1d10 lorsque vous atteignez les niveaux de personnage 5 (2d10), 11 (3d10) et 17 (4d10).",
+    "Vous pouvez recourir à ce Souffle autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos long.",
+    "Vision dans le noir. Vous disposez de la Vision dans le noir sur 18 m.",
+    "Vol draconique. Lorsque vous atteignez le niveau de personnage 5, vous pouvez canaliser la magie draconique pour vous octroyer le vol de façon temporaire. Par une action Bonus, il vous pousse des ailes spectrales dans le dos qui persistent 10 minutes ou jusqu'à ce que vous rétractiez ces ailes (pas d'action requise) ou subissiez l'état Neutralisé. Pour toute la durée, vous disposez d'une Vitesse de vol égale à votre Vitesse. Ces ailes semblent être faites de la même énergie que votre souffle. Une fois ce trait utilisé, vous devez terminer un Repos long pour pouvoir y recourir de nouveau."
+   ]
+  }
+ },
+ {
+  "id": "dwarf",
+  "name": {
+   "fr": "Nain",
+   "en": "Dwarf"
+  },
+  "data": {
+   "type": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "traits": [
+    {
+     "index": "darkvision-120",
+     "url": "/api/2024/traits/darkvision-120",
+     "name": "Darkvision (120 ft.)"
+    },
+    {
+     "index": "dwarven-resilience",
+     "url": "/api/2024/traits/dwarven-resilience",
+     "name": "Dwarven Resilience"
+    },
+    {
+     "index": "dwarven-toughness",
+     "url": "/api/2024/traits/dwarven-toughness",
+     "name": "Dwarven Toughness"
+    },
+    {
+     "index": "stonecunning",
+     "url": "/api/2024/traits/stonecunning",
+     "name": "Stonecunning"
+    }
+   ]
+  },
+  "description": {
+   "fr": [
+    "| Type de créature : Humanoïde",
+    "| Catégorie de taille : M (moyenne, entre 1,20 m et",
+    "| 1,50 m)",
+    "| Vitesse : 9 m",
+    "En tant que nain, vous disposez des traits spéciaux suivants.",
+    "Connaissance de la pierre. Par une action Bonus, vous recevez la Perception des vibrations à 18 m pendant 10 minutes. Cette Perception des vibrations nécessite que vous soyez sur une surface en pierre ou en contact physique avec une telle surface. Cette pierre peut être naturelle ou façonnée.",
+    "Vous pouvez recourir à cette action Bonus autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos long.",
+    "Résistance naine. Vous bénéficiez de la Résistance aux dégâts de poison. Vous avez en outre l'Avantage aux jets de sauvegarde visant à éviter l'état Empoisonné ou à y mettre un terme sur vous-même.",
+    "Ténacité naine. Votre maximum de points de vie augmente de 1, et augmente encore de 1 chaque fois que vous gagnez un niveau.",
+    "Vision dans le noir. Vous disposez de la Vision dans le noir sur 36 m."
+   ]
+  }
+ },
+ {
+  "id": "elf",
+  "name": {
+   "fr": "Elfe",
+   "en": "Elf"
+  },
+  "data": {
+   "type": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "traits": [
+    {
+     "index": "darkvision-60",
+     "url": "/api/2024/traits/darkvision-60",
+     "name": "Darkvision (60 ft.)"
+    },
+    {
+     "index": "elven-lineage",
+     "url": "/api/2024/traits/elven-lineage",
+     "name": "Elven Lineage"
+    },
+    {
+     "index": "fey-ancestry",
+     "url": "/api/2024/traits/fey-ancestry",
+     "name": "Fey Ancestry"
+    },
+    {
+     "index": "keen-senses",
+     "url": "/api/2024/traits/keen-senses",
+     "name": "Keen Senses"
+    },
+    {
+     "index": "trance",
+     "url": "/api/2024/traits/trance",
+     "name": "Trance"
+    }
+   ],
+   "subspecies": [
+    {
+     "index": "elven-lineage-drow",
+     "url": "/api/2024/subspecies/elven-lineage-drow",
+     "name": "Elven Lineage: Drow"
+    },
+    {
+     "index": "elven-lineage-high-elf",
+     "url": "/api/2024/subspecies/elven-lineage-high-elf",
+     "name": "Elven Lineage: High Elf"
+    },
+    {
+     "index": "elven-lineage-wood-elf",
+     "url": "/api/2024/subspecies/elven-lineage-wood-elf",
+     "name": "Elven Lineage: Wood Elf"
+    }
+   ]
+  },
+  "description": {
+   "fr": [
+    "| Type de créature : Humanoïde",
+    "| Catégorie de taille : M (moyenne, entre 1,50 m et",
+    "| 1,80 m)",
+    "| Vitesse : 9 m",
+    "En tant qu'elfe, vous disposez des traits spéciaux suivants.",
+    "Ascendance féerique. Vous avez l'Avantage aux jets de sauvegarde visant à éviter l'état Charmé ou à y mettre un terme.",
+    "Lignage elfique. Vous appartenez à un lignage qui vous octroie des aptitudes surnaturelles. Choisissez-en un dans la table « Lignages elfiques ». Vous recevez le bénéfice du niveau 1 de ce lignage.",
+    "Lorsque vous atteignez les niveaux de personnage 3 et 5, vous apprenez un sort de niveau supérieur, comme indiqué sur la table. Ce sort est toujours considéré comme préparé pour vous. Vous pouvez le lancer une fois sans dépenser d'emplacement de sort et récupérez cette aptitude en terminant un Repos long. Vous pouvez également le lancer avec vos éventuels emplacements de sort de niveau adéquat.",
+    "L'Intelligence, la Sagesse ou le Charisme est votre caractéristique d'incantation pour les sorts que vous lancez avec ce trait (décidez de la caractéristique lors de la sélection du lignage).",
+    "Sens aiguisés. Vous bénéficiez de la maîtrise de la compétence Intuition, Perception ou Survie au choix.",
+    "Transe. Vous vous passez de sommeil et la magie ne peut pas vous endormir. Vous pouvez terminer un Repos long en 4 heures si vous les passez en transe méditative durant laquelle vous restez en éveil.",
+    "| Lignages elfiques",
+    "| Lignage Niveau 1",
+    "| Drow La portée de votre Vision dans le noir passe à 36 m.",
+    "| Vous connaissez également le sort mineur lumières",
+    "| dansantes.",
+    "| Elfe Votre Vitesse passe à 10,50 m. Vous connaissez également",
+    "| sylvestre le sort mineur druidisme.",
+    "| Haut-elfe Vous connaissez le sort mineur prestidigitation. Chaque fois",
+    "| que vous terminez un Repos long, vous pouvez remplacer",
+    "| ce sort mineur par un autre sort mineur de la liste de sorts",
+    "| du Magicien.",
+    "Vision dans le noir. Vous disposez de la Vision dans le noir sur 18 m."
+   ]
+  }
+ },
+ {
+  "id": "gnome",
+  "name": {
+   "fr": "Gnome",
+   "en": "Gnome"
+  },
+  "data": {
+   "type": "Humanoid",
+   "size": "Small",
+   "speed": 30,
+   "traits": [
+    {
+     "index": "darkvision-60",
+     "url": "/api/2024/traits/darkvision-60",
+     "name": "Darkvision (60 ft.)"
+    },
+    {
+     "index": "gnomish-cunning",
+     "url": "/api/2024/traits/gnomish-cunning",
+     "name": "Gnomish Cunning"
+    },
+    {
+     "index": "gnomish-lineage",
+     "url": "/api/2024/traits/gnomish-lineage",
+     "name": "Gnomish Lineage"
+    }
+   ],
+   "subspecies": [
+    {
+     "index": "gnomish-lineage-forest-gnome",
+     "url": "/api/2024/subspecies/gnomish-lineage-forest-gnome",
+     "name": "Gnomish Lineage: Forest Gnome"
+    },
+    {
+     "index": "gnomish-lineage-rock-gnome",
+     "url": "/api/2024/subspecies/gnomish-lineage-rock-gnome",
+     "name": "Gnomish Lineage: Rock Gnome"
+    }
+   ]
+  },
+  "description": {
+   "fr": [
+    "| Type de créature : Humanoïde",
+    "| Catégorie de taille : P (petite, entre 90 cm et 1,20 m)",
+    "| Vitesse : 9 m",
+    "En tant que gnome, vous disposez des traits spéciaux suivants.",
+    "Lignage gnome. Vous appartenez à un lignage qui vous octroie des aptitudes surnaturelles. Choisissez l'une des options ci-après ; quelle que soit celle que vous choisissez, l'Intelligence, la Sagesse ou le Charisme est votre caractéristique d'incantation pour les sorts que vous lancez avec ce trait (décidez de la caractéristique lors de la sélection du lignage) :",
+    "Gnome des forêts. Vous connaissez le sort mineur illusion mineure. Le sort communication avec les animaux est en outre considéré pour vous comme toujours préparé. Vous pouvez le lancer sans emplacement de sort autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos long. Vous pouvez en outre dépenser les emplacements de sort adaptés dont vous disposez pour lancer ce sort.",
+    "Gnome des roches. Vous connaissez les sorts mineurs prestidigitation et réparation. Vous pouvez en outre consacrer 10 minutes à lancer prestidigitation pour créer un appareil mécanique de taille TP (CA 5, 1 pv) tel qu'un jouet, un allume-feu ou une boîte à musique. Lorsque vous créez l'appareil, vous déterminez sa fonction en choisissant un effet parmi ceux de prestidigitation ; l'appareil produit cet effet chaque fois que vous-même ou une autre créature entreprenez une action Bonus pour l'activer par simple contact. Lorsque l'effet choisi comporte des options, vous devez en choisir une pour l'appareil à sa création. Si vous choisissez l'effet « allumage-extinction » du sort, par exemple, vous devez déterminer si l'appareil allume ou éteint le feu ; il ne peut pas faire les deux. Vous pouvez avoir trois appareils actifs de ce type à la fois, et chacun tombe en morceaux 8 heures après sa création ou lorsque vous le démantelez par simple contact en entreprenant l'action Utilisation.",
+    "| Niveau 3 Niveau 5",
+    "| lueurs féeriques ténèbres",
+    "| grande foulée passage sans trace",
+    "| détection de la magie foulée brumeuse",
+    "Ruse gnome. Vous avez l'Avantage aux jets de sauvegarde d'Intelligence, de Sagesse et de Charisme.",
+    "Vision dans le noir. Vous disposez de la Vision dans le noir sur 18 m."
+   ]
+  }
+ },
+ {
+  "id": "goliath",
+  "name": {
+   "fr": "Goliath",
+   "en": "Goliath"
+  },
+  "data": {
+   "type": "Humanoid",
+   "size": "Medium",
+   "speed": 35,
+   "traits": [
+    {
+     "index": "giant-ancestry",
+     "url": "/api/2024/traits/giant-ancestry",
+     "name": "Giant Ancestry"
+    },
+    {
+     "index": "large-form",
+     "url": "/api/2024/traits/large-form",
+     "name": "Large Form"
+    },
+    {
+     "index": "powerful-build",
+     "url": "/api/2024/traits/powerful-build",
+     "name": "Powerful Build"
+    }
+   ],
+   "subspecies": [
+    {
+     "index": "giant-ancestry-clouds-jaunt",
+     "url": "/api/2024/subspecies/giant-ancestry-clouds-jaunt",
+     "name": "Giant Ancestry: Cloud's Jaunt"
+    },
+    {
+     "index": "giant-ancestry-fires-burn",
+     "url": "/api/2024/subspecies/giant-ancestry-fires-burn",
+     "name": "Giant Ancestry: Fire's Burn"
+    },
+    {
+     "index": "giant-ancestry-frosts-chill",
+     "url": "/api/2024/subspecies/giant-ancestry-frosts-chill",
+     "name": "Giant Ancestry: Frost's Chill"
+    },
+    {
+     "index": "giant-ancestry-hills-tumble",
+     "url": "/api/2024/subspecies/giant-ancestry-hills-tumble",
+     "name": "Giant Ancestry: Hill's Tumble"
+    },
+    {
+     "index": "giant-ancestry-stones-endurance",
+     "url": "/api/2024/subspecies/giant-ancestry-stones-endurance",
+     "name": "Giant Ancestry: Stone's Endurance"
+    },
+    {
+     "index": "giant-ancestry-storms-thunder",
+     "url": "/api/2024/subspecies/giant-ancestry-storms-thunder",
+     "name": "Giant Ancestry: Storm's Thunder"
+    }
+   ]
+  },
+  "description": {
+   "fr": [
+    "| Type de créature : Humanoïde",
+    "| Catégorie de taille : M (moyenne, entre 2,10 m et",
+    "| 2,40 m)",
+    "| Vitesse : 10,50 m",
+    "En tant que goliath, vous disposez des traits spéciaux suivants.",
+    "Ascendance gigante. Vous êtes un lointain descendant des géants. Choisissez l'un des bénéfices ci-après, une faveur surnaturelle liée à vos ancêtres ; vous pouvez recourir à ce bénéfice autant de fois que votre bonus de maîtrise et récupérez ce quota en terminant un Repos long :",
+    "Brûlure ignée (géants du feu). Lorsque vous touchez une cible avec un jet d'attaque et lui infligez des dégâts, vous pouvez infliger 1d10 dégâts de feu supplémentaires à cette cible.",
+    "Endurance de la pierre (géants des pierres).",
+    "Lorsque vous subissez des dégâts, vous pouvez jouer votre Réaction pour lancer 1d12. Ajoutez votre modificateur de Constitution au résultat du dé et réduisez les dégâts de la somme obtenue.",
+    "Froid mordant (géants du givre). Lorsque vous touchez une cible avec un jet d'attaque et lui infligez des dégâts, vous pouvez infliger 1d6 dégâts de froid supplémentaires à cette cible et réduire sa vitesse de 3 m jusqu'au début de votre tour suivant.",
+    "Renversement des coteaux (géants des collines).",
+    "Lorsque vous touchez une créature de taille G ou inférieure avec un jet d'attaque et lui infligez des dégâts, vous pouvez faire subir à cette cible l'état À terre.",
+    "Saut des nuées (géants des nuages). Par une action Bonus, vous pouvez vous téléporter magiquement d'un maximum de 9 m dans un espace inoccupé que vous voyez.",
+    "Tonnerre des cieux (géants des tempêtes). Lorsque vous subissez des dégâts de la part d'une créature dans un rayon de 18 m, vous pouvez jouer votre Réaction pour lui infliger 1d8 dégâts de tonnerre.",
+    "Forme de géant. À partir du niveau de personnage 5, vous pouvez changer de catégorie de taille et devenir de taille G par une action Bonus, à condition que l'espace que vous occupez soit suffisamment vaste. Cette transformation dure 10 minutes ou jusqu'à ce que vous y mettiez un terme (pas d'action requise). Pour toute la durée, vous avez l'Avantage aux tests de Force et votre Vitesse augmente de 3 m. Une fois ce trait utilisé, vous devez terminer un Repos long pour pouvoir y recourir de nouveau.",
+    "Forte carrure. Vous avez l'Avantage à tous les tests de caractéristique que vous effectuez pour mettre un terme à l'état Agrippé. Votre catégorie de taille est en outre considérée comme du cran immédiatement supérieur pour ce qui est de définir votre capacité de charge."
+   ]
+  }
+ },
+ {
+  "id": "halfling",
+  "name": {
+   "fr": "Halfelin",
+   "en": "Halfling"
+  },
+  "data": {
+   "type": "Humanoid",
+   "size": "Small",
+   "speed": 30,
+   "traits": [
+    {
+     "index": "brave",
+     "url": "/api/2024/traits/brave",
+     "name": "Brave"
+    },
+    {
+     "index": "halfling-nimbleness",
+     "url": "/api/2024/traits/halfling-nimbleness",
+     "name": "Halfling Nimbleness"
+    },
+    {
+     "index": "luck",
+     "url": "/api/2024/traits/luck",
+     "name": "Luck"
+    },
+    {
+     "index": "naturally-stealthy",
+     "url": "/api/2024/traits/naturally-stealthy",
+     "name": "Naturally Stealthy"
+    }
+   ]
+  },
+  "description": {
+   "fr": [
+    "| Type de créature : Humanoïde",
+    "| Catégorie de taille : P (petite, entre 60 cm et 90 cm)",
+    "| Vitesse : 9 m",
+    "En tant que halfelin, vous disposez des traits spéciaux suivants.",
+    "Agilité halfeline. Vous pouvez vous déplacer dans l'espace de toute créature d'une catégorie de taille supérieure à la vôtre, mais ne pouvez pas vous arrêter dans le même espace que celle-ci.",
+    "Brave. Vous avez l'Avantage aux jets de sauvegarde visant à éviter l'état Effrayé ou à y mettre un terme.",
+    "Chance. Lorsque vous obtenez un 1 au d20 d'un Test d20, vous pouvez relancer le dé, mais devez utiliser le nouveau résultat.",
+    "Discrétion naturelle. Il vous suffit d'être dans l'ombre d'une créature dont la catégorie de taille est d'au moins un cran supérieure à la vôtre pour pouvoir entreprendre l'action Furtivité."
+   ]
+  }
+ },
+ {
+  "id": "human",
+  "name": {
+   "fr": "Humain",
+   "en": "Human"
+  },
+  "data": {
+   "type": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "traits": [
+    {
+     "index": "resourceful",
+     "url": "/api/2024/traits/resourceful",
+     "name": "Resourceful"
+    },
+    {
+     "index": "skillful",
+     "url": "/api/2024/traits/skillful",
+     "name": "Skillful"
+    },
+    {
+     "index": "versatile",
+     "url": "/api/2024/traits/versatile",
+     "name": "Versatile"
+    }
+   ]
+  },
+  "description": {
+   "fr": [
+    "| Type de créature : Humanoïde",
+    "| Catégorie de taille : M (moyenne, entre 1,20 m et",
+    "| 2,10 m) ou P (petite, de 60 cm à 1,20 m), à choisir",
+    "| lors de la sélection de l'espèce",
+    "| Vitesse : 9 m",
+    "En tant qu'humain, vous disposez des traits spéciaux suivants.",
+    "Compétent. Vous recevez la maîtrise d'une compétence de votre choix.",
+    "Ingénieux. Vous recevez l'Inspiration héroïque chaque fois que vous terminez un Repos long.",
+    "Polyvalent. Vous recevez le don d'origines de votre choix (cf. « Dons »). Doué est recommandé."
+   ]
+  }
+ },
+ {
+  "id": "orc",
+  "name": {
+   "fr": "Orc",
+   "en": "Orc"
+  },
+  "data": {
+   "type": "Humanoid",
+   "size": "Medium",
+   "speed": 30,
+   "traits": [
+    {
+     "index": "adrenaline-rush",
+     "url": "/api/2024/traits/adrenaline-rush",
+     "name": "Adrenaline Rush"
+    },
+    {
+     "index": "darkvision-120",
+     "url": "/api/2024/traits/darkvision-120",
+     "name": "Darkvision (120 ft.)"
+    },
+    {
+     "index": "relentless-endurance",
+     "url": "/api/2024/traits/relentless-endurance",
+     "name": "Relentless Endurance"
+    }
+   ]
+  },
+  "description": {
+   "fr": [
+    "| Type de créature : Humanoïde",
+    "| Catégorie de taille : M (moyenne, entre 1,80 m et",
+    "| 2,10 m)",
+    "| Vitesse : 9 m",
+    "En tant qu'orc, vous disposez des traits spéciaux suivants.",
+    "Acharnement. Si vous tombez à 0 point de vie sans être tué sur le coup, vous pouvez en fait vous retrouver à 1 point de vie. Une fois ce trait utilisé, vous devez terminer un Repos long pour pouvoir y recourir de nouveau.",
+    "Poussée d'adrénaline. Vous pouvez entreprendre l'action Pointe par une action Bonus. Quand vous faites ainsi, vous recevez un nombre de points de vie temporaires égal à votre bonus de maîtrise.",
+    "Vous pouvez recourir à ce trait autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos court ou long.",
+    "Vision dans le noir. Vous disposez de la Vision dans le noir sur 36 m."
+   ]
+  }
+ },
+ {
+  "id": "tiefling",
+  "name": {
+   "fr": "Tieffelin",
+   "en": "Tiefling"
+  },
+  "data": {
+   "type": "Humanoid",
+   "size_options": {
+    "desc": "Choose a size when you select this species.",
+    "choose": 1,
+    "type": "size_categories",
+    "from": {
+     "option_set_type": "options_array",
+     "options": [
+      {
+       "option_type": "size",
+       "size": "Small"
+      },
+      {
+       "option_type": "size",
+       "size": "Medium"
+      }
+     ]
+    }
+   },
+   "speed": 30,
+   "traits": [
+    {
+     "index": "darkvision-60",
+     "url": "/api/2024/traits/darkvision-60",
+     "name": "Darkvision (60 ft.)"
+    },
+    {
+     "index": "fiendish-legacy",
+     "url": "/api/2024/traits/fiendish-legacy",
+     "name": "Fiendish Legacy"
+    },
+    {
+     "index": "otherworldly-presence",
+     "url": "/api/2024/traits/otherworldly-presence",
+     "name": "Otherworldly Presence"
+    }
+   ],
+   "subspecies": [
+    {
+     "index": "fiendish-legacy-abyssal",
+     "url": "/api/2024/subspecies/fiendish-legacy-abyssal",
+     "name": "Fiendish Legacy: Abyssal"
+    },
+    {
+     "index": "fiendish-legacy-chthonic",
+     "url": "/api/2024/subspecies/fiendish-legacy-chthonic",
+     "name": "Fiendish Legacy: Chthonic"
+    },
+    {
+     "index": "fiendish-legacy-infernal",
+     "url": "/api/2024/subspecies/fiendish-legacy-infernal",
+     "name": "Fiendish Legacy: Infernal"
+    }
+   ]
+  },
+  "description": {
+   "fr": [
+    "| Type de créature : Humanoïde",
+    "| Catégorie de taille : M (moyenne, entre 1,20 m et",
+    "| 2,10 m) ou P (petite, de 90 cm à 1,20 m), à choisir",
+    "| lors de la sélection de l'espèce",
+    "| Vitesse : 9 m",
+    "En tant que tieffelin, vous disposez des traits spéciaux suivants.",
+    "Héritage fiélon. Votre héritage vous octroie des aptitudes surnaturelles. Choisissez un héritage dans la table Héritages fiélons. Vous recevez le bénéfice de niveau 1 de l'héritage choisi.",
+    "Lorsque vous atteignez les niveaux de personnage 3 et 5, vous apprenez un sort de niveau supérieur, comme indiqué sur la table. Ce sort est toujours",
+    "| Héritages fiélons",
+    "| Héritage Niveau 1",
+    "| Abyssal Vous bénéficiez de la Résistance aux dégâts de poison.",
+    "| Vous connaissez en outre le sort mineur bouffée",
+    "| de poison.",
+    "| Chtonien Vous bénéficiez de la Résistance aux dégâts",
+    "| nécrotiques.",
+    "| Vous connaissez en outre le sort mineur contact glacial.",
+    "| Infernal Vous bénéficiez de la Résistance aux dégâts de feu.",
+    "| Vous connaissez en outre le sort mineur trait de feu.",
+    "considéré comme préparé pour vous. Vous pouvez le lancer une fois sans dépenser d'emplacement de sort et récupérez cette aptitude en terminant un Repos long. Vous pouvez également le lancer avec vos éventuels emplacements de sort de niveau adéquat.",
+    "L'Intelligence, la Sagesse ou le Charisme est votre caractéristique d'incantation pour les sorts que vous lancez avec ce trait (décidez de la caractéristique lors de la sélection de l'héritage).",
+    "Présence d'outre-monde. Vous connaissez le sort mineur thaumaturgie. Lorsque vous le lancez avec ce trait, le sort utilise la même caractéristique d'incantation que celle du trait Héritage fiélon.",
+    "Vision dans le noir. Vous disposez de la Vision dans le noir sur 18 m.",
+    "| Niveau 3 Niveau 5",
+    "| rayon empoisonné immobilisation de personne",
+    "| simulacre de vie rayon affaiblissant",
+    "| représailles infernales ténèbres"
+   ]
+  }
+ }
+]

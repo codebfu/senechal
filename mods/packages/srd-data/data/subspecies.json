@@ -1,0 +1,724 @@
+[
+ {
+  "id": "draconic-ancestor-black",
+  "name": {
+   "en": "Draconic Ancestor: Black"
+  },
+  "data": {
+   "damage_type": {
+    "index": "acid",
+    "name": "Acid",
+    "url": "/api/2024/damage-types/acid"
+   },
+   "species": {
+    "index": "dragonborn",
+    "name": "Dragonborn",
+    "url": "/api/2024/species/dragonborn"
+   },
+   "traits": [
+    {
+     "index": "draconic-breath-weapon-acid",
+     "url": "/api/2024/traits/draconic-breath-weapon-acid",
+     "name": "Breath Weapon: Acid",
+     "level": 1
+    },
+    {
+     "index": "draconic-damage-resistance-acid",
+     "url": "/api/2024/traits/draconic-damage-resistance-acid",
+     "name": "Damage Resistance: Acid",
+     "level": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "draconic-ancestor-blue",
+  "name": {
+   "en": "Draconic Ancestor: Blue"
+  },
+  "data": {
+   "damage_type": {
+    "index": "lightning",
+    "name": "Lightning",
+    "url": "/api/2024/damage-types/lightning"
+   },
+   "species": {
+    "index": "dragonborn",
+    "name": "Dragonborn",
+    "url": "/api/2024/species/dragonborn"
+   },
+   "traits": [
+    {
+     "index": "draconic-breath-weapon-lightning",
+     "url": "/api/2024/traits/draconic-breath-weapon-lightning",
+     "name": "Breath Weapon: Lightning",
+     "level": 1
+    },
+    {
+     "index": "draconic-damage-resistance-lightning",
+     "url": "/api/2024/traits/draconic-damage-resistance-lightning",
+     "name": "Damage Resistance: Lightning",
+     "level": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "draconic-ancestor-brass",
+  "name": {
+   "en": "Draconic Ancestor: Brass"
+  },
+  "data": {
+   "damage_type": {
+    "index": "fire",
+    "name": "Fire",
+    "url": "/api/2024/damage-types/fire"
+   },
+   "species": {
+    "index": "dragonborn",
+    "name": "Dragonborn",
+    "url": "/api/2024/species/dragonborn"
+   },
+   "traits": [
+    {
+     "index": "draconic-breath-weapon-fire",
+     "url": "/api/2024/traits/draconic-breath-weapon-fire",
+     "name": "Breath Weapon: Fire",
+     "level": 1
+    },
+    {
+     "index": "draconic-damage-resistance-fire",
+     "url": "/api/2024/traits/draconic-damage-resistance-fire",
+     "name": "Damage Resistance: Fire",
+     "level": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "draconic-ancestor-bronze",
+  "name": {
+   "en": "Draconic Ancestor: Bronze"
+  },
+  "data": {
+   "damage_type": {
+    "index": "lightning",
+    "name": "Lightning",
+    "url": "/api/2024/damage-types/lightning"
+   },
+   "species": {
+    "index": "dragonborn",
+    "name": "Dragonborn",
+    "url": "/api/2024/species/dragonborn"
+   },
+   "traits": [
+    {
+     "index": "draconic-breath-weapon-lightning",
+     "url": "/api/2024/traits/draconic-breath-weapon-lightning",
+     "name": "Breath Weapon: Lightning",
+     "level": 1
+    },
+    {
+     "index": "draconic-damage-resistance-lightning",
+     "url": "/api/2024/traits/draconic-damage-resistance-lightning",
+     "name": "Damage Resistance: Lightning",
+     "level": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "draconic-ancestor-copper",
+  "name": {
+   "en": "Draconic Ancestor: Copper"
+  },
+  "data": {
+   "damage_type": {
+    "index": "acid",
+    "name": "Acid",
+    "url": "/api/2024/damage-types/acid"
+   },
+   "species": {
+    "index": "dragonborn",
+    "name": "Dragonborn",
+    "url": "/api/2024/species/dragonborn"
+   },
+   "traits": [
+    {
+     "index": "draconic-breath-weapon-acid",
+     "url": "/api/2024/traits/draconic-breath-weapon-acid",
+     "name": "Breath Weapon: Acid",
+     "level": 1
+    },
+    {
+     "index": "draconic-damage-resistance-acid",
+     "url": "/api/2024/traits/draconic-damage-resistance-acid",
+     "name": "Damage Resistance: Acid",
+     "level": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "draconic-ancestor-gold",
+  "name": {
+   "en": "Draconic Ancestor: Gold"
+  },
+  "data": {
+   "damage_type": {
+    "index": "fire",
+    "name": "Fire",
+    "url": "/api/2024/damage-types/fire"
+   },
+   "species": {
+    "index": "dragonborn",
+    "name": "Dragonborn",
+    "url": "/api/2024/species/dragonborn"
+   },
+   "traits": [
+    {
+     "index": "draconic-breath-weapon-fire",
+     "url": "/api/2024/traits/draconic-breath-weapon-fire",
+     "name": "Breath Weapon: Fire",
+     "level": 1
+    },
+    {
+     "index": "draconic-damage-resistance-fire",
+     "url": "/api/2024/traits/draconic-damage-resistance-fire",
+     "name": "Damage Resistance: Fire",
+     "level": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "draconic-ancestor-green",
+  "name": {
+   "en": "Draconic Ancestor: Green"
+  },
+  "data": {
+   "damage_type": {
+    "index": "poison",
+    "name": "Poison",
+    "url": "/api/2024/damage-types/poison"
+   },
+   "species": {
+    "index": "dragonborn",
+    "name": "Dragonborn",
+    "url": "/api/2024/species/dragonborn"
+   },
+   "traits": [
+    {
+     "index": "draconic-breath-weapon-poison",
+     "url": "/api/2024/traits/draconic-breath-weapon-poison",
+     "name": "Breath Weapon: Poison",
+     "level": 1
+    },
+    {
+     "index": "draconic-damage-resistance-poison",
+     "url": "/api/2024/traits/draconic-damage-resistance-poison",
+     "name": "Damage Resistance: Poison",
+     "level": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "draconic-ancestor-red",
+  "name": {
+   "en": "Draconic Ancestor: Red"
+  },
+  "data": {
+   "damage_type": {
+    "index": "fire",
+    "name": "Fire",
+    "url": "/api/2024/damage-types/fire"
+   },
+   "species": {
+    "index": "dragonborn",
+    "name": "Dragonborn",
+    "url": "/api/2024/species/dragonborn"
+   },
+   "traits": [
+    {
+     "index": "draconic-breath-weapon-fire",
+     "url": "/api/2024/traits/draconic-breath-weapon-fire",
+     "name": "Breath Weapon: Fire",
+     "level": 1
+    },
+    {
+     "index": "draconic-damage-resistance-fire",
+     "url": "/api/2024/traits/draconic-damage-resistance-fire",
+     "name": "Damage Resistance: Fire",
+     "level": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "draconic-ancestor-silver",
+  "name": {
+   "en": "Draconic Ancestor: Silver"
+  },
+  "data": {
+   "damage_type": {
+    "index": "cold",
+    "name": "Cold",
+    "url": "/api/2024/damage-types/cold"
+   },
+   "species": {
+    "index": "dragonborn",
+    "name": "Dragonborn",
+    "url": "/api/2024/species/dragonborn"
+   },
+   "traits": [
+    {
+     "index": "draconic-breath-weapon-cold",
+     "url": "/api/2024/traits/draconic-breath-weapon-cold",
+     "name": "Breath Weapon: Cold",
+     "level": 1
+    },
+    {
+     "index": "draconic-damage-resistance-cold",
+     "url": "/api/2024/traits/draconic-damage-resistance-cold",
+     "name": "Damage Resistance: Cold",
+     "level": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "draconic-ancestor-white",
+  "name": {
+   "en": "Draconic Ancestor: White"
+  },
+  "data": {
+   "damage_type": {
+    "index": "cold",
+    "name": "Cold",
+    "url": "/api/2024/damage-types/cold"
+   },
+   "species": {
+    "index": "dragonborn",
+    "name": "Dragonborn",
+    "url": "/api/2024/species/dragonborn"
+   },
+   "traits": [
+    {
+     "index": "draconic-breath-weapon-cold",
+     "url": "/api/2024/traits/draconic-breath-weapon-cold",
+     "name": "Breath Weapon: Cold",
+     "level": 1
+    },
+    {
+     "index": "draconic-damage-resistance-cold",
+     "url": "/api/2024/traits/draconic-damage-resistance-cold",
+     "name": "Damage Resistance: Cold",
+     "level": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "elven-lineage-drow",
+  "name": {
+   "en": "Elven Lineage: Drow"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "darkvision-120",
+     "name": "Darkvision (120 ft.)",
+     "url": "/api/2024/traits/darkvision-120",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-dancing-lights",
+     "url": "/api/2024/traits/lineage-spell-dancing-lights",
+     "name": "Dancing Lights",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-faerie-fire",
+     "url": "/api/2024/traits/lineage-spell-faerie-fire",
+     "name": "Faerie Fire",
+     "level": 3
+    },
+    {
+     "index": "lineage-spell-darkness",
+     "url": "/api/2024/traits/lineage-spell-darkness",
+     "name": "Darkness",
+     "level": 5
+    }
+   ],
+   "species": {
+    "index": "elf",
+    "name": "Elf",
+    "url": "/api/2024/species/elf"
+   }
+  }
+ },
+ {
+  "id": "elven-lineage-high-elf",
+  "name": {
+   "en": "Elven Lineage: High Elf"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "high-elf-cantrip-versatility",
+     "url": "/api/2024/traits/high-elf-cantrip-versatility",
+     "name": "High Elf: Cantrip Versatility",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-detect-magic",
+     "url": "/api/2024/traits/lineage-spell-detect-magic",
+     "name": "Detect Magic",
+     "level": 3
+    },
+    {
+     "index": "lineage-spell-misty-step",
+     "url": "/api/2024/traits/lineage-spell-misty-step",
+     "name": "Misty Step",
+     "level": 5
+    }
+   ],
+   "species": {
+    "index": "elf",
+    "name": "Elf",
+    "url": "/api/2024/species/elf"
+   }
+  }
+ },
+ {
+  "id": "elven-lineage-wood-elf",
+  "name": {
+   "en": "Elven Lineage: Wood Elf"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "wood-elf-speed-increase",
+     "url": "/api/2024/traits/wood-elf-speed-increase",
+     "name": "Wood Elf: Movement Speed Increase",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-longstrider",
+     "url": "/api/2024/traits/lineage-spell-longstrider",
+     "name": "Longstrider",
+     "level": 3
+    },
+    {
+     "index": "lineage-spell-pass-without-trace",
+     "url": "/api/2024/traits/lineage-spell-pass-without-trace",
+     "name": "Pass without Trace",
+     "level": 5
+    }
+   ],
+   "species": {
+    "index": "elf",
+    "name": "Elf",
+    "url": "/api/2024/species/elf"
+   }
+  }
+ },
+ {
+  "id": "gnomish-lineage-forest-gnome",
+  "name": {
+   "en": "Gnomish Lineage: Forest Gnome"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "gnomish-lineage-forest-gnome",
+     "url": "/api/2024/traits/gnomish-lineage-forest-gnome",
+     "name": "Gnomish Lineage: Forest Gnome",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-minor-illusion",
+     "url": "/api/2024/traits/lineage-spell-minor-illusion",
+     "name": "Minor Illusion",
+     "level": 1
+    }
+   ],
+   "species": {
+    "index": "gnome",
+    "name": "Gnome",
+    "url": "/api/2024/species/gnome"
+   }
+  }
+ },
+ {
+  "id": "gnomish-lineage-rock-gnome",
+  "name": {
+   "en": "Gnomish Lineage: Rock Gnome"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "gnomish-lineage-rock-gnome",
+     "url": "/api/2024/traits/gnomish-lineage-rock-gnome",
+     "name": "Gnomish Lineage: Rock Gnome",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-mending",
+     "url": "/api/2024/traits/lineage-spell-mending",
+     "name": "Mending",
+     "level": 1
+    }
+   ],
+   "species": {
+    "index": "gnome",
+    "name": "Gnome",
+    "url": "/api/2024/species/gnome"
+   }
+  }
+ },
+ {
+  "id": "giant-ancestry-clouds-jaunt",
+  "name": {
+   "en": "Giant Ancestry: Cloud's Jaunt"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "giant-ancestry-clouds-jaunt",
+     "url": "/api/2024/traits/giant-ancestry-clouds-jaunt",
+     "name": "Giant Ancestry: Cloud's Jaunt",
+     "level": 1
+    }
+   ],
+   "species": {
+    "index": "goliath",
+    "name": "Goliath",
+    "url": "/api/2024/species/goliath"
+   }
+  }
+ },
+ {
+  "id": "giant-ancestry-fires-burn",
+  "name": {
+   "en": "Giant Ancestry: Fire's Burn"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "giant-ancestry-fires-burn",
+     "url": "/api/2024/traits/giant-ancestry-fires-burn",
+     "name": "Giant Ancestry: Fire's Burn",
+     "level": 1
+    }
+   ],
+   "species": {
+    "index": "goliath",
+    "name": "Goliath",
+    "url": "/api/2024/species/goliath"
+   }
+  }
+ },
+ {
+  "id": "giant-ancestry-frosts-chill",
+  "name": {
+   "en": "Giant Ancestry: Frost's Chill"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "giant-ancestry-frosts-chill",
+     "url": "/api/2024/traits/giant-ancestry-frosts-chill",
+     "name": "Giant Ancestry: Frost's Chill",
+     "level": 1
+    }
+   ],
+   "species": {
+    "index": "goliath",
+    "name": "Goliath",
+    "url": "/api/2024/species/goliath"
+   }
+  }
+ },
+ {
+  "id": "giant-ancestry-hills-tumble",
+  "name": {
+   "en": "Giant Ancestry: Hill's Tumble"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "giant-ancestry-hills-tumble",
+     "url": "/api/2024/traits/giant-ancestry-hills-tumble",
+     "name": "Giant Ancestry: Hill's Tumble",
+     "level": 1
+    }
+   ],
+   "species": {
+    "index": "goliath",
+    "name": "Goliath",
+    "url": "/api/2024/species/goliath"
+   }
+  }
+ },
+ {
+  "id": "giant-ancestry-stones-endurance",
+  "name": {
+   "en": "Giant Ancestry: Stone's Endurance"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "giant-ancestry-stones-endurance",
+     "url": "/api/2024/traits/giant-ancestry-stones-endurance",
+     "name": "Giant Ancestry: Stone's Endurance",
+     "level": 1
+    }
+   ],
+   "species": {
+    "index": "goliath",
+    "name": "Goliath",
+    "url": "/api/2024/species/goliath"
+   }
+  }
+ },
+ {
+  "id": "giant-ancestry-storms-thunder",
+  "name": {
+   "en": "Giant Ancestry: Storm's Thunder"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "giant-ancestry-storms-thunder",
+     "url": "/api/2024/traits/giant-ancestry-storms-thunder",
+     "name": "Giant Ancestry: Storm's Thunder",
+     "level": 1
+    }
+   ],
+   "species": {
+    "index": "goliath",
+    "name": "Goliath",
+    "url": "/api/2024/species/goliath"
+   }
+  }
+ },
+ {
+  "id": "fiendish-legacy-abyssal",
+  "name": {
+   "en": "Fiendish Legacy: Abyssal"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "lineage-resistance-poison",
+     "url": "/api/2024/traits/lineage-resistance-poison",
+     "name": "Damage Resistance: Poison",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-poison-spray",
+     "url": "/api/2024/traits/lineage-spell-poison-spray",
+     "name": "Poison Spray",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-ray-of-sickness",
+     "url": "/api/2024/traits/lineage-spell-ray-of-sickness",
+     "name": "Ray of Sickness",
+     "level": 3
+    },
+    {
+     "index": "lineage-spell-hold-person",
+     "url": "/api/2024/traits/lineage-spell-hold-person",
+     "name": "Hold Person",
+     "level": 5
+    }
+   ],
+   "species": {
+    "index": "tiefling",
+    "name": "Tiefling",
+    "url": "/api/2024/species/tiefling"
+   }
+  }
+ },
+ {
+  "id": "fiendish-legacy-chthonic",
+  "name": {
+   "en": "Fiendish Legacy: Chthonic"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "lineage-resistance-necrotic",
+     "url": "/api/2024/traits/lineage-resistance-necrotic",
+     "name": "Damage Resistance: Necrotic",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-chill-touch",
+     "url": "/api/2024/traits/lineage-spell-chill-touch",
+     "name": "Chill Touch",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-false-life",
+     "url": "/api/2024/traits/lineage-spell-false-life",
+     "name": "False Life",
+     "level": 3
+    },
+    {
+     "index": "lineage-spell-ray-of-enfeeblement",
+     "url": "/api/2024/traits/lineage-spell-ray-of-enfeeblement",
+     "name": "Ray of Enfeeblement",
+     "level": 5
+    }
+   ],
+   "species": {
+    "index": "tiefling",
+    "name": "Tiefling",
+    "url": "/api/2024/species/tiefling"
+   }
+  }
+ },
+ {
+  "id": "fiendish-legacy-infernal",
+  "name": {
+   "en": "Fiendish Legacy: Infernal"
+  },
+  "data": {
+   "traits": [
+    {
+     "index": "lineage-resistance-fire",
+     "url": "/api/2024/traits/lineage-resistance-fire",
+     "name": "Damage Resistance: Fire",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-fire-bolt",
+     "url": "/api/2024/traits/lineage-spell-fire-bolt",
+     "name": "Fire Bolt",
+     "level": 1
+    },
+    {
+     "index": "lineage-spell-hellish-rebuke",
+     "url": "/api/2024/traits/lineage-spell-hellish-rebuke",
+     "name": "Hellish Rebuke",
+     "level": 3
+    },
+    {
+     "index": "lineage-spell-darkness",
+     "url": "/api/2024/traits/lineage-spell-darkness",
+     "name": "Darkness",
+     "level": 5
+    }
+   ],
+   "species": {
+    "index": "tiefling",
+    "name": "Tiefling",
+    "url": "/api/2024/species/tiefling"
+   }
+  }
+ }
+]

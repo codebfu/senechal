@@ -1,0 +1,14 @@
+{
+    "name": "@senechal/srd-data",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Contenu du SRD 5.2.1 (règles 2024) en français et en anglais, généré depuis 5e-database et le PDF officiel français.",
+    "license": "CC-BY-4.0",
+    "main": "src/index.ts",
+    "types": "src/index.ts",
+    "scripts": {
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit -p tsconfig.json"
+    }
+}
