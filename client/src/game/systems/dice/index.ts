@@ -1,11 +1,13 @@
-import type { DiceThrower } from "@planarally/dice/3d";
+import type { DiceThrower, DieOptions } from "@planarally/dice/3d";
 import { SYSTEMS, type Part, type RollResult } from "@planarally/dice/core";
 import type { DeepReadonly } from "vue";
 import { POSITION, useToast } from "vue-toastification";
 
+import type { DiceRollResult } from "../../../apiTypes";
 import { registerSystem } from "../../../core/systems";
 import type { System, SystemClearReason } from "../../../core/systems/models";
 import type { AsyncReturnType } from "../../../core/types";
+import { type DiceRollMeta, toRollMeta } from "../../../senechal/dice/types";
 import DiceRollToast from "../../ui/toasts/DiceRollToast.vue";
 
 import { diceState } from "./state";
@@ -45,17 +47,44 @@ class DiceSystem implements System {
         $.uiState = DiceUiState.Roll;
     }
 
-    addToHistory(roll: RollResult<Part>, player: string, input?: { display: string; raw?: string }): string {
+    addToHistory(
+        roll: RollResult<Part>,
+        player: string,
+        input?: { display: string; raw?: string },
+        meta?: DiceRollMeta,
+    ): string {
         const resolved = roll.parts.map((part) => part.input ?? "").join(" ");
         const display = input?.display ?? resolved;
+        // Sénéchal : un jet déjà reçu (historique chargé puis diffusion) n'est pas ajouté deux fois
+        if (meta !== undefined && $.history.some((entry) => entry.meta?.id === meta.id)) return display;
         $.history.push({
             roll,
             player,
             input: display,
             resolved: withoutSpaces(display) === withoutSpaces(resolved) ? undefined : resolved,
             rawInput: input?.raw,
+            meta,
         });
         return display;
+    }
+
+    // Sénéchal (C1) : remplace l'historique par les jets enregistrés par le serveur
+    // Sénéchal (C1) : historique envoyé par le serveur, du plus ancien au plus récent
+    loadHistory(rolls: DiceRollResult[], username: string): void {
+        $.history = [];
+        $.lastRoll = undefined;
+        $.lastRollInput = undefined;
+        for (const data of rolls) {
+            const roll = JSON.parse(data.roll) as RollResult<Part>;
+            this.addToHistory(
+                roll,
+                data.player,
+                data.input === undefined || data.input === null ? undefined : { display: data.input },
+                toRollMeta(data),
+            );
+            // Dernier jet du joueur, affiché en tête de l'outil de dés et relancé par « relancer »
+            if (data.rolledBy === username) $.lastRoll = roll;
+        }
     }
 
     get isLoaded(): boolean {
@@ -75,6 +104,16 @@ class DiceSystem implements System {
         return await env.loadDiceEnv(canvas);
     }
 
+    // Sénéchal (C2) : anime en 3D les faces tirées par le serveur ; false si la 3D n'est pas possible pour ce jet
+    async animate3d(roll: DeepReadonly<RollResult<Part>>, dieDefaults: DieOptions): Promise<boolean> {
+        const { diceForRoll, throwForcedDice } = await import("../../../senechal/dice/forced3d");
+        const dice = diceForRoll(roll.parts as Parameters<typeof diceForRoll>[0]);
+        if (dice === undefined || dice.length === 0) return false;
+        const thrower = await this.getThrower();
+        if (thrower === undefined) return false;
+        return await throwForcedDice(thrower, dice, dieDefaults);
+    }
+
     setBoxCanvas(canvas: HTMLCanvasElement | undefined): void {
         this.boxCanvas = canvas;
     }
@@ -92,9 +131,9 @@ class DiceSystem implements System {
         }
     }
 
-    showRollToast(player: string, display: string, roll: DeepReadonly<RollResult<Part>>): void {
+    showRollToast(player: string, display: string, roll: DeepReadonly<RollResult<Part>>, meta?: DiceRollMeta): void {
         toast(
-            { component: DiceRollToast, props: { player, display, result: roll.result } },
+            { component: DiceRollToast, props: { player, display, result: roll.result, meta } },
             {
                 position: POSITION.TOP_RIGHT,
                 icon: false,

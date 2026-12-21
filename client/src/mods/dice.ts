@@ -155,6 +155,7 @@ export async function rollDice(expression: string, options: DiceRollOptions = {}
             label: options.label,
             use3d: options.use3d,
             shareWith: options.shareWith,
+            targets: options.targets,
         });
     } catch (error) {
         const rollError = toDiceRollError(error);
@@ -164,7 +165,7 @@ export async function rollDice(expression: string, options: DiceRollOptions = {}
     }
 
     // The dice tool shows its own rolls in the tool, rolls from mods get the toast other players see
-    diceSystem.showRollToast(coreStore.state.username, result.display, result.roll);
+    diceSystem.showRollToast(coreStore.state.username, result.display, result.roll, result.meta);
 
     return {
         total: Number.parseInt(result.roll.result, 10),

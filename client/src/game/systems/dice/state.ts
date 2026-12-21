@@ -5,6 +5,7 @@ import type { DiceRollResult } from "../../../apiTypes";
 import type { LocalId } from "../../../core/id";
 import { buildState } from "../../../core/systems/state";
 import type { AsyncReturnType } from "../../../core/types";
+import type { DiceRollMeta, ManualDiceEntry } from "../../../senechal/dice/types";
 
 import { DiceUiState } from "./types";
 
@@ -17,12 +18,15 @@ export interface DiceHistoryEntry {
     resolved?: string;
     // The exact text input including variable references, only available for own rolls
     rawInput?: string;
+    // Sénéchal : informations du jet enregistré par le serveur
+    meta?: DiceRollMeta;
 }
 
 export const dice3dOptions = ["off", "on", "box"] as const;
 export type Dice3dSetting = (typeof dice3dOptions)[number];
 
-export const shareResultOptions = ["all", "dm", "none"] as const satisfies DiceRollResult["shareWith"][];
+// Sénéchal (C5) : « players » partage le jet avec des joueurs choisis
+export const shareResultOptions = ["all", "dm", "players", "none"] as const satisfies DiceRollResult["shareWith"][];
 export type ShareResultSetting = (typeof shareResultOptions)[number];
 
 interface DiceState {
@@ -45,6 +49,11 @@ interface DiceState {
     lastRoll?: DeepReadonly<RollResult<Part>>;
     // The exact text input of the latest roll, including variable references
     lastRollInput?: string;
+    // Sénéchal (C5) : joueurs destinataires quand shareResult vaut « players »
+    shareTargets: string[];
+    // Sénéchal : jets manuels (vrais dés)
+    manualMode: boolean;
+    manualEntry?: ManualDiceEntry;
 }
 
 const state = buildState<DiceState>({
@@ -57,6 +66,8 @@ const state = buildState<DiceState>({
     dimensions3d: { width: 0, height: 0 },
     history: [],
     textInput: "",
+    shareTargets: [],
+    manualMode: false,
 });
 export const diceState = {
     ...state,

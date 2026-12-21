@@ -1,5 +1,5 @@
 import type { Vector3 } from "@babylonjs/core/Maths/math";
-import { type RollResult, rollString } from "@planarally/dice/core";
+import type { RollResult } from "@planarally/dice/core";
 import type { DxSegment } from "@planarally/dice/systems/dx";
 import tinycolor from "tinycolor2";
 import { reactive } from "vue";
@@ -7,12 +7,12 @@ import { reactive } from "vue";
 import type { LocalId } from "../../../core/id";
 import { randomInterval } from "../../../core/utils";
 import { i18n } from "../../../i18n";
-import { coreStore } from "../../../store/core";
+import { toRollMeta, type DiceRollMeta } from "../../../senechal/dice/types";
 import { ToolName } from "../../models/tools";
 import type { ITool, ToolPermission } from "../../models/tools";
 import { convertVariables, getDisplayExpression } from "../../systems/customData/utils";
 import { diceSystem } from "../../systems/dice";
-import { sendDiceRollResult } from "../../systems/dice/emits";
+import { requestDiceRoll } from "../../systems/dice/emits";
 import { DiceMathError, dxMathSyntax, resolveDiceMath } from "../../systems/dice/math";
 import { type ShareResultSetting, diceState } from "../../systems/dice/state";
 import { playerSettingsState } from "../../systems/settings/players/state";
@@ -73,6 +73,10 @@ export interface DiceRollOptions {
     // Default to the player's dice tool settings
     use3d?: boolean;
     shareWith?: ShareResultSetting;
+    // Sénéchal (C5) : joueurs destinataires quand shareWith vaut « players », par défaut ceux de l'outil de dés
+    targets?: string[];
+    // Sénéchal : jet manuel, valeurs des vrais dés pour chaque groupe de dés de l'expression
+    manual?: number[][];
 }
 
 export interface DiceRoll {
@@ -83,6 +87,8 @@ export interface DiceRoll {
     resolved: string;
     used3d: boolean;
     shareWith: ShareResultSetting;
+    // Sénéchal (C1) : informations du jet enregistré par le serveur
+    meta: DiceRollMeta;
 }
 
 class DiceTool extends Tool implements ITool {
@@ -112,42 +118,55 @@ class DiceTool extends Tool implements ITool {
         ];
     }
 
-    // Every roll made by this player goes through here, whether it comes from the dice tool UI or a mod.
-    // The input can contain variable references, these are resolved before rolling.
-    async roll(input: string, options: DiceRollOptions = {}): Promise<DiceRoll> {
+    // Resolves variable references and math, giving the expression that is actually rolled
+    async resolve(
+        input: string,
+        options: Pick<DiceRollOptions, "label" | "shape"> = {},
+    ): Promise<{
+        display: string;
+        resolved: string;
+    }> {
         if (input.trim().length === 0) {
             throw new DiceMathError(i18n.global.t("game.ui.tools.DiceTool.math_errors.empty"));
         }
-        const shareWith = options.shareWith ?? diceState.raw.shareResult;
         const display = options.label ?? getDisplayExpression(input);
         const resolved = await resolveDiceMath(convertVariables(input, options.shape), dxMathSyntax);
+        return { display, resolved };
+    }
 
-        await diceSystem.loadSystems();
-        const systems = diceState.raw.systems!;
-        const thrower = (options.use3d ?? diceState.raw.dice3d !== "off") ? await diceSystem.getThrower() : undefined;
+    // Every roll made by this player goes through here, whether it comes from the dice tool UI or a mod.
+    // The input can contain variable references, these are resolved before rolling.
+    // Sénéchal (C1) : les dés sont tirés par le serveur, qui diffuse le résultat aux joueurs autorisés à le voir.
+    async roll(input: string, options: DiceRollOptions = {}): Promise<DiceRoll> {
+        const shareWith = options.shareWith ?? diceState.raw.shareResult;
+        const targets = shareWith === "players" ? [...(options.targets ?? diceState.raw.shareTargets)] : [];
+        const { display, resolved } = await this.resolve(input, options);
 
-        let roll: RollResult<DxSegment>;
-        if (thrower !== undefined) {
-            const dieDefaults = await generate3dOptions();
-            roll = await rollString(resolved, systems["3d"], { thrower, dieDefaults, d100Mode: 100 as const });
-        } else {
-            roll = await rollString(resolved, systems["2d"], { d100Mode: 100 as const });
+        const response = await requestDiceRoll({
+            expression: resolved,
+            input: display,
+            shareWith,
+            targets,
+            manual: options.manual ?? null,
+        });
+        if (response.result === undefined || response.result === null) {
+            throw new DiceMathError(response.error ?? i18n.global.t("senechal.dice.server_error"));
+        }
+        const result = response.result;
+        const roll = JSON.parse(result.roll) as RollResult<DxSegment>;
+
+        // Sénéchal (C2) : l'animation 3D montre les faces tirées par le serveur, jamais pour un jet manuel
+        let used3d = false;
+        if (options.manual === undefined && (options.use3d ?? diceState.raw.dice3d !== "off")) {
+            used3d = await diceSystem.animate3d(roll, await generate3dOptions());
         }
 
-        if (shareWith !== "none") {
-            sendDiceRollResult({
-                player: coreStore.state.username,
-                roll: JSON.stringify(roll),
-                input: display,
-                shareWith,
-            });
-        }
-
-        diceSystem.addToHistory(roll, coreStore.state.username, { display, raw: input });
+        const meta = toRollMeta(result);
+        diceSystem.addToHistory(roll, result.player, { display, raw: input }, meta);
         diceState.mutableReactive.lastRoll = roll;
         diceState.mutableReactive.lastRollInput = input;
 
-        return { roll, display, resolved, used3d: thrower !== undefined, shareWith };
+        return { roll, display, resolved, used3d, shareWith, meta };
     }
 }
 

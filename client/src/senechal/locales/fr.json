@@ -1,0 +1,27 @@
+{
+    "senechal": {
+        "dice": {
+            "server_error": "Le serveur n'a pas pu lancer les dés",
+            "share_players": "Joueurs",
+            "targets_label": "Visible par :",
+            "no_other_players": "Aucun autre joueur dans la campagne",
+            "manual_feature": "Jets manuels (vrais dés)",
+            "manual_feature_title": "Autorise la saisie du résultat de vrais dés ; ces jets sont marqués « manuel » pour tous.",
+            "manual_mode": "Vrais dés (saisie manuelle)",
+            "manual_mode_title": "Saisir le résultat de vos propres dés au lieu d'un tirage par le serveur",
+            "manual_entry_title": "Résultats de vos dés",
+            "manual_validate": "Valider",
+            "manual_cancel": "Annuler",
+            "manual_invalid": "{dice} : saisissez une valeur entre 1 et {sides} pour chaque dé",
+            "tags": {
+                "rolled_by": "par {user}",
+                "rolled_by_title": "Jet lancé par le MJ au nom de ce joueur",
+                "manual": "manuel",
+                "manual_title": "Résultat saisi à la main avec de vrais dés",
+                "dm": "pour le MJ",
+                "private": "privé",
+                "players": "pour {players}"
+            }
+        }
+    }
+}

@@ -1,7 +1,7 @@
 import { registerSystem } from "../../../core/systems";
 import type { System } from "../../../core/systems/models";
 
-import { sendSetChatFeature, sendSetDiceFeature } from "./emits";
+import { sendSetChatFeature, sendSetDiceFeature, sendSetManualDiceFeature } from "./emits";
 import { roomState } from "./state";
 
 const { mutableReactive: $ } = roomState;
@@ -20,6 +20,14 @@ class RoomSystem implements System {
         $.enableDice = enabled;
         if (sync) {
             sendSetDiceFeature(enabled);
+        }
+    }
+
+    // Sénéchal : jets manuels (vrais dés)
+    setManualDice(enabled: boolean, sync: boolean): void {
+        $.enableManualDice = enabled;
+        if (sync) {
+            sendSetManualDiceFeature(enabled);
         }
     }
 }

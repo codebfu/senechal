@@ -8,9 +8,13 @@ import { useToast } from "vue-toastification";
 import ClickGroup from "../../../../core/components/ClickGroup.vue";
 import { arrToToggleGroup } from "../../../../core/components/toggleGroup";
 import ToggleGroup from "../../../../core/components/ToggleGroup.vue";
+import DiceOptions from "../../../../senechal/dice/DiceOptions.vue";
+import DiceRollTags from "../../../../senechal/dice/DiceRollTags.vue";
+import { prepareManualRoll } from "../../../../senechal/dice/manual";
 import { diceSystem } from "../../../systems/dice";
 import { DxHelper } from "../../../systems/dice/dx";
 import { dice3dOptions, diceState, shareResultOptions } from "../../../systems/dice/state";
+import { roomState } from "../../../systems/room/state";
 import { diceTool } from "../../../tools/variants/dice";
 
 import DiceRollInput from "./DiceRollInput.vue";
@@ -63,6 +67,8 @@ const translationMapping = {
     shareResultOptions: {
         ["all"]: t("game.ui.tools.DiceTool.share_options.all"),
         ["dm"]: t("game.ui.tools.DiceTool.share_options.dm"),
+        // Sénéchal (C5)
+        ["players"]: t("senechal.dice.share_players"),
         ["none"]: t("game.ui.tools.DiceTool.share_options.none"),
     },
     breakdownDetailOptions: {
@@ -197,6 +203,17 @@ async function roll(): Promise<void> {
     const content = diceState.raw.textInput;
     if (content.length === 0) return;
 
+    // Sénéchal : jet manuel, les valeurs des vrais dés sont saisies avant l'envoi au serveur
+    if (diceState.raw.manualMode && roomState.raw.enableManualDice) {
+        try {
+            await prepareManualRoll(content);
+            clear();
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : String(error));
+        }
+        return;
+    }
+
     clear();
     awaitingRoll.value = true;
 
@@ -287,7 +304,7 @@ async function roll(): Promise<void> {
                         <div
                             v-for="[
                                 i,
-                                { input, resolved, roll: historyRoll, player },
+                                { input, resolved, roll: historyRoll, player, meta },
                             ] of diceState.reactive.history.entries()"
                             :key="i"
                             class="dice-history-entry-wrapper"
@@ -298,10 +315,12 @@ async function roll(): Promise<void> {
                                 :title="t('game.ui.tools.DiceTool.toggle_breakdown')"
                                 @click="showHistoryBreakdownFor = showHistoryBreakdownFor === i ? null : i"
                             >
-                                <div class="history-grid-user">{{ player }}</div>
+                                <div class="history-grid-user" :title="player">{{ player }}</div>
                                 <div class="history-grid-input">
                                     {{ input }}
                                     <div v-if="resolved !== undefined" class="history-resolved">= {{ resolved }}</div>
+                                    <!-- Sénéchal : jet manuel, visibilité restreinte, lancé par le MJ pour un joueur -->
+                                    <DiceRollTags v-if="meta" :meta="meta" :player="player" />
                                 </div>
                                 <div class="history-grid-result">{{ historyRoll.result }}</div>
                                 <div class="toggle-chevron">
@@ -478,6 +497,7 @@ async function roll(): Promise<void> {
                 @click="lastRoll.result === '-' ? {} : rerollPrevious()"
             />
         </div>
+        <DiceOptions />
         <div id="buttons">
             <DiceRollInput @clear="clear" @roll="roll" />
             <font-awesome-icon

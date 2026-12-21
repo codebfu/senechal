@@ -24,6 +24,16 @@ const enableDice = computed({
         roomSystem.setDice(enableDice, true);
     },
 });
+
+// Sénéchal : jets manuels (vrais dés)
+const enableManualDice = computed({
+    get() {
+        return roomState.reactive.enableManualDice;
+    },
+    set(enabled: boolean) {
+        roomSystem.setManualDice(enabled, true);
+    },
+});
 </script>
 
 <template>
@@ -35,6 +45,12 @@ const enableDice = computed({
         <div class="row">
             <label for="enableDice">{{ t("game.ui.settings.dm.FeatureSettings.dice") }}</label>
             <input id="enableDice" v-model="enableDice" type="checkbox" />
+        </div>
+        <div class="row">
+            <label for="enableManualDice" :title="t('senechal.dice.manual_feature_title')">
+                {{ t("senechal.dice.manual_feature") }}
+            </label>
+            <input id="enableManualDice" v-model="enableManualDice" type="checkbox" :disabled="!enableDice" />
         </div>
     </div>
 </template>

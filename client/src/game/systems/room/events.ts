@@ -15,6 +15,7 @@ socket.on("Room.Info.Set", (data: RoomInfoSet) => {
     gameSystem.setClientUrl(data.clientUrl);
     roomSystem.setChat(data.features.chat, false);
     roomSystem.setDice(data.features.dice, false);
+    roomSystem.setManualDice(data.features.manualDice ?? true, false);
 
     loadRoomMods(data.mods).catch(() => {
         console.error("Failed to initialize mods");
@@ -35,4 +36,9 @@ socket.on("Room.Features.Chat.Set", (data: boolean) => {
 
 socket.on("Room.Features.Dice.Set", (data: boolean) => {
     roomSystem.setDice(data, false);
+});
+
+// Sénéchal
+socket.on("Room.Features.ManualDice.Set", (data: boolean) => {
+    roomSystem.setManualDice(data, false);
 });

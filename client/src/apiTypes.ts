@@ -607,11 +607,30 @@ export interface CoreModMeta {
   description: string;
   modApi?: string | null;
 }
+export interface DiceHistory {
+  rolls: DiceRollResult[];
+}
+export interface DiceRollRequest {
+  expression: string;
+  input?: string | null;
+  shareWith: "all" | "dm" | "none" | "players";
+  targets?: string[];
+  manual?: number[][] | null;
+}
+export interface DiceRollResponse {
+  result?: DiceRollResult | null;
+  error?: string | null;
+}
 export interface DiceRollResult {
   player: string;
   roll: string;
   input?: string | null;
-  shareWith: "all" | "dm" | "none";
+  shareWith: "all" | "dm" | "none" | "players";
+  id: number;
+  rolledBy: string;
+  targets?: string[];
+  manual?: boolean;
+  timestamp: string;
 }
 export interface FloorBackgroundSet {
   name: string;
@@ -771,6 +790,7 @@ export interface PositionTupleWithFloor {
 export interface RoomFeatures {
   chat: boolean;
   dice: boolean;
+  manualDice?: boolean;
 }
 export interface RoomInfoPlayersAdd {
   id: PlayerId;

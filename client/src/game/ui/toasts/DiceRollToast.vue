@@ -1,5 +1,8 @@
 <script lang="ts" setup>
-defineProps<{ player: string; display: string; result: string }>();
+import DiceRollTags from "../../../senechal/dice/DiceRollTags.vue";
+import type { DiceRollMeta } from "../../../senechal/dice/types";
+
+defineProps<{ player: string; display: string; result: string; meta?: DiceRollMeta }>();
 </script>
 
 <template>
@@ -7,6 +10,7 @@ defineProps<{ player: string; display: string; result: string }>();
         <div class="result">{{ result }}</div>
         <div class="info">
             <div class="player" :title="player">{{ player }}</div>
+            <DiceRollTags v-if="meta" :meta="meta" :player="player" />
             <div class="expression" :title="display">
                 <font-awesome-icon icon="dice-six" class="icon" />
                 <span>{{ display }}</span>
