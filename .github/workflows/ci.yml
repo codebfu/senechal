@@ -72,7 +72,7 @@ jobs:
               run: uv run pytest
 
     mods:
-        name: Mods (types, build)
+        name: Mods (types, tests, build)
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
@@ -91,6 +91,9 @@ jobs:
             - name: Types
               working-directory: mods
               run: npm run typecheck
+            - name: Tests
+              working-directory: mods
+              run: npm test
             - name: Build
               working-directory: mods
               run: npm run build
