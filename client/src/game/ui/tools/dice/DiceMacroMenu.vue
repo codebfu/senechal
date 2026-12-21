@@ -35,7 +35,8 @@ const shapes = computed(() => {
         } else {
             const props = getProperties(id);
             if (props === undefined) continue;
-            images.push({ id, letter: props.name[0]!.toUpperCase() });
+            // Sénéchal (C4) : le nom peut être vide (nom caché aux autres joueurs)
+            images.push({ id, letter: (props.name[0] ?? "·").toUpperCase() });
         }
     }
     return images;

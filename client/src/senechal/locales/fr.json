@@ -22,6 +22,11 @@
                 "private": "privé",
                 "players": "pour {players}"
             }
+        },
+        "names": {
+            "locked": "Nom imposé",
+            "locked_title": "Les propriétaires de ce token ne peuvent ni changer son nom, ni le montrer ou le cacher aux autres joueurs",
+            "locked_by_dm": "Nom imposé par le MJ"
         }
     }
 }

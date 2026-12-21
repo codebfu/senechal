@@ -18,6 +18,8 @@ import "../systems/notes/events";
 import "../systems/room/events";
 import "../systems/trackers/events";
 import "../systems/variants/events";
+// Sénéchal
+import "../../senechal/events";
 
 import "./events/client";
 import "./events/floor";

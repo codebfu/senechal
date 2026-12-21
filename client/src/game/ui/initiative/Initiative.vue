@@ -170,14 +170,15 @@ const previousRound = (): void => initiativeSystem.previousRound();
 const nextTurn = (): void => initiativeSystem.nextTurn();
 const previousTurn = (): void => initiativeSystem.previousTurn();
 
+// Sénéchal (C4) : un nom caché n'apparaît pas du tout, pas même sous la forme « ? »
 function getName(actor: InitiativeData): string {
-    if (actor.localId === undefined) return "?";
+    if (actor.localId === undefined) return "";
     const props = propertiesState.reactive.data.get(actor.localId);
     if (props !== undefined) {
         if (props.nameVisible) return props.name;
         if (accessSystem.hasAccessToReactive(actor.localId, "edit")) return props.name;
     }
-    return "?";
+    return "";
 }
 
 function getGroupIndex(actor: InitiativeData): string {

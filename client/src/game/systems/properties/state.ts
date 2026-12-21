@@ -20,7 +20,8 @@ const state = buildState<PropertiesState, PropertiesState>(
 
 const DEFAULT_PROPERTIES: () => ShapeProperties = () => ({
     name: "Unknown Shape",
-    nameVisible: true,
+    // Sénéchal (C4) : le nom d'un nouveau token n'est visible que par ses propriétaires et le MJ
+    nameVisible: false,
     isInvisible: false,
     isDefeated: false,
     isLocked: false,

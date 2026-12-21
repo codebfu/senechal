@@ -6,6 +6,7 @@ import { assetState } from "../../../../assets/state";
 import ColourPicker from "../../../../core/components/ColourPicker.vue";
 import ToggleGroup from "../../../../core/components/ToggleGroup.vue";
 import { NO_SYNC, SERVER_SYNC, SyncMode } from "../../../../core/models/types";
+import { isNameLocked, isNameLockedForMe, setNameLocked } from "../../../../senechal/names";
 import { activeShapeStore } from "../../../../store/activeShape";
 import { getColour } from "../../../colour";
 import { getShape } from "../../../id";
@@ -14,6 +15,7 @@ import type { IText } from "../../../interfaces/shapes/text";
 import type { CircularToken } from "../../../shapes/variants/circularToken";
 import { accessState } from "../../../systems/access/state";
 import { pickAsset } from "../../../systems/assets/ui";
+import { gameState } from "../../../systems/game/state";
 import { propertiesSystem } from "../../../systems/properties";
 import { useShapeProps } from "../../../systems/properties/composables";
 import { VisionBlock, visionBlocks, visionBlockI18nLabels } from "../../../systems/properties/types";
@@ -25,13 +27,28 @@ const shapeProps = useShapeProps();
 const owned = accessState.hasEditAccess;
 const isAsset = computed(() => activeShapeStore.state.type === "assetrect");
 
+// Sénéchal (C4) : nom imposé par le MJ, que ses propriétaires ne peuvent ni changer, ni montrer ou cacher
+const nameLocked = computed(() => {
+    const focus = selectedState.reactive.focus;
+    return focus !== undefined && isNameLocked(focus);
+});
+const canEditName = computed(() => {
+    const focus = selectedState.reactive.focus;
+    return owned.value && focus !== undefined && !isNameLockedForMe(focus);
+});
+
+function toggleNameLocked(event: Event): void {
+    if (!gameState.raw.isDm) return;
+    setNameLocked(selectedState.raw.focus!, (event.target as HTMLInputElement).checked);
+}
+
 function updateName(event: Event): void {
-    if (!owned.value) return;
+    if (!canEditName.value) return;
     propertiesSystem.setName(selectedState.raw.focus!, (event.target as HTMLInputElement).value, SERVER_SYNC);
 }
 
 function toggleNameVisible(): void {
-    if (!owned.value) return;
+    if (!canEditName.value) return;
     const id = selectedState.raw.focus!;
     propertiesSystem.setNameVisible(id, !shapeProps.value!.nameVisible, SERVER_SYNC);
 }
@@ -135,17 +152,32 @@ async function changeAsset(): Promise<void> {
                 id="shapeselectiondialog-name"
                 type="text"
                 :value="shapeProps.name"
-                :disabled="!owned"
+                :disabled="!canEditName"
+                :title="nameLocked && !gameState.reactive.isDm ? t('senechal.names.locked_by_dm') : undefined"
                 @change="updateName"
             />
             <div
                 :style="{ opacity: shapeProps.nameVisible ? 1.0 : 0.3, textAlign: 'center' }"
-                :disabled="!owned"
+                :disabled="!canEditName"
                 :title="t('common.toggle_public_private')"
                 @click="toggleNameVisible"
             >
                 <font-awesome-icon icon="eye" />
             </div>
+        </div>
+        <!-- Sénéchal (C4) -->
+        <div v-if="gameState.reactive.isDm" class="row">
+            <label for="shapeselectiondialog-name-locked" :title="t('senechal.names.locked_title')">
+                {{ t("senechal.names.locked") }}
+            </label>
+            <input
+                id="shapeselectiondialog-name-locked"
+                type="checkbox"
+                :checked="nameLocked"
+                style="grid-column-start: toggle"
+                class="styled-checkbox"
+                @click="toggleNameLocked"
+            />
         </div>
         <div v-if="hasValue" class="row">
             <label for="shapeselectiondialog-value">{{ t("common.value") }}</label>

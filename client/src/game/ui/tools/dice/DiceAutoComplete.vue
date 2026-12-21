@@ -206,7 +206,8 @@ function getAutoCompleteOptions(): AutoCompleteOption[] {
                 } else {
                     const props = getProperties(shapeId);
                     if (props === undefined) continue;
-                    options.push({ letter: props.name[0]!.toUpperCase(), ...data, shapeId });
+                    // Sénéchal (C4) : le nom peut être vide (nom caché aux autres joueurs)
+                    options.push({ letter: (props.name[0] ?? "·").toUpperCase(), ...data, shapeId });
                 }
             }
         }
