@@ -15,7 +15,7 @@ Ces règles s'appliquent à ce dépôt et **remplacent les règles globales** qu
 
 ## Principes
 
-- Règles D&D 5e **2014** (SRD 5.1). Aucun contenu hors SRD dans le dépôt ; pas d'aspiration d'AideDD, D&D Beyond ou 5e.tools.
+- Règles D&D 5e **2024** (SRD 5.2.1, version française officielle). Aucun contenu hors SRD dans le dépôt ; pas d'aspiration d'AideDD, D&D Beyond ou 5e.tools.
 - La couche 5e vit dans des mods (`mods/`, identifiants `senechal.*`) ; ne modifier le cœur de PlanarAlly que lorsqu'un mod ne peut pas faire autrement, par des changements petits et isolés.
 - Ne pas reformater ni « moderniser » le code de PlanarAlly en dehors des changements nécessaires.
 - Aucun fichier réel de joueur dans le dépôt : les vrais fichiers vont dans `tests-prives/` (ignoré par git) ; les jeux de test versionnés sont fictifs.

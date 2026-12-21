@@ -2,7 +2,7 @@
     "name": "senechal-mods",
     "private": true,
     "type": "module",
-    "description": "Espace de travail des mods Sénéchal (couche D&D 5e 2014 au-dessus de PlanarAlly).",
+    "description": "Espace de travail des mods Sénéchal (couche D&D 5e 2024 au-dessus de PlanarAlly).",
     "workspaces": [
         "bonjour"
     ],

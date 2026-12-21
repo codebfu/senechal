@@ -1,11 +1,11 @@
 # Sénéchal
 
-Table de jeu virtuelle web, auto-hébergée, pour la **5e édition du plus célèbre des jeux de rôle (règles 2014, SRD 5.1)**.
+Table de jeu virtuelle web, auto-hébergée, pour la **5e édition du plus célèbre des jeux de rôle (règles 2024, SRD 5.2.1)**.
 
 Le MJ et chaque joueur pilotent ce qui leur appartient : fiches, tokens, jets de dés, ressources. Le MJ garde la main sur les monstres, les cartes, le brouillard de guerre et le combat, et peut prendre le contrôle d'un personnage. Les dés sont tirés par le serveur.
 
 > **Projet non officiel, non affilié à Wizards of the Coast.**
-> Compatible avec la cinquième édition ; seul le contenu du SRD 5.1 (CC-BY-4.0) est fourni.
+> Compatible avec la cinquième édition ; seul le contenu du SRD 5.2.1 (CC-BY-4.0) est fourni.
 
 ## État
 
@@ -67,4 +67,4 @@ La CI GitHub Actions (`.github/workflows/ci.yml`) lance tout cela à chaque push
 ## Licences
 
 - Code : licence MIT (voir [`LICENSE`](LICENSE)), y compris le code d'origine de PlanarAlly © Darragh Van Tichelen.
-- Contenu de règles : *This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.*
+- Contenu de règles : *This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.*

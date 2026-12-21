@@ -1,6 +1,6 @@
 # Sénéchal — Plan du projet
 
-> **Statut :** plan validé le 21/12/2026 — lot 0 réalisé, publié sur GitHub et déployé sur https://senechal.codebfu.fr (voir section 11)
+> **Statut :** plan validé le 21/12/2026 — lot 0 réalisé, publié sur GitHub et déployé sur https://senechal.codebfu.fr (voir section 11) ; passage aux règles 2024 (SRD 5.2.1) le 21/12/2026
 >
 > **Nom :** Sénéchal, l'intendant qui fait tourner le château, comme l'outil au service du MJ. Dépôt : `codebfu/senechal`.
 >
@@ -13,7 +13,7 @@
 
 ## 1. Résumé
 
-Sénéchal est une table de jeu virtuelle (VTT) web auto-hébergée pour **Donjons & Dragons 5e édition, règles 2014**.
+Sénéchal est une table de jeu virtuelle (VTT) web auto-hébergée pour **Donjons & Dragons 5e édition, règles 2024** (SRD 5.2.1).
 C'est un fork de [PlanarAlly](https://github.com/Kruptein/PlanarAlly) (cartes de combat, lumière, vision, brouillard de guerre, initiative, dés 3D…), complété par une couche 5e complète écrite sous forme de mods PlanarAlly : fiches de personnage, automatisation des règles, combat, compendium, outils du MJ et import de personnages AideDD.
 
 Le MJ et chaque joueur pilotent ce qui leur appartient ; le MJ peut en plus prendre le contrôle du personnage d'un joueur. Les dés sont tirés par le serveur. Tout ce qui figure dans ce document est livré dans la première version (v1).
@@ -22,7 +22,7 @@ Le MJ et chaque joueur pilotent ce qui leur appartient ; le MJ peut en plus pren
 
 | Sujet | Décision |
 |---|---|
-| Règles | D&D 5e **2014** (SRD 5.1). Tout ce qui est hors SRD est saisi en contenu maison |
+| Règles | D&D 5e **2024**, référence **SRD 5.2.1** (traduction française officielle publiée par Wizards of the Coast le 08/12/2025). Tout ce qui est hors SRD est saisi en contenu maison. Les règles 2014 ne sont pas prises en charge (choix initial remplacé le 21/12/2026) |
 | Périmètre | Toutes les fonctionnalités dans la v1, construites par lots de travail (section 11) |
 | Utilisateurs | Un seul groupe : 1 MJ + 4 joueurs, une seule campagne |
 | Mode de jeu | À distance ; voix sur Discord, en dehors de l'application ; dés lançables depuis un téléphone |
@@ -37,7 +37,7 @@ Le MJ et chaque joueur pilotent ce qui leur appartient ; le MJ peut en plus pren
 | Données des joueurs | Aucun fichier réel de joueur dans le dépôt : les tests utilisent des fichiers fictifs |
 | Dépendances | Dernières versions stables, maintenues à jour avec Dependabot (section 8) |
 | Outillage | npm (workspaces) pour les mods, uv pour le serveur ; caches et navigateurs de test sur `D:` dans le dépôt (`.cache/`, ignoré) |
-| Légal | Strictement dans le cadre des licences : SRD 5.1 (CC-BY-4.0), code MIT, aucun contenu tiers copié |
+| Légal | Strictement dans le cadre des licences : SRD 5.2.1 (CC-BY-4.0), code MIT, aucun contenu tiers copié |
 
 ## 3. Base : PlanarAlly
 
@@ -119,20 +119,20 @@ Options de campagne : validation par le MJ des changements sensibles (XP, objets
 - **MOD** Planification des séances (date) et compte rendu de séance dans le journal.
 - **MOD** Export / sauvegarde de la campagne en JSON (personnages, contenu maison, journal), en plus des sauvegardes du serveur.
 
-### 5.2 Fiche de personnage (règles 2014)
+### 5.2 Fiche de personnage (règles 2024)
 
 - **MOD** Caractéristiques et modificateurs, bonus de maîtrise, jets de sauvegarde, compétences avec maîtrise / expertise / Touche-à-tout, Perception / Investigation / Perspicacité passives.
 - **MOD** CA calculée selon l'armure (légère / intermédiaire avec plafond de Dex / lourde), le bouclier, la Défense sans armure (barbare, moine) et les effets.
-- **MOD** PV, PV temporaires, dés de vie, vitesse, inspiration (2014 : oui / non), langues, maîtrises, capacités et traits.
+- **MOD** PV, PV temporaires, dés de vie, vitesse, Inspiration héroïque, langues, maîtrises, capacités et traits.
 - **MOD** Toutes les valeurs dérivées sont calculées automatiquement **et** peuvent être corrigées à la main.
-- **MOD** Ressources avec récupération au repos court / long (rage, ki, conduit divin, points de sorcellerie, imposition des mains…).
+- **MOD** Ressources avec récupération au repos court / long (rage, conduit divin, points de sorcellerie, imposition des mains…).
 - **MOD** Magie : sorts connus / préparés, rituels, concentration, sorts lancés à un niveau supérieur, DD de sauvegarde et bonus d'attaque des sorts, emplacements de sorts y compris la **table du multiclassage** et la **magie de pacte**.
-- **MOD** Repos court (dépense des dés de vie) et repos long (récupération de tous les PV et de la moitié du total des dés de vie au maximum, règle 2014).
+- **MOD** Repos court (dépense des dés de vie) et repos long (récupération de tous les PV et de tous les dés de vie, un niveau d'épuisement en moins, règle 2024).
 - **MOD** Inventaire : objets, quantités, poids, monnaie (pc / pa / pe / po / pp), munitions, harmonisation (3 objets au maximum), encombrement en variante optionnelle.
-- **MOD** Jets contre la mort (20 naturel → 1 PV, 1 naturel → deux échecs), états, épuisement (6 niveaux, 2014).
-- **MOD** Création guidée : race / sous-race, classe, historique, caractéristiques (achat de 27 points, tableau standard 15/14/13/12/10/8, 4d6 en gardant les 3 meilleurs), équipement de départ.
-- **MOD** Montée de niveau guidée : PV (moyenne ou jet), amélioration de caractéristique ou don, nouvelles capacités et nouveaux sorts, multiclassage avec prérequis.
-- **MOD** Attaques générées depuis les armes (finesse, polyvalente, à distance, lancer, maîtrise) et depuis les sorts.
+- **MOD** Jets contre la mort (20 naturel → 1 PV, 1 naturel → deux échecs), états, épuisement (règle 2024 : −2 par niveau aux tests de d20 et −1,5 m de vitesse par niveau, mort au niveau 6).
+- **MOD** Création guidée : classe, historique (bonus de caractéristiques +2 / +1 ou +1 / +1 / +1 et don d'origine), espèce et lignage, caractéristiques (achat de 27 points, tableau standard 15/14/13/12/10/8, 4d6 en gardant les 3 meilleurs), équipement de départ ou or.
+- **MOD** Montée de niveau guidée : PV (moyenne ou jet), amélioration de caractéristique ou don, sous-classe au niveau 3, don épique au niveau 19, nouvelles capacités et nouveaux sorts, multiclassage avec prérequis.
+- **MOD** Attaques générées depuis les armes (propriétés finesse, polyvalente, à distance, lancer… et **maîtrises d'armes** 2024) et depuis les sorts.
 - **MOD** **Moteur d'effets et de modificateurs** : objets magiques, sorts, dons et états modifient les valeurs (+1 CA, avantage sur X, résistance à Y…). C'est le cœur du moteur de règles.
 - **MOD** Fiches alternatives : familiers, montures, compagnons, Forme sauvage et métamorphose.
 - **MOD** Suivi de l'XP et du niveau.
@@ -151,14 +151,14 @@ Options de campagne : validation par le MJ des changements sensibles (XP, objets
 
 ### 5.4 Combat
 
-- **PA/MOD** Suivi d'initiative avec automatisation 5e : jet automatique avec le modificateur de Dex, option de regrouper les monstres identiques, égalités départagées par la Dex, retarder son tour, compteur de rounds.
+- **PA/MOD** Suivi d'initiative avec automatisation 5e : jet automatique avec le modificateur d'initiative, désavantage en cas de surprise (2024), option de regrouper les monstres identiques, égalités départagées selon la règle 2024 (le MJ tranche), retarder son tour, compteur de rounds.
 - **MOD** Dégâts et soins rapides, PV temporaires.
 - **MOD** États avec icônes sur les tokens et rappel de leurs effets.
 - **MOD** Dégâts appliqués en tenant compte des résistances, vulnérabilités et immunités.
-- **MOD** Jet de concentration proposé automatiquement (DD = max(10, dégâts / 2)).
+- **MOD** Jet de concentration proposé automatiquement (DD = moitié des dégâts, minimum 10, maximum 30, règle 2024).
 - **MOD** Durées d'effets en rounds, qui expirent automatiquement ; rappels de début et de fin de tour.
 - **MOD** Suivi par tour de l'action, de l'action bonus, de la réaction et du déplacement.
-- **MOD** Actions légendaires, résistances légendaires, actions de repaire.
+- **MOD** Actions légendaires (usages supplémentaires dans le repaire), résistances légendaires.
 - **MOD** Ciblage : sélection des cibles, attaque comparée à la CA (côté MJ), dégâts appliqués en un clic depuis une carte de chat.
 - **MOD** Sorts de zone : tokens touchés mis en évidence, jets de sauvegarde de groupe demandés en un clic.
 - **PA/MOD** Les monstres cachés restent invisibles pour les joueurs ; les PV des monstres ne sont montrés aux joueurs que sous forme d'état.
@@ -168,15 +168,15 @@ Options de campagne : validation par le MJ des changements sensibles (XP, objets
 
 - **PA** Tout ce qui est listé en section 3.2 (cartes, calques, étages, lumière, vision, brouillard, portes, auras, règle, ping, dessin, notes).
 - **MOD** Tokens liés aux fiches de personnage et de monstre : compteur de PV, états, taille selon la catégorie de taille de la créature.
-- **MOD** Gabarits de zone 5e, construits sur l'outil « sort » de PA : cône, sphère, cube, ligne, cylindre, dimensionnés selon les règles 2014.
-- **MOD** Règle des diagonales : règle 2014 par défaut (chaque diagonale = 1,5 m) ou variante 5-10-5 du Guide du Maître, au choix par campagne.
-- **MOD** Sources de lumière et vision dans le noir pilotées par la fiche (torche, sort *Lumière*, vision dans le noir raciale → vision et lumière de PA).
+- **MOD** Gabarits de zone 5e, construits sur l'outil « sort » de PA : cône, cube, cylindre, émanation, ligne, sphère, dimensionnés selon les règles 2024.
+- **MOD** Règle des diagonales : chaque diagonale = 1,5 m par défaut (règle 2024), ou variante alternant 1,5 m et 3 m, au choix par campagne.
+- **MOD** Sources de lumière et vision dans le noir pilotées par la fiche (torche, sort *Lumière*, vision dans le noir de l'espèce → vision et lumière de PA).
 
 ### 5.6 Compendium et contenu
 
-- **MOD** Contenu du SRD 5.1 (2014) en français, issu de 5e-srd-api : sorts (319), monstres, équipement, objets magiques, classes, sous-classes, races, historiques, dons, états, règles.
+- **MOD** Contenu du SRD 5.2.1 (2024) en français : 339 sorts, 341 monstres, équipement, objets magiques, 12 classes et leurs sous-classes, 9 espèces, historiques, dons, états, glossaire des règles (sources : section 7.6).
 - **MOD** Recherche et filtres (sorts par classe / niveau / école, monstres par FP / type…) ; glisser-déposer vers une fiche, la carte ou le suivi d'initiative.
-- **MOD** Éditeur de contenu maison : sorts, objets, monstres, races, classes, sous-classes, historiques, dons. Indispensable car le SRD 2014 ne contient qu'une sous-classe par classe, un seul historique (Acolyte) et un seul don (Empoigneur).
+- **MOD** Éditeur de contenu maison : sorts, objets, monstres, espèces, classes, sous-classes, historiques, dons. Indispensable car le SRD 5.2.1 ne contient qu'une sous-classe par classe, 4 historiques et 17 dons.
 - **MOD** Fiches « à compléter » pour le contenu hors SRD créé par l'import AideDD (section 6).
 - **MOD** Import / export du contenu maison en paquets JSON.
 - **MOD** Page d'attribution CC-BY (section 10).
@@ -184,7 +184,7 @@ Options de campagne : validation par le MJ des changements sensibles (XP, objets
 ### 5.7 Outils du MJ
 
 - **MOD** Écran du MJ : notes privées, aide-mémoire (états, DD, abri, actions en combat).
-- **MOD** Préparation de rencontres : seuils d'XP du groupe, multiplicateur selon le nombre de monstres (Guide du Maître 2014), difficulté de facile à mortelle.
+- **MOD** Préparation de rencontres : budget d'XP par personnage selon la difficulté visée (faible, modérée, élevée), règles 2024.
 - **MOD** PNJ (fiches allégées), monstres personnalisés (dupliquer puis modifier un monstre du SRD).
 - **MOD** Documents à distribuer : textes et images partagés à tous ou à certains joueurs.
 - **MOD** Tables aléatoires configurables (rencontres, noms, butin…).
@@ -229,13 +229,14 @@ Options de campagne : validation par le MJ des changements sensibles (XP, objets
 - Plusieurs champs sont des identifiants numériques (compétences, langues, alignement, classe, espèce, historique). Une table de correspondance identifiant ↔ nom est construite pour l'interopérabilité ; **aucun texte d'AideDD n'est copié**.
   Observation à confirmer : les identifiants de compétences semblent suivre l'ordre alphabétique anglais, en partant de 0 (6 = Perspicacité, 14 = Religion, ce qui correspond à l'historique Acolyte).
 
-### 6.2 Règles de conversion (fiche 2024 → règles 2014)
+### 6.2 Règles de correspondance
 
-1. **Existe dans le SRD 2014** → importé et relié à l'entrée du compendium. La correspondance des noms utilise une table d'alias pour les écarts de traduction (par exemple « Main de mage » chez AideDD = « Main du mage » dans le SRD).
-2. **Valide en 2014 mais absent du SRD** → fiche de contenu maison « à compléter » créée avec le nom seul ; le joueur ou le MJ remplit les détails.
-3. **Non valide selon les règles 2014** (par exemple un don obtenu au niveau 1 via un historique 2024) → importé **désactivé** ; le MJ décide.
-4. **Mécaniques propres à 2024** (par exemple les bonus de caractéristiques donnés par l'historique) → appliquées telles quelles et signalées.
-5. Champs en texte libre (équipement, apparence, histoire) → conservés en texte ; l'équipement est converti au mieux en objets d'inventaire.
+Le créateur d'AideDD et Sénéchal suivent tous deux les règles 2024 : il n'y a pas de conversion entre éditions.
+
+1. **Existe dans le SRD 5.2.1** → importé et relié à l'entrée du compendium. La correspondance des noms utilise une table d'alias pour les écarts entre la traduction d'AideDD et la traduction officielle du SRD.
+2. **Absent du SRD** (contenu du Manuel des joueurs 2024 hors SRD, suppléments) → fiche de contenu maison « à compléter » créée avec le nom seul ; le joueur ou le MJ remplit les détails.
+3. **Incohérent avec les règles** (par exemple une capacité au-dessus du niveau du personnage) → importé **désactivé** ; le MJ décide.
+4. Champs en texte libre (équipement, apparence, histoire) → conservés en texte ; l'équipement est converti au mieux en objets d'inventaire.
 
 Chaque import produit un **rapport** qui liste chaque élément et son traitement ; rien n'est appliqué en silence.
 
@@ -259,12 +260,12 @@ Chaque import produit un **rapport** qui liste chaque élément et son traitemen
 | Occultiste niveau 1, historique Acolyte | Importé (SRD) |
 | Armure de cuir, serpe, 2 dagues, 23 po, matériel de calligraphe | Importé (SRD) |
 | Sorts : *Compréhension des langues*, *Flamme sacrée*, *Lumière*, *Soins* | Importé (SRD) |
-| *Main de mage* | Importé grâce à la table d'alias (« Main du mage ») |
-| Goliath (ascendance des géants des nuages) | Hors SRD → race « à compléter » |
+| *Main de mage* | Importé (SRD), par la table d'alias si le nom d'AideDD diffère de la traduction officielle |
+| Goliath (ascendance des géants des nuages) | Importé (SRD 5.2.1) |
 | *Glas*, *Tentacules de Hadar* | Hors SRD → sorts « à compléter » |
-| +2 CHA / +1 SAG (2024 : donnés par l'historique) | Appliqués, signalés |
-| Don *Initié à la magie* au niveau 1 (Acolyte 2024) | Non valide au niveau 1 en 2014 → importé désactivé, le MJ décide |
-| *Pacte de la lame* au niveau 1 (manifestation 2024) | Non valide en 2014 (pacte obtenu au niveau 3) → importé désactivé |
+| +2 CHA / +1 SAG donnés par l'historique | Importés (règle 2024) |
+| Don *Initié à la magie* (don d'origine de l'Acolyte) | Importé (SRD) |
+| *Pacte de la lame* au niveau 1 (manifestation occulte) | Importé : valide dès le niveau 1 en 2024 (présence dans le SRD à confirmer au lot 2) |
 | Compétences, langues, alignement (identifiants numériques) | Résolus grâce à la table de correspondance |
 
 ## 7. Architecture
@@ -278,7 +279,7 @@ Chaque import produit un **rapport** qui liste chaque élément et son traitemen
  │  ├─ carte, lumière, vision, brouil.│  .IO    │  ├─ auth, salles, droits d'accès │
  │  ├─ dés 3D (animation seulement)   │◄───────►│  ├─ tirage des dés (C1, CSPRNG)  │
  │  └─ mods Sénéchal                  │         │  ├─ prise de contrôle + journal  │
- │      ├─ srd-2014 (compendium)      │         │  ├─ blocs de données (droits)    │
+ │      ├─ srd-2024 (compendium)      │         │  ├─ blocs de données (droits)    │
  │      ├─ rules-5e (moteur)          │         │  └─ peewee → SQLite              │
  │      ├─ sheet, combat, gm-tools    │         └──────────────────────────────────┘
  │      └─ import-aidedd              │           Images : disque local (ou S3)
@@ -295,9 +296,9 @@ senechal/
 ├─ mods/              notre espace de travail npm (workspaces)
 │  ├─ bonjour/               mod de test de la chaîne des mods (lot 0)
 │  ├─ packages/rules-5e      moteur de règles en TypeScript pur (sans interface)
-│  ├─ packages/srd-data      scripts d'import du SRD 2014 et données générées
+│  ├─ packages/srd-data      scripts d'import du SRD 5.2.1 et données générées
 │  ├─ packages/aidedd        lecture / conversion / export du XML AideDD (sans interface)
-│  ├─ srd-2014/              mod : compendium + schéma de personnage
+│  ├─ srd-2024/              mod : compendium + schéma de personnage
 │  ├─ sheet/                 mod : fiche, création, montée de niveau
 │  ├─ combat/                mod : automatisation du combat, cartes de chat
 │  ├─ gm-tools/              mod : écran du MJ, rencontres, tables, documents, audio
@@ -309,7 +310,7 @@ senechal/
 └─ tests-prives/      fichiers réels de joueurs, jamais versionnés (ignoré par git)
 ```
 
-Les identifiants des mods sont préfixés par `senechal.` (par exemple `senechal.srd-2014`, `senechal.sheet`).
+Les identifiants des mods sont préfixés par `senechal.` (par exemple `senechal.srd-2024`, `senechal.sheet`).
 
 ### 7.3 Moteur de règles
 
@@ -332,8 +333,9 @@ Les identifiants des mods sont préfixés par `senechal.` (par exemple `senechal
 
 ### 7.6 Données de contenu
 
-- Source : `5e-bits/5e-srd-api`, paquet `5e-database`, dossier `src/2014/fr-FR` (code MIT ; contenu SRD sous CC-BY-4.0).
-- Converties à la compilation vers notre schéma de compendium ; les données anglaises sont conservées dans le dépôt pour les traductions futures.
+- Structure et valeurs de jeu : `5e-bits/5e-srd-api`, paquet `5e-database`, dossier `src/2024/en` (code MIT ; contenu SRD 5.2.1 sous CC-BY-4.0). Ces données n'existent pas en français.
+- Texte français : extrait du SRD 5.2.1 officiel en français (PDF publié par Wizards of the Coast le 08/12/2025, CC-BY-4.0), puis rapproché entrée par entrée des données anglaises. Contrôles automatiques : nombre d'entrées par catégorie, champs manquants, entrées non rapprochées.
+- Le tout est converti à la compilation vers notre schéma de compendium ; les données anglaises sont conservées dans le dépôt pour les traductions futures.
 
 ## 8. Versions des composants
 
@@ -366,7 +368,7 @@ Dependabot (intégré à GitHub) propose chaque semaine les mises à jour ; les 
 
 ## 10. Aspects légaux
 
-- Contenu du **SRD 5.1** sous CC-BY-4.0 : l'attribution exigée est affichée dans l'application et dans le dépôt. L'application se présente comme « compatible avec la cinquième édition » ; aucun logo ni élément propre à Wizards of the Coast.
+- Contenu du **SRD 5.2.1** sous CC-BY-4.0 : la mention d'attribution exigée est reproduite mot pour mot dans l'application et dans le dépôt, sans autre attribution à Wizards of the Coast (dans l'application, la version française de la page « Informations légales » du PDF français). L'application se présente comme « compatible avec la cinquième édition » ; aucun logo ni élément propre à Wizards of the Coast.
 - **Aucun contenu hors SRD** n'est livré dans le dépôt ; ce contenu n'existe que sous forme de contenu maison saisi par les utilisateurs dans leur propre instance.
 - **PlanarAlly** (MIT) : licence et mention de copyright conservées. **5e-srd-api** (MIT) : mention conservée.
 - **Mods 5e d'exemple de PlanarAlly** : pas de licence de code → inspiration uniquement, aucun code copié.
@@ -382,7 +384,7 @@ Tout est livré ensemble en v1 ; les lots définissent l'ordre de construction e
 |---|---|---|
 | 0 | Fork depuis `dev` de PlanarAlly (historique conservé, dépôt distant `upstream`), mise à jour des dépendances, intégration continue GitHub Actions (lint, vérification de types, tests unitaires, build), environnement de dev sur `D:`, espace de travail des mods avec un mod « hello world » | PlanarAlly tourne en local avec les dépendances à jour, les tests existants passent, le mod « hello world » se charge |
 | 1 | Modifications du cœur C1 à C8 | Tests de bout en bout MJ + joueur : dés tirés par le serveur avec 3D imposée, prise de contrôle avec accord sous 30 s et reprise de la main par le joueur, règles des noms de tokens, jets pour un joueur précis, squelette de la page téléphone |
-| 2 | Données SRD 2014 (FR) + moteur de règles | Compendium consultable en français ; tests unitaires du moteur par classe et par niveau (valeurs dérivées, emplacements, repos, effets) |
+| 2 | Données SRD 5.2.1 (texte français extrait du PDF officiel) + moteur de règles 2024 | Compendium consultable en français ; tests unitaires du moteur par classe et par niveau (valeurs dérivées, emplacements, repos, effets) |
 | 3 | Fiche de personnage (création, montée de niveau, inventaire, sorts, effets), y compris ses deux affichages téléphone + import / mise à jour / export AideDD | Un personnage complet créé puis monté de niveau, utilisable aussi sur téléphone ; le fichier AideDD d'exemple s'importe avec le rapport attendu et fait l'aller-retour sans perte |
 | 4 | Automatisation du combat | Un combat complet scénarisé (initiative, attaques, sorts, sauvegardes, concentration, états, jets contre la mort) passe de bout en bout |
 | 5 | Outils du MJ, journal / wiki, documents à distribuer, tables aléatoires, préparation de rencontres, audio | Liste de contrôle du MJ validée |
@@ -412,6 +414,7 @@ Tout est livré ensemble en v1 ; les lots définissent l'ordre de construction e
 | Périmètre de la v1 très large | Lots de travail avec critères de fin et démonstration à chaque point de contrôle |
 | Les exceptions de règles sont sans fin | Moteur d'effets générique + correction manuelle partout ; l'application aide, ne bloque jamais |
 | Le format AideDD, non documenté, peut changer | Lecteur versionné et tolérant ; jeux de test ; rapport d'import |
+| Extraction du texte français depuis le PDF du SRD 5.2.1 | Rapprochement avec les données anglaises de 5e-bits, contrôles automatiques, relecture par échantillons ; corrections manuelles possibles dans les données générées |
 | Incompatibilités TypeScript 7 / peewee 4 | Constatées au lot 0 : repli sur TypeScript 6.0.3 et peewee 3.19.0, documenté dans `docs/core-changes.md` |
 | Imposer le résultat des dés 3D | Prototype tôt dans le lot 1 ; repli en 2D |
 
@@ -421,6 +424,7 @@ Aucun pour l'instant.
 
 ### Points tranchés
 
+- Règles : 2024, référence SRD 5.2.1 (21/12/2026, à la place des règles 2014 retenues au départ).
 - Nom du projet : Sénéchal ; dépôt `codebfu/senechal` ; mods préfixés `senechal.`.
 - Documentation, commentaires et messages de commit en français.
 - Aucun fichier réel de joueur dans le dépôt public ; jeux de test fictifs.
@@ -434,6 +438,6 @@ Aucun pour l'instant.
 - PlanarAlly — https://github.com/Kruptein/PlanarAlly (MIT)
 - Mods d'exemple PlanarAlly (inspiration uniquement, pas de licence de code) — https://github.com/Kruptein/planarally-mods
 - 5e SRD API / 5e-database — https://github.com/5e-bits/5e-srd-api (MIT ; contenu SRD sous CC-BY-4.0)
-- SRD 5.1 — https://dnd.wizards.com/resources/systems-reference-document
+- SRD 5.2.1, dont la version française — https://www.dndbeyond.com/srd
 - CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/legalcode
 - Créateur de personnage 2024 d'AideDD — https://www.aidedd.org/dnd-creator/
