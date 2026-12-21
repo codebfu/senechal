@@ -1,7 +1,7 @@
 ################################
 # Build stage for the frontend #
 ################################
-FROM node:24-alpine as BUILDER
+FROM node:26-alpine AS BUILDER
 
 # Install additional dependencies
 RUN apk add --no-cache python3 make g++
@@ -21,7 +21,10 @@ RUN npm run build
 ###############
 # Final stage #
 ###############
-FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+FROM python:3.15-slim-trixie
+
+# Sénéchal : uv ne publie pas d'image Python 3.15, on copie son binaire (méthode documentée par uv).
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 ARG DOCKER_TAG
 ARG SOURCE_COMMIT
