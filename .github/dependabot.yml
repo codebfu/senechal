@@ -33,6 +33,11 @@ updates:
       directory: /
       schedule:
           interval: weekly
+      # Workflows hérités de PlanarAlly, désactivés sur GitHub : on ne les modifie pas (voir docs/core-changes.md).
+      exclude-paths:
+          - .github/workflows/pull_request.yaml
+          - .github/workflows/docker.yml
+          - .github/workflows/codeql-analysis.yml
 
     - package-ecosystem: docker
       directory: /

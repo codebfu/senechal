@@ -41,6 +41,9 @@ Aucune modification du code source de PlanarAlly pour l'instant. Les modificatio
 ## Workflows GitHub hérités
 
 Les workflows de PlanarAlly (`pull_request.yaml`, `docker.yml`, `codeql-analysis.yml`) sont **conservés dans le dépôt mais désactivés sur GitHub** (`gh workflow disable`). Ils publient l'image Docker de PlanarAlly ou font doublon avec `ci.yml`. Ne pas les supprimer : cela créerait des conflits à chaque fusion.
+Dependabot les exclut aussi (`exclude-paths` dans `.github/dependabot.yml`), pour ne pas proposer de modifications de fichiers d'origine.
+
+`astral-sh/setup-uv` ne publie plus d'étiquette majeure mobile (`v10`) : `ci.yml` cite donc une version complète (`v10.4.2`), que Dependabot met à jour.
 
 ## Versions retenues et exceptions
 
