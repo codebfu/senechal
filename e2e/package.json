@@ -1,0 +1,14 @@
+{
+    "name": "senechal-e2e",
+    "private": true,
+    "type": "module",
+    "description": "Tests de bout en bout Sénéchal (Playwright).",
+    "scripts": {
+        "test": "playwright test",
+        "install-browsers": "playwright install chromium"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.66.1",
+        "@types/node": "^26.6.12"
+    }
+}
