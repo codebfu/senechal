@@ -1,0 +1,436 @@
+# Sénéchal — Plan du projet
+
+> **Statut :** plan validé le 21/12/2026 — lot 0 réalisé (voir section 11)
+>
+> **Nom :** Sénéchal, l'intendant qui fait tourner le château, comme l'outil au service du MJ. Dépôt : `codebfu/senechal`.
+>
+> Légende utilisée dans le catalogue des fonctionnalités :
+> - **PA** — fonction héritée de PlanarAlly, conservée telle quelle (éventuellement restylée ou traduite)
+> - **MOD** — développée par nous sous forme de mods PlanarAlly (la couche D&D 5e)
+> - **CŒUR** — modification faite directement dans notre fork du cœur de PlanarAlly
+
+---
+
+## 1. Résumé
+
+Sénéchal est une table de jeu virtuelle (VTT) web auto-hébergée pour **Donjons & Dragons 5e édition, règles 2014**.
+C'est un fork de [PlanarAlly](https://github.com/Kruptein/PlanarAlly) (cartes de combat, lumière, vision, brouillard de guerre, initiative, dés 3D…), complété par une couche 5e complète écrite sous forme de mods PlanarAlly : fiches de personnage, automatisation des règles, combat, compendium, outils du MJ et import de personnages AideDD.
+
+Le MJ et chaque joueur pilotent ce qui leur appartient ; le MJ peut en plus prendre le contrôle du personnage d'un joueur. Les dés sont tirés par le serveur. Tout ce qui figure dans ce document est livré dans la première version (v1).
+
+## 2. Décisions
+
+| Sujet | Décision |
+|---|---|
+| Règles | D&D 5e **2014** (SRD 5.1). Tout ce qui est hors SRD est saisi en contenu maison |
+| Périmètre | Toutes les fonctionnalités dans la v1, construites par lots de travail (section 11) |
+| Utilisateurs | Un seul groupe : 1 MJ + 4 joueurs, une seule campagne |
+| Mode de jeu | À distance ; voix sur Discord, en dehors de l'application ; dés lançables depuis un téléphone |
+| Base | Fork de PlanarAlly (MIT) ; **toutes les fonctions de PlanarAlly sont conservées** |
+| Couche 5e | Nos propres mods PlanarAlly, écrits de zéro. Les mods 5e d'exemple publiés par l'auteur de PlanarAlly n'ont pas de licence de code : ils servent d'inspiration uniquement, aucun code n'est copié |
+| Contribution amont | Aucune contribution à PlanarAlly pour l'instant ; les évolutions de PlanarAlly sont fusionnées régulièrement dans le fork |
+| Langue | Français uniquement (interface et contenu). Tous les textes passent par l'i18n pour pouvoir ajouter des traductions plus tard |
+| Hébergement | Serveur public du propriétaire ; comptes identifiant / mot de passe |
+| Nom | Sénéchal (projet non officiel, non affilié à Wizards of the Coast) |
+| Dépôt | Dépôt GitHub public `codebfu/senechal`, licence MIT ; petits commits, publication à la fin de chaque lot après présentation du résultat |
+| Documentation | Tout en français : documents, README, commentaires du code, messages de commit. Les identifiants du code restent en anglais ; le code d'origine de PlanarAlly garde ses commentaires anglais |
+| Données des joueurs | Aucun fichier réel de joueur dans le dépôt : les tests utilisent des fichiers fictifs |
+| Dépendances | Dernières versions stables, maintenues à jour avec Dependabot (section 8) |
+| Outillage | npm (workspaces) pour les mods, uv pour le serveur ; caches et navigateurs de test sur `D:` dans le dépôt (`.cache/`, ignoré) |
+| Légal | Strictement dans le cadre des licences : SRD 5.1 (CC-BY-4.0), code MIT, aucun contenu tiers copié |
+
+## 3. Base : PlanarAlly
+
+### 3.1 Pourquoi PlanarAlly
+
+- VTT open source actif (MIT), auto-hébergeable, web, avec les fonctions de VTT les plus difficiles déjà faites : lumière dynamique, vision par token, brouillard de guerre, étages.
+- **Système de mods** officiel (`@planarally/mod-api`) : compendium, blocs de données par token et par salle avec droits d'accès (`dm`, `room`, `owner`), API de dés, onglets et menus contextuels, API entre mods. Toute la couche 5e peut vivre dans des mods, ce qui limite nos modifications du cœur et garde les fusions avec PlanarAlly gérables.
+- Technologies : client Vue 3 + TypeScript, serveur Python (aiohttp + Socket.IO), ORM peewee.
+
+### 3.2 Fonctions héritées de PlanarAlly (conservées)
+
+- **Cartes :** canevas infini, plusieurs lieux (cartes) par campagne, calques (carte, tokens, MJ seul…), étages, grilles carrées et hexagonales.
+- **Lumière et vision :** lumière dynamique, lumière ambiante, outil lumière, vision par token, brouillard de guerre, outil vision.
+- **Logique de carte :** portes et zones de téléportation.
+- **Tokens :** auras, compteurs (barres de PV par exemple), variantes, groupes, modèles, données personnalisées, liste des personnages.
+- **Outils :** sélection, dessin, règle, ping, calibrage de carte, notes, outil de zone « sort », outil de dés.
+- **Dés :** expressions avec calculs et variables liées aux données du token, macros, historique, dés 3D (Babylon.js + Havok).
+- **Suivi d'initiative**, **notes** (avec droits d'accès et notes liées aux tokens), **chat**, **annuler / rétablir**.
+- **Ressources :** gestionnaire d'images, partage, stockage distant S3 en option, import Dungeondraft.
+- **Plateforme :** comptes utilisateurs, panneau d'administration, i18n (traduction française existante), image Docker, serveur utilisable hors ligne.
+
+### 3.3 Suivi de PlanarAlly
+
+- Le fork part de la branche **`dev` de PlanarAlly, à un commit figé** (`8b929895`, 10/12/2026) : la version 0.8 de l'API de mods, sur laquelle repose notre modèle de mods, n'est pas encore dans une version publiée (dernière version : v2026.2, 13/09/2026). On passera sur les versions publiées dès que l'une d'elles l'inclura.
+- Dépôt distant `upstream` = `Kruptein/PlanarAlly` ; fusion régulière de ses évolutions.
+- Chaque modification du cœur est listée et justifiée dans `docs/core-changes.md` pour garder les fusions prévisibles.
+
+### 3.4 Modifications du cœur (CŒUR)
+
+| Id | Modification | Raison |
+|---|---|---|
+| C1 | Dés tirés par le serveur | Aujourd'hui les jets sont calculés dans le navigateur et le serveur ne fait que relayer le résultat : un joueur pourrait le falsifier |
+| C2 | Résultat imposé aux dés 3D | L'animation 3D doit tomber sur le résultat choisi par le serveur (aujourd'hui le résultat découle de la physique) |
+| C3 | Prise de contrôle d'un joueur par le MJ (« jouer en tant que » / « voir comme »), avec demande d'accord | Exigence (section 4.2) |
+| C4 | Visibilité des noms de tokens | Noms masqués aux autres joueurs par défaut ; le MJ peut imposer ou cacher un nom (section 4.3) |
+| C5 | Visibilité d'un jet pour un joueur précis | PlanarAlly partage les jets avec `all`, `dm` ou `none` ; il faut aussi « un joueur précis » |
+| C6 | Page téléphone | Affichage mobile pour les dés et les actions rapides (section 5.9) |
+| C7 | Extensions de l'API de mods | Seulement là où les mods ne peuvent pas agir (cartes de chat avec boutons, points d'accroche de l'initiative…), au strict minimum |
+| C8 | Durcissement pour un hébergement public | Inscriptions fermées, limitation des tentatives de connexion (section 9) |
+
+## 4. Rôles et permissions
+
+### 4.1 Rôles
+
+| Capacité | MJ | Joueur |
+|---|---|---|
+| Fiches, tokens, ressources, jets et notes de personnage | Tous les personnages | Les siens uniquement |
+| Monstres, PNJ, cartes, brouillard, lumières, initiative | Oui | Non |
+| Voir les statistiques et les PV exacts des monstres | Oui | Non (PV affichés sous forme d'état : indemne / blessé / en sang / mourant) |
+| Jets cachés | Oui | Oui (visibles par le MJ) |
+| Contenu maison | Oui | Propose, le MJ valide |
+| Récompenses (XP, objets, argent) | Attribue | Reçoit |
+| Lire les notes privées des joueurs | **Oui** | Les siennes uniquement |
+| Prendre le contrôle du personnage d'un joueur | **Oui** (avec demande d'accord) | — |
+
+Options de campagne : validation par le MJ des changements sensibles (XP, objets, montée de niveau), autorisation ou non de déplacer ses tokens hors de son tour.
+
+### 4.2 Prise de contrôle d'un joueur par le MJ (C3)
+
+- **Jouer en tant que** : le MJ utilise la fiche, les tokens, les ressources et les dés du joueur. Les jets sont affichés « MJ pour <personnage> ».
+- **Voir comme** : le MJ voit exactement ce que voit le joueur (vision, brouillard de guerre, éléments révélés, accès aux notes).
+- **Accord** : le MJ demande le contrôle ; le joueur reçoit une demande (sur ordinateur et sur téléphone) avec *Accepter* / *Refuser*. **Sans réponse, le contrôle est accordé automatiquement au bout de 30 secondes.**
+- Un indicateur visible signale à tous que le MJ contrôle un personnage.
+- Chaque action faite au nom d'un joueur est enregistrée dans un journal que le joueur peut consulter.
+- Si le joueur est hors ligne, la règle est la même : contrôle accordé au bout de 30 secondes.
+- Le joueur peut reprendre la main à tout moment, ce qui met fin à la prise de contrôle.
+
+### 4.3 Noms des tokens (C4)
+
+- Les joueurs nomment librement leurs tokens (personnage, familier, invocation, monture). Le nom du token peut différer du nom de la fiche.
+- **Par défaut, le nom d'un token n'est visible que par son propriétaire et le MJ.** Les autres joueurs ne voient **aucun nom** (ni libellé générique). Le propriétaire ou le MJ peut le révéler à tous.
+- Le MJ peut **imposer** un nom (verrouillé pour le joueur) ou le **cacher** (incognito, déguisement).
+
+## 5. Catalogue des fonctionnalités (toutes dans la v1)
+
+### 5.1 Campagne et séances
+
+- **PA** Comptes, campagne, invitations, présence des joueurs connectés, reconnexion.
+- **MOD** Planification des séances (date) et compte rendu de séance dans le journal.
+- **MOD** Export / sauvegarde de la campagne en JSON (personnages, contenu maison, journal), en plus des sauvegardes du serveur.
+
+### 5.2 Fiche de personnage (règles 2014)
+
+- **MOD** Caractéristiques et modificateurs, bonus de maîtrise, jets de sauvegarde, compétences avec maîtrise / expertise / Touche-à-tout, Perception / Investigation / Perspicacité passives.
+- **MOD** CA calculée selon l'armure (légère / intermédiaire avec plafond de Dex / lourde), le bouclier, la Défense sans armure (barbare, moine) et les effets.
+- **MOD** PV, PV temporaires, dés de vie, vitesse, inspiration (2014 : oui / non), langues, maîtrises, capacités et traits.
+- **MOD** Toutes les valeurs dérivées sont calculées automatiquement **et** peuvent être corrigées à la main.
+- **MOD** Ressources avec récupération au repos court / long (rage, ki, conduit divin, points de sorcellerie, imposition des mains…).
+- **MOD** Magie : sorts connus / préparés, rituels, concentration, sorts lancés à un niveau supérieur, DD de sauvegarde et bonus d'attaque des sorts, emplacements de sorts y compris la **table du multiclassage** et la **magie de pacte**.
+- **MOD** Repos court (dépense des dés de vie) et repos long (récupération de tous les PV et de la moitié du total des dés de vie au maximum, règle 2014).
+- **MOD** Inventaire : objets, quantités, poids, monnaie (pc / pa / pe / po / pp), munitions, harmonisation (3 objets au maximum), encombrement en variante optionnelle.
+- **MOD** Jets contre la mort (20 naturel → 1 PV, 1 naturel → deux échecs), états, épuisement (6 niveaux, 2014).
+- **MOD** Création guidée : race / sous-race, classe, historique, caractéristiques (achat de 27 points, tableau standard 15/14/13/12/10/8, 4d6 en gardant les 3 meilleurs), équipement de départ.
+- **MOD** Montée de niveau guidée : PV (moyenne ou jet), amélioration de caractéristique ou don, nouvelles capacités et nouveaux sorts, multiclassage avec prérequis.
+- **MOD** Attaques générées depuis les armes (finesse, polyvalente, à distance, lancer, maîtrise) et depuis les sorts.
+- **MOD** **Moteur d'effets et de modificateurs** : objets magiques, sorts, dons et états modifient les valeurs (+1 CA, avantage sur X, résistance à Y…). C'est le cœur du moteur de règles.
+- **MOD** Fiches alternatives : familiers, montures, compagnons, Forme sauvage et métamorphose.
+- **MOD** Suivi de l'XP et du niveau.
+
+### 5.3 Dés
+
+- **CŒUR** Jets tirés par le serveur (C1), avec animation 3D sur le résultat du serveur (C2) ; la 3D est désactivable par utilisateur.
+- **PA/MOD** Notation complète : calculs et variables (PA), plus garder / écarter (`4d6kh3`), avantage / désavantage, relances.
+- **MOD** Jets en un clic depuis la fiche : tests, sauvegardes, attaques, dégâts, sorts, initiative.
+- **MOD** Bonus de situation (Bénédiction +1d4, Inspiration bardique, Assistance…).
+- **MOD** Les coups critiques doublent les dés de dégâts ; 20 et 1 naturels mis en évidence.
+- **PA/CŒUR** Visibilité : public, MJ seul (jet caché), soi-même, un joueur précis (C5).
+- **PA** Historique des jets, macros.
+- **MOD** **Jets demandés par le MJ** : par exemple « Sauvegarde de DEX DD 15 pour A, B et C » ou « tout le monde : Perception ». Les joueurs reçoivent une notification (ordinateur et téléphone) et lancent en un clic ; le MJ voit un récapitulatif réussites / échecs.
+- **MOD** Statistiques de dés par joueur.
+
+### 5.4 Combat
+
+- **PA/MOD** Suivi d'initiative avec automatisation 5e : jet automatique avec le modificateur de Dex, option de regrouper les monstres identiques, égalités départagées par la Dex, retarder son tour, compteur de rounds.
+- **MOD** Dégâts et soins rapides, PV temporaires.
+- **MOD** États avec icônes sur les tokens et rappel de leurs effets.
+- **MOD** Dégâts appliqués en tenant compte des résistances, vulnérabilités et immunités.
+- **MOD** Jet de concentration proposé automatiquement (DD = max(10, dégâts / 2)).
+- **MOD** Durées d'effets en rounds, qui expirent automatiquement ; rappels de début et de fin de tour.
+- **MOD** Suivi par tour de l'action, de l'action bonus, de la réaction et du déplacement.
+- **MOD** Actions légendaires, résistances légendaires, actions de repaire.
+- **MOD** Ciblage : sélection des cibles, attaque comparée à la CA (côté MJ), dégâts appliqués en un clic depuis une carte de chat.
+- **MOD** Sorts de zone : tokens touchés mis en évidence, jets de sauvegarde de groupe demandés en un clic.
+- **PA/MOD** Les monstres cachés restent invisibles pour les joueurs ; les PV des monstres ne sont montrés aux joueurs que sous forme d'état.
+- **MOD** Fin de combat : XP répartie entre les participants, butin distribué.
+
+### 5.5 Carte de combat
+
+- **PA** Tout ce qui est listé en section 3.2 (cartes, calques, étages, lumière, vision, brouillard, portes, auras, règle, ping, dessin, notes).
+- **MOD** Tokens liés aux fiches de personnage et de monstre : compteur de PV, états, taille selon la catégorie de taille de la créature.
+- **MOD** Gabarits de zone 5e, construits sur l'outil « sort » de PA : cône, sphère, cube, ligne, cylindre, dimensionnés selon les règles 2014.
+- **MOD** Règle des diagonales : règle 2014 par défaut (chaque diagonale = 1,5 m) ou variante 5-10-5 du Guide du Maître, au choix par campagne.
+- **MOD** Sources de lumière et vision dans le noir pilotées par la fiche (torche, sort *Lumière*, vision dans le noir raciale → vision et lumière de PA).
+
+### 5.6 Compendium et contenu
+
+- **MOD** Contenu du SRD 5.1 (2014) en français, issu de 5e-srd-api : sorts (319), monstres, équipement, objets magiques, classes, sous-classes, races, historiques, dons, états, règles.
+- **MOD** Recherche et filtres (sorts par classe / niveau / école, monstres par FP / type…) ; glisser-déposer vers une fiche, la carte ou le suivi d'initiative.
+- **MOD** Éditeur de contenu maison : sorts, objets, monstres, races, classes, sous-classes, historiques, dons. Indispensable car le SRD 2014 ne contient qu'une sous-classe par classe, un seul historique (Acolyte) et un seul don (Empoigneur).
+- **MOD** Fiches « à compléter » pour le contenu hors SRD créé par l'import AideDD (section 6).
+- **MOD** Import / export du contenu maison en paquets JSON.
+- **MOD** Page d'attribution CC-BY (section 10).
+
+### 5.7 Outils du MJ
+
+- **MOD** Écran du MJ : notes privées, aide-mémoire (états, DD, abri, actions en combat).
+- **MOD** Préparation de rencontres : seuils d'XP du groupe, multiplicateur selon le nombre de monstres (Guide du Maître 2014), difficulté de facile à mortelle.
+- **MOD** PNJ (fiches allégées), monstres personnalisés (dupliquer puis modifier un monstre du SRD).
+- **MOD** Documents à distribuer : textes et images partagés à tous ou à certains joueurs.
+- **MOD** Tables aléatoires configurables (rencontres, noms, butin…).
+- **MOD** Attribution d'XP ou de jalons ; objets et argent envoyés directement dans les inventaires des joueurs.
+- **MOD** Ambiance sonore synchronisée (listes de lecture jouées pour tous).
+- **CŒUR** Prise de contrôle d'un joueur par le MJ (section 4.2).
+
+### 5.8 Chat, journal et notes
+
+- **PA** Chat en temps réel.
+- **MOD** Messages privés, paroles « en personnage », jets dans le texte `[[1d20+5]]`, commandes `/r` et `/w`.
+- **MOD** Cartes riches dans le chat : attaque ou sort avec sa description et un bouton *Appliquer les dégâts*.
+- **PA/MOD** Wiki de campagne construit sur les notes de PA : lieux, PNJ, factions, quêtes, avec visibilité par entrée et liens internes.
+- **MOD** Suivi des quêtes et calendrier du monde de jeu.
+- **PA/MOD** Notes personnelles des joueurs (lisibles par le MJ, voir section 4.1).
+- Discord est utilisé à côté de l'application pour la voix ; aucune intégration prévue.
+
+### 5.9 Page téléphone (C6)
+
+- Page mobile pour les joueurs : connexion, choix du personnage.
+- **Deux affichages, au choix du joueur** (modifiable à tout moment) :
+  - **vue compacte** : plateau de dés et jets en un clic (tests, sauvegardes, attaques, sorts), modification rapide des PV, des ressources et des emplacements de sorts ;
+  - **fiche complète** : toute la fiche de personnage, adaptée à l'écran du téléphone.
+- Dés 3D en option.
+- Notifications des jets demandés par le MJ et de la demande d'accord pour la prise de contrôle.
+- La carte de combat n'est pas prévue sur téléphone.
+
+### 5.10 Transverse
+
+- Interface en français uniquement ; tous les textes passent par des clés `vue-i18n` pour pouvoir ajouter d'autres langues plus tard.
+- Annuler / rétablir pour le MJ (PA), journal des actions du MJ faites au nom des joueurs.
+- Sauvegardes automatiques (base de données + images).
+
+## 6. Import, mise à jour et export des personnages AideDD
+
+### 6.1 Format source
+
+- Fichiers XML enregistrés par le **créateur de personnage 2024 d'AideDD** (`https://www.aidedd.org/dnd-creator/`), élément racine `<creator>`, version de format `0.8`, `confLang=fr`.
+- Le créateur 2014 d'AideDD (`dnd-builder`) n'est **pas** pris en charge (décision).
+- Le format n'est pas documenté : le lecteur est obtenu par rétro-ingénierie, versionné (`0.8`), tolérant aux balises absentes ou inconnues, et testé sur des fichiers d'exemple **fictifs** écrits à la main (multiclassé, haut niveau, sous-classe, manœuvres). Les vrais fichiers de joueurs restent dans `tests-prives/`, ignoré par git, et ne servent qu'à des tests locaux sautés en leur absence.
+- Principaux champs : `name`, `class1/level1/voie1` et `class2/level2/voie2` (multiclassage, `voie` = sous-classe), `className`, `subClassName`, `XP`, `species`/`speciesName`, `lineage`, `back`/`backName`, `lang`, `align`, `str`…`cha` et les bonus `bstr`…`bcha`, `feats`, `invoc`, `manoeuv`, `option0..9`, `ritual`, `skillE` (expertise), `skillC` (compétences de classe), `skillB` (compétences d'historique), `armor`, `weapons` (paires nom / quantité), `tool`, attaques personnalisées (`cantNam/Bon/Dmg/Not`), `hp` (valeurs par niveau), `spells0..19`, `spellNote*`, `appearance`, `backstory`, `equipment` (texte libre), `attun1..3`, `cp/sp/ep/gp/pp`.
+- Plusieurs champs sont des identifiants numériques (compétences, langues, alignement, classe, espèce, historique). Une table de correspondance identifiant ↔ nom est construite pour l'interopérabilité ; **aucun texte d'AideDD n'est copié**.
+  Observation à confirmer : les identifiants de compétences semblent suivre l'ordre alphabétique anglais, en partant de 0 (6 = Perspicacité, 14 = Religion, ce qui correspond à l'historique Acolyte).
+
+### 6.2 Règles de conversion (fiche 2024 → règles 2014)
+
+1. **Existe dans le SRD 2014** → importé et relié à l'entrée du compendium. La correspondance des noms utilise une table d'alias pour les écarts de traduction (par exemple « Main de mage » chez AideDD = « Main du mage » dans le SRD).
+2. **Valide en 2014 mais absent du SRD** → fiche de contenu maison « à compléter » créée avec le nom seul ; le joueur ou le MJ remplit les détails.
+3. **Non valide selon les règles 2014** (par exemple un don obtenu au niveau 1 via un historique 2024) → importé **désactivé** ; le MJ décide.
+4. **Mécaniques propres à 2024** (par exemple les bonus de caractéristiques donnés par l'historique) → appliquées telles quelles et signalées.
+5. Champs en texte libre (équipement, apparence, histoire) → conservés en texte ; l'équipement est converti au mieux en objets d'inventaire.
+
+Chaque import produit un **rapport** qui liste chaque élément et son traitement ; rien n'est appliqué en silence.
+
+### 6.3 Mise à jour d'un personnage existant
+
+- Cas typique : le personnage monte de niveau sur AideDD, puis le joueur réimporte le fichier sur le personnage existant.
+- Les **données de construction** (niveaux de classe, caractéristiques, dons, sorts connus, maîtrises, liste d'équipement) sont reprises du fichier.
+- L'**état de jeu** est conservé : PV actuels, emplacements et ressources utilisés, états, notes, changements d'inventaire faits en jeu, journal.
+- Un aperçu des différences est affiché avant application ; les conflits sont tranchés par le joueur (avec validation du MJ si l'option de campagne est activée).
+
+### 6.4 Export vers AideDD
+
+- Produit un fichier XML `<creator>` qu'AideDD peut charger pour continuer à faire évoluer le personnage.
+- Le dernier XML importé est conservé tel quel ; à l'export, les champs connus sont mis à jour et les champs inconnus sont préservés, pour que les allers-retours ne perdent aucune donnée.
+- Les éléments importés désactivés gardent leur valeur d'origine à l'export.
+
+### 6.5 Exemple : `Vael'khor (Khel).xml`
+
+| Élément AideDD | Traitement |
+|---|---|
+| Occultiste niveau 1, historique Acolyte | Importé (SRD) |
+| Armure de cuir, serpe, 2 dagues, 23 po, matériel de calligraphe | Importé (SRD) |
+| Sorts : *Compréhension des langues*, *Flamme sacrée*, *Lumière*, *Soins* | Importé (SRD) |
+| *Main de mage* | Importé grâce à la table d'alias (« Main du mage ») |
+| Goliath (ascendance des géants des nuages) | Hors SRD → race « à compléter » |
+| *Glas*, *Tentacules de Hadar* | Hors SRD → sorts « à compléter » |
+| +2 CHA / +1 SAG (2024 : donnés par l'historique) | Appliqués, signalés |
+| Don *Initié à la magie* au niveau 1 (Acolyte 2024) | Non valide au niveau 1 en 2014 → importé désactivé, le MJ décide |
+| *Pacte de la lame* au niveau 1 (manifestation 2024) | Non valide en 2014 (pacte obtenu au niveau 3) → importé désactivé |
+| Compétences, langues, alignement (identifiants numériques) | Résolus grâce à la table de correspondance |
+
+## 7. Architecture
+
+### 7.1 Vue d'ensemble
+
+```
+ Navigateur (ordinateur / téléphone)             Serveur (Python)
+ ┌────────────────────────────────────┐         ┌──────────────────────────────────┐
+ │ Client PlanarAlly (Vue 3 + TS)     │ Socket  │ Serveur PlanarAlly (aiohttp)     │
+ │  ├─ carte, lumière, vision, brouil.│  .IO    │  ├─ auth, salles, droits d'accès │
+ │  ├─ dés 3D (animation seulement)   │◄───────►│  ├─ tirage des dés (C1, CSPRNG)  │
+ │  └─ mods Sénéchal                  │         │  ├─ prise de contrôle + journal  │
+ │      ├─ srd-2014 (compendium)      │         │  ├─ blocs de données (droits)    │
+ │      ├─ rules-5e (moteur)          │         │  └─ peewee → SQLite              │
+ │      ├─ sheet, combat, gm-tools    │         └──────────────────────────────────┘
+ │      └─ import-aidedd              │           Images : disque local (ou S3)
+ └────────────────────────────────────┘
+```
+
+### 7.2 Organisation du dépôt
+
+```
+senechal/
+├─ client/            client PlanarAlly (fork)
+├─ server/            serveur PlanarAlly (fork)
+├─ mod-api/           types de l'API de mods PlanarAlly (fork)
+├─ mods/              notre espace de travail npm (workspaces)
+│  ├─ bonjour/               mod de test de la chaîne des mods (lot 0)
+│  ├─ packages/rules-5e      moteur de règles en TypeScript pur (sans interface)
+│  ├─ packages/srd-data      scripts d'import du SRD 2014 et données générées
+│  ├─ packages/aidedd        lecture / conversion / export du XML AideDD (sans interface)
+│  ├─ srd-2014/              mod : compendium + schéma de personnage
+│  ├─ sheet/                 mod : fiche, création, montée de niveau
+│  ├─ combat/                mod : automatisation du combat, cartes de chat
+│  ├─ gm-tools/              mod : écran du MJ, rencontres, tables, documents, audio
+│  └─ import-aidedd/         mod : interface d'import / mise à jour / export
+├─ e2e/               tests de bout en bout (Playwright)
+├─ scripts/           environnement de dev, préparation, test de fumée HTTP
+├─ docs/              PLAN.md, core-changes.md, mentions légales
+├─ deploy/            docker compose, exemple de proxy inverse, scripts de sauvegarde
+└─ tests-prives/      fichiers réels de joueurs, jamais versionnés (ignoré par git)
+```
+
+Les identifiants des mods sont préfixés par `senechal.` (par exemple `senechal.srd-2014`, `senechal.sheet`).
+
+### 7.3 Moteur de règles
+
+- Paquet TypeScript pur, sans interface ni dépendance à PlanarAlly, donc entièrement testable unitairement.
+- Entrée : la construction du personnage enregistrée (ses choix) + le compendium + les effets actifs. Sortie : un personnage évalué (chaque valeur dérivée avec son détail, par exemple « CA 15 = 11 cuir + 2 Dex + 2 bouclier »).
+- Les corrections manuelles sont stockées à part et l'emportent toujours.
+- Les profils de monstres utilisent la même évaluation (attaques, sauvegardes, DD).
+
+### 7.4 Déroulement d'un jet (C1 + C2)
+
+1. Le client remplace les variables (`{str}`, maîtrise…) par leurs valeurs et envoie l'expression numérique avec un libellé et une visibilité.
+2. Le serveur analyse l'expression, tire les dés avec un générateur cryptographiquement sûr, enregistre le jet et le diffuse selon sa visibilité.
+3. Les clients jouent l'animation 3D imposée sur les faces tirées par le serveur (ou affichent le résultat en 2D).
+4. L'historique affiche toujours l'expression résolue, donc les modificateurs restent vérifiables.
+
+### 7.5 Visibilité des données
+
+- Profils de monstres, notes du MJ et tokens cachés sont stockés dans des blocs de données / formes avec un accès `dm` : le serveur ne les envoie jamais aux joueurs. Les masquer seulement dans l'interface ne suffit pas.
+- Fiches des joueurs : lecture / écriture par le propriétaire et le MJ ; les autres joueurs ne voient qu'un résumé public (nom s'il est révélé, états visibles, état des PV).
+
+### 7.6 Données de contenu
+
+- Source : `5e-bits/5e-srd-api`, paquet `5e-database`, dossier `src/2014/fr-FR` (code MIT ; contenu SRD sous CC-BY-4.0).
+- Converties à la compilation vers notre schéma de compendium ; les données anglaises sont conservées dans le dépôt pour les traductions futures.
+
+## 8. Versions des composants
+
+Mises à jour faites au lot 0 (21/12/2026). Tout est à la dernière version, sauf quatre exceptions justifiées :
+
+| Composant | Dans PlanarAlly `dev` | Retenu | Remarques |
+|---|---|---|---|
+| Node.js | 24 (CI, Docker) | 26 LTS | CI et image Docker en Node 26 |
+| Python | 3.13 (Docker) | 3.15 | CI, Docker et poste de dev en 3.15 ; `requires-python` reste celui de PlanarAlly pour ne pas changer les règles de Ruff sur son code |
+| TypeScript | 6.0.3 | 6.0.3 | **Exception** : vue-tsc (même 3.4.4, la dernière) ne fonctionne pas avec TypeScript 7 |
+| sass-embedded | 1.108.2 | 1.109.0 | **Exception** : Vite 8 n'accepte que Sass 1.x |
+| peewee | 3.19.0 | 3.19.0 | **Exception** : peewee 4 supprime `SqliteExtDatabase`, utilisé par le cœur de PlanarAlly |
+| vue-toastification | 2.0.0-rc.5 | 2.0.0-rc.5 | **Exception apparente** : seule version pour Vue 3 (la « 1.7.14 » d'npm est la branche Vue 2) |
+| Vue, Vite, vue-router, vue-i18n, vue-tsc, Babylon.js, oxlint, oxfmt… | — | dernières | Mises à jour mineures |
+| python-socketio / python-engineio / ruff | 5.19.0 / 4.15.2 / 0.17.6 | 5.20.0 / 4.15.3 / 0.17.8 | Dépendances indirectes aussi mises à jour (`uv lock --upgrade`) |
+| Playwright | — | 1.66.1 | Ajouté pour les tests de bout en bout |
+
+Le détail et les conditions pour lever chaque exception sont dans `docs/core-changes.md`.
+Dependabot (intégré à GitHub) propose chaque semaine les mises à jour ; les versions majeures incompatibles ci-dessus sont ignorées.
+
+## 9. Hébergement et sécurité
+
+- Déploiement avec Docker Compose sur le serveur public du propriétaire, derrière un proxy inverse en HTTPS (par exemple Caddy avec certificats automatiques).
+- Comptes identifiant / mot de passe (PlanarAlly, bcrypt). **Inscriptions fermées** (`allow_signups = false`) une fois les 5 comptes créés.
+- Limitation des tentatives de connexion (proxy inverse ou fail2ban), cookies sécurisés, CORS restrictif.
+- Sauvegardes quotidiennes de la base SQLite et des images, avec rétention ; procédure de restauration documentée et testée.
+- Journaux Docker bornés (`max-size` 50m × `max-file` 3).
+- Les détails du serveur (système, Docker, nom de domaine, proxy inverse) seront fournis au moment du déploiement (lot 6).
+
+## 10. Aspects légaux
+
+- Contenu du **SRD 5.1** sous CC-BY-4.0 : l'attribution exigée est affichée dans l'application et dans le dépôt. L'application se présente comme « compatible avec la cinquième édition » ; aucun logo ni élément propre à Wizards of the Coast.
+- **Aucun contenu hors SRD** n'est livré dans le dépôt ; ce contenu n'existe que sous forme de contenu maison saisi par les utilisateurs dans leur propre instance.
+- **PlanarAlly** (MIT) : licence et mention de copyright conservées. **5e-srd-api** (MIT) : mention conservée.
+- **Mods 5e d'exemple de PlanarAlly** : pas de licence de code → inspiration uniquement, aucun code copié.
+- **AideDD** : seuls les fichiers exportés par l'utilisateur lui-même sont lus ; les tables identifiant ↔ nom servent à l'interopérabilité ; aucune description, aucun texte ni aucune base de données d'AideDD n'est copié ou aspiré. Même règle pour D&D Beyond et 5e.tools : aucune aspiration.
+- Nom du projet : « D&D » est une marque de Wizards of the Coast et le dépôt est public, donc le projet porte un nom neutre, Sénéchal. Le README et la page « À propos » portent la mention « Projet non officiel, non affilié à Wizards of the Coast ».
+- **Fichiers de joueurs** : jamais versionnés ; seuls des fichiers fictifs servent de jeux de test publics.
+
+## 11. Lots de travail
+
+Tout est livré ensemble en v1 ; les lots définissent l'ordre de construction et les points de contrôle.
+
+| Lot | Contenu | Critères de fin |
+|---|---|---|
+| 0 | Fork depuis `dev` de PlanarAlly (historique conservé, dépôt distant `upstream`), mise à jour des dépendances, intégration continue GitHub Actions (lint, vérification de types, tests unitaires, build), environnement de dev sur `D:`, espace de travail des mods avec un mod « hello world » | PlanarAlly tourne en local avec les dépendances à jour, les tests existants passent, le mod « hello world » se charge |
+| 1 | Modifications du cœur C1 à C8 | Tests de bout en bout MJ + joueur : dés tirés par le serveur avec 3D imposée, prise de contrôle avec accord sous 30 s et reprise de la main par le joueur, règles des noms de tokens, jets pour un joueur précis, squelette de la page téléphone |
+| 2 | Données SRD 2014 (FR) + moteur de règles | Compendium consultable en français ; tests unitaires du moteur par classe et par niveau (valeurs dérivées, emplacements, repos, effets) |
+| 3 | Fiche de personnage (création, montée de niveau, inventaire, sorts, effets), y compris ses deux affichages téléphone + import / mise à jour / export AideDD | Un personnage complet créé puis monté de niveau, utilisable aussi sur téléphone ; le fichier AideDD d'exemple s'importe avec le rapport attendu et fait l'aller-retour sans perte |
+| 4 | Automatisation du combat | Un combat complet scénarisé (initiative, attaques, sorts, sauvegardes, concentration, états, jets contre la mort) passe de bout en bout |
+| 5 | Outils du MJ, journal / wiki, documents à distribuer, tables aléatoires, préparation de rencontres, audio | Liste de contrôle du MJ validée |
+| 6 | Durcissement, tests de séance complète (MJ + 4 joueurs + téléphone), packaging Docker, déploiement, sauvegardes, documentation utilisateur (en français) | Séance de test jouée sur le serveur public |
+
+### Avancement
+
+| Lot | État | Détail |
+|---|---|---|
+| 0 | Réalisé le 21/12/2026, en attente de publication sur GitHub | Dépendances à jour (section 8) ; 101 tests client, lint, types, formatage et build OK ; serveur Python 3.15 OK (Ruff, test de fumée HTTP) ; mod `senechal.bonjour` chargé dans une vraie partie (test Playwright) ; CI GitHub Actions et Dependabot écrits |
+
+## 12. Stratégie de tests
+
+- **Tests unitaires (Vitest) :** moteur de règles (cas de référence par classe, niveau, multiclassage, effets), analyse des expressions de dés, lecture / conversion / export AideDD (avec des fichiers fictifs comme jeux de test).
+- **Test de fumée HTTP :** `scripts/smoke_http.py` (inscription, connexion, campagne, export), lancé en CI et après chaque mise à jour du serveur.
+- **Tests serveur (pytest) :** tirage et visibilité des dés, prise de contrôle et délai d'accord, droits d'accès aux blocs de données.
+- **Tests de bout en bout (Playwright) :** plusieurs contextes de navigateur (MJ + 4 joueurs, dont un en affichage téléphone) pour vérifier ce que chaque rôle voit et peut faire.
+- **Intégration continue :** chaque push et chaque pull request lance le lint, la vérification de types, les tests unitaires et de bout en bout, et le build.
+
+## 13. Risques
+
+| Risque | Parade |
+|---|---|
+| L'API de mods 0.8 n'est pas publiée et peut changer | Commit de PlanarAlly figé ; une fine couche d'adaptation entre nos mods et l'API |
+| Conflits de fusion avec PlanarAlly | Modifications du cœur petites, isolées et documentées dans `docs/core-changes.md` ; fusions régulières |
+| Périmètre de la v1 très large | Lots de travail avec critères de fin et démonstration à chaque point de contrôle |
+| Les exceptions de règles sont sans fin | Moteur d'effets générique + correction manuelle partout ; l'application aide, ne bloque jamais |
+| Le format AideDD, non documenté, peut changer | Lecteur versionné et tolérant ; jeux de test ; rapport d'import |
+| Incompatibilités TypeScript 7 / peewee 4 | Constatées au lot 0 : repli sur TypeScript 6.0.3 et peewee 3.19.0, documenté dans `docs/core-changes.md` |
+| Imposer le résultat des dés 3D | Prototype tôt dans le lot 1 ; repli en 2D |
+
+## 14. Points ouverts
+
+1. **Détails du serveur** : fournis au moment du déploiement (lot 6).
+
+### Points tranchés
+
+- Nom du projet : Sénéchal ; dépôt `codebfu/senechal` ; mods préfixés `senechal.`.
+- Documentation, commentaires et messages de commit en français.
+- Aucun fichier réel de joueur dans le dépôt public ; jeux de test fictifs.
+- Prise de contrôle par le MJ : accord automatique après 30 s, y compris si le joueur est hors ligne ; le joueur peut reprendre la main à tout moment (section 4.2).
+- Noms de tokens masqués : les autres joueurs ne voient aucun nom (section 4.3).
+- Page téléphone : vue compacte ou fiche complète, au choix du joueur (section 5.9).
+
+## 15. Références
+
+- PlanarAlly — https://github.com/Kruptein/PlanarAlly (MIT)
+- Mods d'exemple PlanarAlly (inspiration uniquement, pas de licence de code) — https://github.com/Kruptein/planarally-mods
+- 5e SRD API / 5e-database — https://github.com/5e-bits/5e-srd-api (MIT ; contenu SRD sous CC-BY-4.0)
+- SRD 5.1 — https://dnd.wizards.com/resources/systems-reference-document
+- CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/legalcode
+- Créateur de personnage 2024 d'AideDD — https://www.aidedd.org/dnd-creator/
