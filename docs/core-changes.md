@@ -76,6 +76,18 @@ La table des valeurs des faces (`FACE_VALUES`) est recopiée de la bibliothèque
 **Maillages des dés.** `server/static/all_dice.babylon` n'est pas parfaitement régulier : sommets dupliqués de façon inégale, d12 décalé par rapport à son origine, d10 et d100 asymétriques (jusqu'à 6 % du rayon).
 La géométrie en tient compte (centre calculé sur les sommets distincts, translation de recentrage, tolérance de 10 %), et `client/test/senechal/dice/geometry.test.ts` vérifie toutes les paires de faces de chaque dé du fichier réel.
 
+### Lot 1 — limitation des tentatives de connexion (C8)
+
+Après 5 échecs en 15 minutes, la connexion est refusée (HTTP 429, en-tête `Retry-After`) pour le reste de la fenêtre, depuis la même adresse IP et pour le même compte, même avec le bon mot de passe.
+Une connexion réussie remet à zéro le compteur du compte, pas celui de l'adresse. Les compteurs sont en mémoire (`server/src/senechal/ratelimit.py`) et repartent de zéro au redémarrage.
+L'adresse du client est lue dans `X-Forwarded-For` (la plus à droite qui n'est pas un mandataire de confiance) seulement si la connexion vient d'un mandataire de confiance :
+par défaut la boucle locale et les réseaux privés (Apache, passerelle Docker), modifiable avec la variable d'environnement `SENECHAL_TRUSTED_PROXIES`.
+Chaque échec et chaque refus est journalisé (`Failed login for … from …`, `Login blocked for … from …`), pour fail2ban (lot 6).
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `server/src/api/http/auth.py` | `login` : contrôle et comptage des échecs, journalisation, message d'échec en français (corps de la réponse) | Garder notre bloc dans `login` |
+
 ## Workflows GitHub hérités
 
 Les workflows de PlanarAlly (`pull_request.yaml`, `docker.yml`, `codeql-analysis.yml`) sont **conservés dans le dépôt mais désactivés sur GitHub** (`gh workflow disable`). Ils publient l'image Docker de PlanarAlly ou font doublon avec `ci.yml`. Ne pas les supprimer : cela créerait des conflits à chaque fusion.

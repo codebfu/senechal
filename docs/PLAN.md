@@ -395,7 +395,7 @@ Tout est livré ensemble en v1 ; les lots définissent l'ordre de construction e
 | Lot | État | Détail |
 |---|---|---|
 | 0 | Réalisé le 21/12/2026, publié sur GitHub (`codebfu/senechal`) | Dépendances à jour (section 8) ; 101 tests client, lint, types, formatage et build OK ; serveur Python 3.15 OK (Ruff, test de fumée HTTP) ; mod `senechal.bonjour` chargé dans une vraie partie (test Playwright) ; CI GitHub Actions et Dependabot écrits |
-| 1 (en cours) | C1, C2, C5, C7 (dés) faits le 21/12/2026, non publiés | Dés tirés par le serveur et visibles selon le partage (tous, MJ, joueurs choisis, pour soi) ; jets manuels marqués, interdits si le MJ le décide ; animation 3D qui tombe sur les faces du serveur ; historique rechargé depuis le serveur. 113 tests client, 24 tests serveur, 7 tests Playwright. Restent C3, C4, C6, C8 |
+| 1 (en cours) | C1, C2, C5, C7 (dés) et C8 (connexion) faits le 21/12/2026, non publiés | Dés tirés par le serveur et visibles selon le partage (tous, MJ, joueurs choisis, pour soi) ; jets manuels marqués, interdits si le MJ le décide ; animation 3D qui tombe sur les faces du serveur ; historique rechargé depuis le serveur ; 5 échecs de connexion en 15 minutes bloquent l'adresse IP et le compte. 113 tests client, 30 tests serveur, 8 tests Playwright. Restent C3, C4, C6 |
 | 6 (en partie) | Déploiement anticipé le 21/12/2026 | PlanarAlly en ligne sur https://senechal.codebfu.fr, sans la couche 5e (lots 1 à 5) ; inscriptions fermées, compte `admin` unique ; sauvegardes automatiques et fail2ban restent à faire |
 
 ## 12. Stratégie de tests
