@@ -3,4 +3,5 @@
 from . import (
     room,  # noqa: F401
     shape,  # noqa: F401
+    takeover,  # noqa: F401
 )

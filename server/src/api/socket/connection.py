@@ -15,6 +15,7 @@ from ...models.role import Role
 from ...state.game import game_state
 from ..helpers import _send_game
 from ..models.client import ClientConnected, ClientDisconnected
+from .senechal.takeover import forget_view_as
 
 
 @sio.on("connect", namespace=GAME_NS)
@@ -70,6 +71,8 @@ async def disconnect(sid):
     pr = game_state.get(sid)
 
     logger.info(f"User {pr.player.name} disconnected with identifier {sid}")
+    # Sénéchal (C3) : fin du « voir comme » de ce MJ
+    await forget_view_as(sid)
     try:
         await game_state.remove_sid(sid)
     except:

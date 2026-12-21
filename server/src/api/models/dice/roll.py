@@ -35,6 +35,8 @@ class DiceRollRequest(BaseModel):
     targets: Annotated[list[Annotated[str, StringConstraints(max_length=200)]], Field(max_length=50)] = []
     # Jet manuel : valeurs des vrais dés, une liste par groupe de dés de l'expression
     manual: list[list[int]] | None = None
+    # Sénéchal (C3) : le MJ lance au nom de ce joueur, dont il a pris le contrôle
+    asPlayer: Annotated[str, StringConstraints(max_length=200)] | None = None
 
 
 class DiceRollResponse(BaseModel):

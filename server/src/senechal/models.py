@@ -66,4 +66,36 @@ class SenechalShapeName(BaseDbModel):
     room = cast(Room, ForeignKeyField(Room, backref="senechal_shape_names", on_delete="CASCADE"))
 
 
-db.create_tables([SenechalRoomSettings, SenechalDiceRoll, SenechalShapeName], safe=True)
+def _utc_now() -> datetime:
+    return datetime.now(UTC).replace(tzinfo=None)
+
+
+class SenechalTakeover(BaseDbModel):
+    """Prise de contrôle d'un joueur par le MJ, « jouer en tant que » (C3)."""
+
+    room = cast(Room, ForeignKeyField(Room, backref="senechal_takeovers", on_delete="CASCADE"))
+    dm = cast(User, ForeignKeyField(User, backref="senechal_takeovers_as_dm", on_delete="CASCADE"))
+    player = cast(User, ForeignKeyField(User, backref="senechal_takeovers_as_player", on_delete="CASCADE"))
+    # pending (en attente d'accord), active, refused, ended
+    status = cast(str, TextField(default="pending"))
+    # Dates UTC, sans fuseau
+    requested_at = cast(datetime, DateTimeField(default=_utc_now))
+    granted_at = cast(datetime | None, DateTimeField(null=True))
+    # Accordée faute de réponse du joueur dans le délai
+    auto_granted = cast(bool, BooleanField(default=False))
+    ended_at = cast(datetime | None, DateTimeField(null=True))
+    # « player » (le joueur a repris la main) ou « dm » (le MJ l'a rendue)
+    ended_by = cast(str | None, TextField(null=True))
+
+
+class SenechalTakeoverAction(BaseDbModel):
+    """Journal des actions faites par le MJ au nom du joueur (C3), consultable par le joueur."""
+
+    takeover = cast(SenechalTakeover, ForeignKeyField(SenechalTakeover, backref="actions", on_delete="CASCADE"))
+    created_at = cast(datetime, DateTimeField(default=_utc_now))
+    description = cast(str, TextField())
+
+
+db.create_tables(
+    [SenechalRoomSettings, SenechalDiceRoll, SenechalShapeName, SenechalTakeover, SenechalTakeoverAction], safe=True
+)

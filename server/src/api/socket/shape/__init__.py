@@ -50,6 +50,7 @@ from .. import initiative
 from ..character import send_character_update
 from ..constants import GAME_NS
 from ..groups import remove_group_if_empty
+from ..senechal.takeover import log_dm_moves
 from ..shape_subscriptions import (
     can_get_shape,
     get_shape_rooms,
@@ -204,6 +205,8 @@ async def update_shape_positions(sid: str, raw_data: Any):
                     type_instance.set_location(points[1:])
 
         rooms = {room for db_shape, _ in shapes for room in get_shape_rooms(db_shape)}
+        # Sénéchal (C3) : journal des tokens déplacés par le MJ au nom d'un joueur
+        await log_dm_moves(pr, [db_shape for db_shape, _ in shapes])
 
     await _send_game(
         "Shapes.Position.Update",
