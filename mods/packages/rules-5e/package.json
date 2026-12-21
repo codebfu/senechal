@@ -1,0 +1,17 @@
+{
+    "name": "@senechal/rules-5e",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Moteur de règles D&D 5e 2024 (SRD 5.2.1) : calculs de fiche, effets, sorts, combat, repos et rencontres.",
+    "license": "MIT",
+    "main": "src/index.ts",
+    "types": "src/index.ts",
+    "scripts": {
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit -p tsconfig.json"
+    },
+    "devDependencies": {
+        "@senechal/srd-data": "0.1.0"
+    }
+}
