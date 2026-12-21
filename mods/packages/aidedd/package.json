@@ -1,0 +1,19 @@
+{
+    "name": "@senechal/aidedd",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Lecture, conversion, mise à jour et export des fichiers XML du créateur de personnage 2024 d'AideDD.",
+    "license": "MIT",
+    "main": "src/index.ts",
+    "types": "src/index.ts",
+    "scripts": {
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit -p tsconfig.json"
+    },
+    "dependencies": {
+        "@senechal/character": "0.1.0",
+        "@senechal/rules-5e": "0.1.0",
+        "@senechal/srd-data": "0.1.0"
+    }
+}
