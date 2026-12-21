@@ -26,7 +26,9 @@ async def claim_invite(request):
                 loc = query.where(PlayerRoom.role == Role.DM)[0].active_location
             PlayerRoom.create(player=user, room=room, role=Role.PLAYER, active_location=loc)
 
-            for csid in game_state.get_sids(player=room.creator, room=room):
+            # Sénéchal : tous les participants connectés apprennent l'arrivée du joueur (et pas seulement le MJ),
+            # pour pouvoir par exemple lui destiner un jet de dés sans recharger la page.
+            for csid in game_state.get_sids(room=room):
                 await _send_game(
                     "Room.Info.Players.Add",
                     RoomInfoPlayersAdd(id=user.id, name=user.name, location=loc.id),
