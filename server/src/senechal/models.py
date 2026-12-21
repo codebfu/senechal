@@ -14,6 +14,7 @@ from peewee import BooleanField, DateTimeField, ForeignKeyField, TextField
 from ..db.base import BaseDbModel
 from ..db.db import db
 from ..db.models.room import Room
+from ..db.models.shape import Shape
 from ..db.models.user import User
 
 
@@ -58,4 +59,11 @@ class SenechalDiceRoll(BaseDbModel):
         return json.loads(self.targets)
 
 
-db.create_tables([SenechalRoomSettings, SenechalDiceRoll], safe=True)
+class SenechalShapeName(BaseDbModel):
+    """Nom de token imposé par le MJ (C4) : ses propriétaires ne peuvent ni le changer, ni le montrer ou le cacher."""
+
+    shape = cast(Shape, ForeignKeyField(Shape, primary_key=True, backref="senechal_name", on_delete="CASCADE"))
+    room = cast(Room, ForeignKeyField(Room, backref="senechal_shape_names", on_delete="CASCADE"))
+
+
+db.create_tables([SenechalRoomSettings, SenechalDiceRoll, SenechalShapeName], safe=True)

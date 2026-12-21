@@ -14,6 +14,7 @@ from ....db.models.shape import Shape
 from ....db.models.tracker import Tracker
 from ....db.typed import safe_update_model_from_dict
 from ....db.utils import reduce_data_to_model
+from ....senechal.names import HIDDEN_NAME, name_locked_for
 from ....state.game import game_state
 from ...models.aura import ApiAura, ApiOptionalAura, AuraMove, ShapeSetAuraValue
 from ...models.shape.options import (
@@ -380,6 +381,11 @@ async def set_name(sid: str, raw_data: Any):
     if shape is None:
         return
 
+    # Sénéchal (C4) : nom imposé par le MJ, le joueur retrouve le nom en vigueur
+    if name_locked_for(pr, shape):
+        await send_name(ShapeSetStringValue(shape=shape.uuid, value=shape.name or ""), room=sid)
+        return
+
     shape.name = data.value
     shape.save()
 
@@ -404,6 +410,15 @@ async def set_name_visible(sid: str, raw_data: Any):
     if shape is None:
         return
 
+    # Sénéchal (C4) : nom imposé par le MJ, visibilité comprise
+    if name_locked_for(pr, shape):
+        await _send_game(
+            "Shape.Options.NameVisible.Set",
+            ShapeSetBooleanValue(shape=shape.uuid, value=shape.name_visible),
+            room=sid,
+        )
+        return
+
     shape.name_visible = data.value
     shape.save()
 
@@ -420,7 +435,8 @@ async def set_name_visible(sid: str, raw_data: Any):
         if psid in owners:
             continue
         await send_name(
-            ShapeSetStringValue(shape=shape.uuid, value=(shape.name or "?") if data.value else "?"),
+            # Sénéchal (C4) : aucun nom, pas même « ? », pour les autres joueurs
+            ShapeSetStringValue(shape=shape.uuid, value=(shape.name or "") if data.value else HIDDEN_NAME),
             room=psid,
         )
 

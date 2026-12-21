@@ -5,6 +5,7 @@ from ...db.models.player_room import PlayerRoom
 from ...db.models.shape import Shape
 from ...db.models.tracker import Tracker
 from ...models.access import has_ownership
+from ...senechal.names import HIDDEN_NAME
 
 
 def transform_shape(shape: Shape, pr: PlayerRoom) -> ApiShapeSubType:
@@ -15,12 +16,13 @@ def transform_shape(shape: Shape, pr: PlayerRoom) -> ApiShapeSubType:
     # Access checks
     tracker_query = shape.trackers.order_by(Tracker.index)
     aura_query = shape.auras
-    name = shape.name
+    name = shape.name or "Unknown Shape"
     if not edit_access:
         tracker_query = tracker_query.where(Tracker.visible)
         aura_query = aura_query.where(Aura.visible)
         if not shape.name_visible:
-            name = "?"
+            # Sénéchal (C4) : aucun nom, pas même « ? », pour les autres joueurs
+            name = HIDDEN_NAME
 
     custom_data = [c.as_pydantic() for c in shape.custom_data]
     trackers = [t.as_pydantic() for t in tracker_query]
@@ -42,7 +44,7 @@ def transform_shape(shape: Shape, pr: PlayerRoom) -> ApiShapeSubType:
         type_=shape.type_,
         x=shape.x,
         y=shape.y,
-        name=name or "Unknown Shape",
+        name=name,
         name_visible=shape.name_visible,
         fill_colour=shape.fill_colour,
         stroke_colour=shape.stroke_colour,
