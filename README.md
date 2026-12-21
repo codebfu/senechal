@@ -1,56 +1,70 @@
-<p align="center"><a href="https://planarally.io" target="_blank" rel="noopener noreferrer"><img width="200" src="https://www.planarally.io/logos/pa-logo-background.svg" alt="PlanarAlly logo"></a></p>
+# Sénéchal
 
-<p align="center">
-    <a href="https://github.com/Kruptein/PlanarAlly/releases"><img src="https://img.shields.io/github/downloads/kruptein/planarally/total.svg" alt="Downloads"></a>
-    <a href="https://github.com/Kruptein/PlanarAlly/releases/latest"><img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/kruptein/planarally"></a>
-    <a href="https://discord.gg/mubGnTe" title="Join the discord server!"><img src="https://img.shields.io/discord/695640902135185449?logo=discord" alt="Discord invite button" /></a>
-    <a href="https://planarally.io" title="Visit the planarally documentation"><img src="https://img.shields.io/badge/docs-read-lightblue.svg" alt="Documentation site button" /></a>
-    <a href="https://patreon.com/planarally" title="Donate to this project using Patreon"><img src="https://img.shields.io/badge/patreon-donate-red.svg" alt="Patreon donate button" /></a>
-</p>
+Table de jeu virtuelle web, auto-hébergée, pour la **5e édition du plus célèbre des jeux de rôle (règles 2014, SRD 5.1)**.
 
-# PlanarAlly
+Le MJ et chaque joueur pilotent ce qui leur appartient : fiches, tokens, jets de dés, ressources. Le MJ garde la main sur les monstres, les cartes, le brouillard de guerre et le combat, et peut prendre le contrôle d'un personnage. Les dés sont tirés par le serveur.
 
-A companion tool for when you travel into the planes.
+> **Projet non officiel, non affilié à Wizards of the Coast.**
+> Compatible avec la cinquième édition ; seul le contenu du SRD 5.1 (CC-BY-4.0) est fourni.
 
-PlanarAlly is a web tool that adds virtual battlemaps with various extras to your TTRPG/D&D toolbox.
+## État
 
-Some key features are:
+En construction. Le plan complet, les décisions et l'avancement sont dans [`docs/PLAN.md`](docs/PLAN.md).
 
-**Self hosting**: You can run this software wherever you like without having to rely on an external service\
-**Offline support**: This tool can be used in a completely offline set-up for when you play D&D in a dark dungeon.
+## Base technique
 
-**Simple layers**: Organize your scenes in layers for easier management.\
-**Infinite canvas**: When a limited workspace is still not enough!\
-**Dynamic lighting**: Increase your immersion by working with light and shadows.\
-**Player vision**: Limit vision to what your token(s) can see. Is your companion in a different room, no light for you!\
-**Initiative tracker**: Simple initiative tracker\
-**Floors!**: Look down upon lower floors when standing on a balcony!
+Sénéchal est un fork de [PlanarAlly](https://github.com/Kruptein/PlanarAlly) (licence MIT), dont il conserve toutes les fonctions : cartes infinies, calques, étages, lumière dynamique, vision par token, brouillard de guerre, initiative, dés 3D, notes, chat.
+La couche D&D 5e (fiches, règles, combat, compendium, outils du MJ, import AideDD) est écrite sous forme de mods PlanarAlly, dans `mods/`.
+Les écarts avec PlanarAlly sont listés dans [`docs/core-changes.md`](docs/core-changes.md).
 
-This tool is provided free to use and is open source.
+| Dossier | Contenu |
+|---|---|
+| `client/` | Client PlanarAlly (Vue 3, TypeScript) |
+| `server/` | Serveur PlanarAlly (Python, aiohttp, Socket.IO) |
+| `mod-api/` | Types de l'API de mods PlanarAlly |
+| `mods/` | Mods Sénéchal |
+| `e2e/` | Tests de bout en bout (Playwright) |
+| `scripts/` | Environnement de développement et outils |
+| `docs/` | Plan et documentation |
 
-# Downloads
+## Développement
 
-_Typically only one person in your group should have to download and install PA, alternatively you can use [a publicly hosted version](https://www.planarally.io/server/setup/managed/)._
+Prérequis : Node.js 26, Python 3.15, [uv](https://docs.astral.sh/uv/), et bash (Git Bash sous Windows).
 
-Releases of PlanarAlly can be found on [the release page](https://github.com/Kruptein/PlanarAlly/releases).
+Préparer le poste (dépendances, builds, configuration de dev du serveur) :
 
-For more information on how to use/install PA, see the documentation.
+```bash
+bash scripts/prepare-dev.sh
+```
 
-# Documentation
+Dans chaque nouveau terminal, charger l'environnement (caches dans `.cache/`, shell des scripts npm sous Windows) :
 
-User documentation can be found [here](https://planarally.io/docs/).
+```bash
+source scripts/env.sh
+```
 
-If you wish to contribute to the docs, they are hosted in a different [repository](https://github.com/Kruptein/planarally-docs).
+Lancer le serveur, puis ouvrir http://localhost:8000 :
 
-# Contributing
+```bash
+cd server && uv run planarally.py
+```
 
-If you want to contribute to this project, you can do so in a couple of ways.
+Pour travailler sur le client avec rechargement à chaud : `cd server && uv run planarally.py dev` dans un terminal, `cd client && npm run dev` dans un autre.
 
-If you simply have feedback, or found a bug, go to the issues tab above. First see if your feedback/bug/issue already exists and if not create a new issue!
+## Tests
 
-If you want to contribute to the actual codebase, you can read more about how to setup a development environment in the CONTRIBUTING document.
+| Commande | Vérifie |
+|---|---|
+| `cd client && npx vitest run` | Tests unitaires du client |
+| `cd client && npm run vue-tsc && npm run lint:ci && npm run format:ci` | Types, lint, formatage du client |
+| `cd server && uv run ruff format --check src && uv run ruff check src` | Formatage et lint du serveur |
+| `cd mods && npm run typecheck && npm run build` | Types et build des mods |
+| `python scripts/smoke_http.py` | Test de fumée HTTP (serveur lancé) |
+| `cd e2e && npx playwright test` | Tests de bout en bout |
 
-If you want to contribute some gold pieces, feel free to checkout my [Patreon](https://patreon.com/planarally)
+La CI GitHub Actions (`.github/workflows/ci.yml`) lance tout cela à chaque push et pull request, ainsi que le build de l'image Docker.
 
-![Example view of a player with a light source](https://github.com/Kruptein/PlanarAlly/blob/dev/extra/player_light_example.png?raw=true)
-_Credits to Gogots for the background map used [source](https://gogots.deviantart.com/art/City-of-Moarkaliff-702295905)_
+## Licences
+
+- Code : licence MIT (voir [`LICENSE`](LICENSE)), y compris le code d'origine de PlanarAlly © Darragh Van Tichelen.
+- Contenu de règles : *This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.*
