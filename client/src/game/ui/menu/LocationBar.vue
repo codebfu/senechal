@@ -57,7 +57,7 @@ async function showArchivedLocations(): Promise<void> {
     if (archivedLocations.length === 0) return;
 
     const choices = await modals.selectionBox(
-        "Select a location to restore",
+        t("senechal.core.LocationBar.select_location_to_restore"),
         archivedLocations.map((l) => l.name),
     );
     const location = archivedLocations.find((l) => l.name === choices?.[0]);

@@ -11,10 +11,10 @@ import { debugState } from "./debug";
 
 <template>
     <div id="debug">
-        <div>DEBUG INFO</div>
+        <div>DÉBOGAGE</div>
         <!-- <div>Socket: {{ debugState.socketLatencies.at(-1)!.toFixed(2) }} ({{ socketAvg.toFixed(2) }})</div> -->
         <!-- <div>Render: {{ debugState.renderLatencies.at(-1)!.toFixed(2) }} ({{ renderAvg.toFixed(2) }})</div> -->
-        <div>Render: {{ debugState.render }}</div>
+        <div>Affichage : {{ debugState.render }}</div>
         <!-- <div v-for="layer of Object.entries(debugState.layerLatencies)" :key="layer[0]">
             {{ layer[0] }}: {{ layer[1].toFixed(2) }}
         </div> -->

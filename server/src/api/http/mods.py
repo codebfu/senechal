@@ -26,9 +26,9 @@ async def upload(request: web.Request) -> web.Response:
             files = zip_file.namelist()
 
             if "mod.toml" not in files:
-                return web.HTTPBadRequest(text="Invalid mod: mod.toml not found")
+                return web.HTTPBadRequest(text="Mod refusé : mod.toml est absent")
             if "index.js" not in files:
-                return web.HTTPBadRequest(text="Invalid mod: index.js not found")
+                return web.HTTPBadRequest(text="Mod refusé : index.js est absent")
 
             has_css = "index.css" in files
 
@@ -37,9 +37,9 @@ async def upload(request: web.Request) -> web.Response:
                     **rtoml.load(zip_file.read("mod.toml").decode("utf-8")),
                 )
             except (rtoml.TomlParsingError, UnicodeDecodeError):
-                return web.HTTPBadRequest(text="Invalid mod: mod.toml could not be opened")
+                return web.HTTPBadRequest(text="Mod refusé : mod.toml est illisible")
             except ValidationError as e:
-                return web.HTTPBadRequest(text=f"Invalid mod: mod.toml validation failed ({e})")
+                return web.HTTPBadRequest(text=f"Mod refusé : mod.toml n'est pas valable ({e})")
 
             # Because the mod id and version are read from the zip file,
             # and we hash the entire zip file, it should not be possible to mess with the naming scheme
@@ -67,7 +67,7 @@ async def upload(request: web.Request) -> web.Response:
             )
 
     except BadZipFile:
-        return web.HTTPBadRequest(text="Invalid mod: not a valid pam file")
+        return web.HTTPBadRequest(text="Mod refusé : ce n'est pas un fichier .pam")
 
     return web.json_response(mod.as_pydantic().model_dump())
 

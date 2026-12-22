@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n";
 import { useToast } from "vue-toastification";
 
 import { http } from "../../core/http";
+import { getErrorReason } from "../../core/utils";
 import { socket } from "../socket";
 import { dashboardState } from "../state";
 
@@ -59,7 +60,7 @@ async function uploadSave(): Promise<void> {
         name: name.value,
     });
     if (!response.ok) {
-        toast.error(response.statusText, {
+        toast.error(await getErrorReason(response), {
             timeout: false,
         });
         return;

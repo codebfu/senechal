@@ -16,7 +16,7 @@ def transform_shape(shape: Shape, pr: PlayerRoom) -> ApiShapeSubType:
     # Access checks
     tracker_query = shape.trackers.order_by(Tracker.index)
     aura_query = shape.auras
-    name = shape.name or "Unknown Shape"
+    name = shape.name or "Forme inconnue"
     if not edit_access:
         tracker_query = tracker_query.where(Tracker.visible)
         aura_query = aura_query.where(Aura.visible)

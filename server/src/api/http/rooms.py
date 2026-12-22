@@ -208,7 +208,7 @@ import_mapping: dict[str, ImportData] = {}
 
 async def import_info(request: web.Request):
     if not cfg().general.enable_export:
-        return web.HTTPForbidden(reason="Import is disabled by the server.")
+        return web.HTTPForbidden(text="403: L'import est désactivé sur ce serveur")
 
     await check_authorized(request)
 
@@ -219,16 +219,12 @@ async def import_info(request: web.Request):
     try:
         length = data["totalChunks"]
     except KeyError:
-        return web.HTTPBadRequest(
-            reason="Bad Request: something went wrong with this import request. (missing chunk length)"
-        )
+        return web.HTTPBadRequest(text="400: Import refusé, le nombre de morceaux manque")
 
     try:
         length = int(length)
     except ValueError:
-        return web.HTTPBadRequest(
-            reason="Bad Request: something went wrong with this import request. (Chunk Length is not an integer)"
-        )
+        return web.HTTPBadRequest(text="400: Import refusé, le nombre de morceaux n'est pas un entier")
 
     import_mapping[name] = {
         "lock": asyncio.Lock(),

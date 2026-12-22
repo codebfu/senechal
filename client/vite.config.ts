@@ -9,6 +9,8 @@ import path from "path";
 import { transformLazyShow } from "v-lazy-show";
 import { defineConfig, loadEnv } from "vite";
 import { ViteEjsPlugin } from "vite-plugin-ejs";
+
+import { darkTheme } from "./theme/sombre";
 // import VueDevTools from "vite-plugin-vue-devtools";
 
 const isProduction = (process.env.NODE_ENV ?? "production") === "production";
@@ -44,6 +46,8 @@ export default defineConfig({
         },
     },
     base: process.env.PA_BASEPATH,
+    // Sénéchal (C13) : thème sombre
+    css: { postcss: { plugins: [darkTheme] } },
     build: {
         assetsDir: isProduction ? "static/vite" : "dev-static",
         outDir: "../server",

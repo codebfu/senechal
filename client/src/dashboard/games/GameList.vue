@@ -58,7 +58,7 @@ onMounted(async () => {
     if (route.params.error === "join_game") {
         await modals.confirm(
             t("senechal.core.GameList.failed_to_join_session"),
-            "It was not possible to join the game session. This might be because the DM has locked the session.",
+            t("senechal.core.GameList.could_not_join"),
             { showNo: false, yes: t("ok") },
         );
     }

@@ -36,7 +36,7 @@ Il sert à garder les fusions avec PlanarAlly prévisibles : chaque modification
 | `mod-api/package.json`, `mod-api/package-lock.json` | `@types/node` 26, Vite 8.4.5 | Idem |
 | `server/pyproject.toml`, `server/uv.lock` | python-socketio 5.20.0, python-engineio 4.15.3, ruff 0.17.8 ; dépendances indirectes mises à jour ; pytest 9.2.0 (dev) et section `[tool.pytest.ini_options]` pour les tests Sénéchal (`server/tests/`) | Reprendre les versions les plus récentes, garder pytest et sa section, puis `uv lock --upgrade` |
 
-## Modifications du cœur (C1 à C12)
+## Modifications du cœur (C1 à C13)
 
 Les modifications du cœur prévues dans `docs/PLAN.md` (section 3.4). Le code Sénéchal est rangé à part autant que possible :
 `server/src/senechal/`, `server/src/api/socket/senechal/`, `client/src/senechal/` ; les fichiers d'origine n'appellent que ce code.
@@ -213,6 +213,33 @@ de traduction anglaise, vue-i18n se replie sur le français. Les toasts sont mon
 | Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
 |---|---|---|
 | Sous `client/src/` : `admin/AdminNav.vue`, `admin/Campaigns.vue`, `admin/Overview.vue`, `admin/Users.vue`, `assets/ui/AssetListCore.vue`, `assets/ui/AssetSearchCore.vue`, `assets/ui/AssetShare.vue`, `auth/Login.vue`, `core/components/modals/AssetPicker.vue`, `core/components/modals/SelectionBox.vue`, `dashboard/Assets.vue`, `dashboard/Dashboard.vue`, `dashboard/Settings.vue`, `dashboard/games/CreateGame.vue`, `dashboard/games/CreateSwitcher.vue`, `dashboard/games/ExportGame.vue`, `dashboard/games/GameList.vue`, `dashboard/games/ImportGame.vue`, `dashboard/socket.ts`, `game/api/events/logic.ts`, `game/api/events/mods.ts`, `game/tools/variants/select/index.ts`, `game/ui/Chat.vue`, `game/ui/Floors.vue`, `game/ui/TrackerInput.vue`, `game/ui/assets/AssetList.vue`, `game/ui/initiative/Initiative.vue`, `game/ui/menu/LocationBar.vue`, `game/ui/notes/NoteCreate.vue`, `game/ui/notes/NoteEdit.vue`, `game/ui/notes/NoteFilter.vue`, `game/ui/notes/NoteList.vue`, `game/ui/notes/NoteTagAdd.vue`, `game/ui/settings/ModSettings.vue`, `game/ui/settings/dm/AdminSettings.vue`, `game/ui/settings/floor/PatternSettings.vue`, `game/ui/settings/shape/DataSettingsLeaf.vue`, `game/ui/settings/shape/ExtraSettings.vue`, `game/ui/settings/shape/GroupSettings.vue`, `game/ui/settings/shape/VariantSettings.vue`, `game/ui/toasts/LogicRequestHandlerToast.vue`, `game/ui/tools/DrawTool.vue`, `game/ui/tools/MapTool.vue`, `game/ui/tools/NoteTool.vue`, `game/ui/tools/SpellTool.vue`, `game/ui/tools/dice/DiceMacros.vue` | Textes remplacés par `t("senechal.core.…")` (et `useI18n` ajouté si besoin) | Garder la version de PlanarAlly, puis remettre nos `t(…)` ; si PlanarAlly a traduit le texte entre-temps, préférer sa clé |
+
+### Identité de Sénéchal : thème sombre, blason, derniers textes (C13)
+
+**Couleurs.** PlanarAlly écrit ses couleurs en dur dans une centaine de composants. Le greffon PostCSS `client/theme/sombre.ts` les
+convertit à la construction, selon leur rôle (fond, texte, bordure) : les fichiers d'origine ne sont pas modifiés. Il sert aussi au
+mod `senechal.sheet`. Une nouvelle couleur vive de PlanarAlly se règle dans sa table `BRAND` ; les couleurs données par du
+code (attribut `style`, `v-bind`, variables CSS) se corrigent dans `client/src/senechal/theme/theme.css`. La table de jeu
+reste claire, car le quadrillage est noir par défaut.
+
+**Blason.** `server/static/img/senechal/blason.svg` (écu et clé) et `fond.svg` remplacent le logo et l'image de fond ; le blason
+sert aussi d'icône d'onglet et d'écran de chargement. La mention « basé sur PlanarAlly » reste dans le menu de la partie.
+
+**Textes.** Dernières chaînes en anglais traduites, côté client (`senechal.core.*`) et côté serveur (messages d'erreur, e-mail
+de mot de passe oublié, suivi des exports et imports). Les messages HTTP passent par `text=` et non `reason=`, qui n'accepte pas les accents.
+Une nouvelle campagne commence dans le lieu « Départ », à l'étage « Rez-de-chaussée ».
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `client/vite.config.ts`, `client/src/main.ts` | Greffon `darkTheme` ; import de `theme.css` | Garder nos lignes |
+| `client/index.html` | Langue, titre et icône | Garder notre version |
+| `client/src/auth/Login.vue`, `client/src/dashboard/Dashboard.vue` | Blason et fond ; liens vers la documentation et le Discord de PlanarAlly retirés | Garder nos images |
+| `client/src/game/ui/UI.vue` | Bloc du logo remplacé ; annonce des versions de PlanarAlly retirée | Garder notre bloc |
+| `client/src/App.vue` | Écran de chargement : blason au lieu de la vidéo | Garder notre image |
+| `server/favicon.ico`, `server/static/favicon.ico`, `server/static/favicon.png`, `server/static/img/dice.svg`, `edit.svg`, `floors/dm.svg` (« MJ »), `assetmanager/*` | Images redessinées ou recolorées | Garder nos images |
+| Sous `client/src/` : `admin/Campaigns.vue`, `admin/Overview.vue`, `admin/Users.vue`, `assets/index.ts`, `assets/ui/AssetContext.vue`, `assets/ui/AssetListCore.vue`, `assets/ui/AssetShare.vue`, `dashboard/games/CreateSwitcher.vue`, `dashboard/games/GameList.vue`, `dashboard/games/ImportGame.vue`, `game/systems/auras/utils.ts`, `game/systems/logic/tp/index.ts`, `game/systems/notes/events.ts`, `game/systems/properties/state.ts`, `game/systems/trackers/utils.ts`, `game/tools/variants/draw/index.ts`, `game/tools/variants/light.ts`, `game/tools/variants/map.ts`, `game/ui/DebugInfo.vue`, `game/ui/Floors.vue`, `game/ui/TrackerInput.vue`, `game/ui/assets/AssetList.vue`, `game/ui/menu/LocationBar.vue`, `game/ui/notes/NoteCreate.vue`, `game/ui/notes/NoteEdit.vue`, `game/ui/notes/NoteFilter.vue`, `game/ui/notes/NoteList.vue`, `game/ui/notes/NoteTagAdd.vue`, `game/ui/notes/noteFilters.ts`, `game/ui/settings/ModSettings.vue`, `game/ui/settings/dm/AdminSettings.vue`, `game/ui/settings/shape/GroupSettings.vue`, `game/ui/settings/shape/LogicPermissions.vue`, `game/ui/settings/shape/LogicSettings.vue`, `game/ui/settings/shape/VariantSettings.vue`, `mods/requirements.ts` | Textes remplacés par `t("senechal.core.…")` | Comme pour C12 |
+| `client/test/mods/requirements.test.ts` | Messages attendus en français | Garder nos messages |
+| Sous `server/` : `src/api/common/rooms/create.py`, `src/api/http/auth.py`, `src/api/http/mods.py`, `src/api/http/rooms.py`, `src/api/models/mods.py`, `src/api/socket/asset_manager/share.py`, `src/api/socket/location.py`, `src/db/models/character.py`, `src/export/campaign.py`, `src/transform/to_api/shape.py` | Messages en français | Reprendre la version de PlanarAlly, puis remettre nos textes |
 
 ## Plusieurs administrateurs
 

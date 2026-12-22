@@ -9,6 +9,7 @@ import type {
     ApiNoteShape,
 } from "../../../apiTypes";
 import SingleButtonToastVue from "../../../core/components/toasts/SingleButtonToast.vue";
+import { i18n } from "../../../i18n";
 import { coreStore } from "../../../store/core";
 import { socket } from "../../api/socket";
 
@@ -28,8 +29,8 @@ socket.on("Note.Add", async (data: ApiNote) => {
         {
             component: SingleButtonToastVue,
             props: {
-                text: `You were granted access to a note: ${data.title}`,
-                buttonText: "Open",
+                text: i18n.global.t("senechal.core.notes.access_granted", { title: data.title }),
+                buttonText: i18n.global.t("senechal.core.notes.open"),
                 onClick: () => popoutNote(data.uuid),
             },
         },

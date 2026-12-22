@@ -169,7 +169,7 @@ class MapTool extends Tool implements ITool {
             this.state.gridX <= 0 ||
             this.state.gridY <= 0
         ) {
-            this.state.error = "Input should be a positive number";
+            this.state.error = i18n.global.t("senechal.core.MapTool.positive_number");
             return;
         }
 
@@ -179,7 +179,7 @@ class MapTool extends Tool implements ITool {
             this.state.sizeX <= 0 ||
             this.state.sizeY <= 0
         ) {
-            this.state.error = "Input should be a positive number";
+            this.state.error = i18n.global.t("senechal.core.MapTool.positive_number");
             return;
         }
 

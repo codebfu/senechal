@@ -1,6 +1,7 @@
 import { computed, reactive, watch } from "vue";
 
 import type { GlobalId } from "../../../core/id";
+import { i18n } from "../../../i18n";
 import { noteState } from "../../systems/notes/state";
 import { ACTIVE_FILTER, NO_FILTER, NO_LINK_FILTER } from "../../systems/notes/types";
 import { locationSettingsState } from "../../systems/settings/location/state";
@@ -14,13 +15,13 @@ export const customFilterOptions = reactive({
 export const roomFilterOptions = computed(() => {
     return {
         default: [
-            { label: "(no filter)", value: NO_FILTER },
+            { label: i18n.global.t("senechal.core.NoteFilter.no_filter"), value: NO_FILTER },
             {
-                label: "active campaign",
+                label: i18n.global.t("senechal.core.NoteFilter.active_campaign"),
                 value: ACTIVE_FILTER,
             },
             {
-                label: "no campaign links",
+                label: i18n.global.t("senechal.core.NoteFilter.no_campaign"),
                 value: NO_LINK_FILTER,
             },
         ],
@@ -30,13 +31,13 @@ export const roomFilterOptions = computed(() => {
 export const locationFilterOptions = computed(() => {
     return {
         default: [
-            { label: "(no filter)", value: NO_FILTER },
+            { label: i18n.global.t("senechal.core.NoteFilter.no_filter"), value: NO_FILTER },
             {
-                label: "active location",
+                label: i18n.global.t("senechal.core.NoteFilter.active_location"),
                 value: ACTIVE_FILTER,
             },
             {
-                label: "no location links",
+                label: i18n.global.t("senechal.core.NoteFilter.no_location"),
                 value: NO_LINK_FILTER,
             },
         ],
@@ -47,13 +48,13 @@ export const locationFilterOptions = computed(() => {
 export const shapeFilterOptions = computed(() => {
     return {
         default: [
-            { label: "(no filter)", value: NO_FILTER },
+            { label: i18n.global.t("senechal.core.NoteFilter.no_filter"), value: NO_FILTER },
             {
-                label: "has shape(s)",
+                label: i18n.global.t("senechal.core.NoteFilter.has_shape"),
                 value: ACTIVE_FILTER,
             },
             {
-                label: "no shape(s)",
+                label: i18n.global.t("senechal.core.NoteFilter.no_shape"),
                 value: NO_LINK_FILTER,
             },
         ],
@@ -79,13 +80,13 @@ export const tagFilterOptions = computed(() => {
     }
     return {
         default: [
-            { label: "(no filter)", value: NO_FILTER },
+            { label: i18n.global.t("senechal.core.NoteFilter.no_filter"), value: NO_FILTER },
             {
-                label: "has tag(s)",
+                label: i18n.global.t("senechal.core.NoteFilter.has_tag"),
                 value: ACTIVE_FILTER,
             },
             {
-                label: "no tag(s)",
+                label: i18n.global.t("senechal.core.NoteFilter.no_tag"),
                 value: NO_LINK_FILTER,
             },
         ],

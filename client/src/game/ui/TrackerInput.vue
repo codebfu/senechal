@@ -63,7 +63,7 @@ function close(): void {
 }
 
 function setError(): void {
-    error.value = "Expression could not be evaluated properly.";
+    error.value = t("senechal.core.TrackerInput.bad_expression");
 }
 
 async function submit(): Promise<void> {

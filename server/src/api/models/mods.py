@@ -48,9 +48,9 @@ class ModToml(BaseModel):
         version = data.get("manifestVersion") if isinstance(data, dict) else None
         if version not in SUPPORTED_MANIFEST_VERSIONS:
             supported = ", ".join(str(v) for v in SUPPORTED_MANIFEST_VERSIONS)
-            found = "no manifestVersion" if version is None else f"manifestVersion {version}"
+            found = "aucun manifestVersion" if version is None else f"manifestVersion {version}"
             raise ValueError(
-                f"mod.toml has {found}, this PlanarAlly supports {supported}. Update the mod or PlanarAlly"
+                f"mod.toml contient {found}, ce serveur accepte {supported}. Mettez à jour le mod ou le serveur"
             )
         return data
 
@@ -59,7 +59,7 @@ class ModToml(BaseModel):
     def check_dependencies(cls, dependencies: dict[str, str]) -> dict[str, str]:
         for tag in dependencies:
             if not MOD_TAG.fullmatch(tag):
-                raise ValueError(f"dependency '{tag}' is not a valid mod tag")
+                raise ValueError(f"la dépendance '{tag}' n'est pas un identifiant de mod valable")
         return dependencies
 
     @field_validator("mod")
@@ -67,11 +67,11 @@ class ModToml(BaseModel):
     def check_identity(cls, mod: CoreModMeta) -> CoreModMeta:
         if len(mod.tag) > MOD_TAG_MAX_LENGTH or not MOD_TAG.fullmatch(mod.tag):
             raise ValueError(
-                f"tag '{mod.tag}' must be a namespace and a name separated by a dot, e.g. 'your-name.your-mod', "
-                f"using lowercase letters, digits and dashes (at most {MOD_TAG_MAX_LENGTH} characters)"
+                f"l'identifiant '{mod.tag}' doit être de la forme 'auteur.nom', "
+                f"en minuscules, chiffres et tirets ({MOD_TAG_MAX_LENGTH} caractères au plus)"
             )
         if not MOD_VERSION.fullmatch(mod.version):
-            raise ValueError(f"version '{mod.version}' must be a semantic version, e.g. '1.0.0'")
+            raise ValueError(f"la version '{mod.version}' doit être de la forme '1.0.0'")
         return mod
 
 

@@ -80,7 +80,7 @@ function submit(): void {
                             <div class="right">
                                 <select @change="setRight($event, share.user)">
                                     <option v-for="right of rights" :key="right" :selected="share.right === right">
-                                        {{ right }}
+                                        {{ t(`senechal.core.AssetShare.right_${right}`) }}
                                     </option>
                                 </select>
                             </div>
@@ -90,7 +90,13 @@ function submit(): void {
                     </div>
                 </template>
 
-                <h3>Add a new share {{ selectedRight }}</h3>
+                <h3>
+                    {{
+                        t("senechal.core.AssetShare.add_a_new_share", {
+                            right: t(`senechal.core.AssetShare.right_${selectedRight}`),
+                        })
+                    }}
+                </h3>
                 <div id="user-input">
                     <div id="bar">
                         <input
@@ -101,7 +107,7 @@ function submit(): void {
                         />
                         <select @change="setNewRight">
                             <option v-for="right of rights" :key="right" :selected="selectedRight === right">
-                                {{ right }}
+                                {{ t(`senechal.core.AssetShare.right_${right}`) }}
                             </option>
                         </select>
                     </div>
@@ -119,8 +125,8 @@ function submit(): void {
                     :disabled="!names.includes(userInput)"
                     :title="
                         names.includes(userInput)
-                            ? `Share this asset with ${userInput}`
-                            : 'Enter a valid username before sharing'
+                            ? t('senechal.core.AssetShare.share_with', { user: userInput })
+                            : t('senechal.core.AssetShare.enter_a_valid_username')
                     "
                     @click="submit"
                 >

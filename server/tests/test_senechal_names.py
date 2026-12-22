@@ -23,7 +23,7 @@ def test_unnamed_shape_keeps_its_default_name_for_owners(campagne):
     shape = campagne["shape"]
     shape.name = None
     shape.save()
-    assert transform_shape(shape, campagne["alice"]).name == "Unknown Shape"
+    assert transform_shape(shape, campagne["alice"]).name == "Forme inconnue"
     assert transform_shape(shape, campagne["bruno"]).name == ""
 
 

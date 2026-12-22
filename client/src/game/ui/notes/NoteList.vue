@@ -388,7 +388,7 @@ function clearSearchBar(): void {
                 :class="{ disabled: currentPage === 1 }"
                 @click="currentPage = Math.max(1, currentPage - 1)"
             />
-            page {{ currentPage }} of {{ totalPages }}
+            {{ t("senechal.core.NoteList.page_of", { page: currentPage, total: totalPages }) }}
             <font-awesome-icon
                 icon="chevron-right"
                 :class="{ disabled: currentPage === totalPages }"

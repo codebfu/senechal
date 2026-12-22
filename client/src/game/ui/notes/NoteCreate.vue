@@ -69,7 +69,7 @@ async function createNote(): Promise<void> {
     const note: ApiNote = {
         uuid,
         creator: coreStore.state.username,
-        title: title.value || "New note...",
+        title: title.value || t("senechal.core.NoteCreate.new_note"),
         text: "",
         showOnHover: false,
         showIconOnShape: false,

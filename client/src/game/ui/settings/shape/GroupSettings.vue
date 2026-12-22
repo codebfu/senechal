@@ -156,7 +156,7 @@ async function _setCreationOrder(order: CREATION_ORDER_TYPES): Promise<void> {
     } else {
         const doChange = await modals.confirm(
             t("senechal.core.GroupSettings.changing_creation_order"),
-            "Are you sure you wish to change the creation order? This will change all badges in this group.",
+            t("senechal.core.GroupSettings.ask_order"),
         );
         if (doChange === true) {
             groupSystem.setCreationOrder(group.uuid, order);
@@ -210,7 +210,7 @@ async function deleteGroup(): Promise<void> {
 
     const remove = await modals.confirm(
         t("senechal.core.GroupSettings.removing_group"),
-        "Are you sure you wish to remove this group. There might be shapes in other locations that are associated with this group as well.",
+        t("senechal.core.GroupSettings.ask_remove"),
     );
     if (remove === true) {
         groupSystem.removeGroup(groupId, true);

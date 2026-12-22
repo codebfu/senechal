@@ -76,7 +76,7 @@ const sections = computed<Section[]>(() => [
         disabled: multiSelect.value,
     },
     {
-        title: "Share",
+        title: t("senechal.core.AssetContext.share"),
         action: share,
         disabled: !canShare.value,
     },

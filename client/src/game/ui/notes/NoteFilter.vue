@@ -91,11 +91,11 @@ function onFocusOut(event: FocusEvent): void {
     <div class="note-filter" :class="{ disabled }">
         <div class="note-filter-dropdown" tabindex="0" @focusout="onFocusOut">
             <div class="note-filter-selected" @click="openDropdown">
-                <span class="note-filter-label">{{ label }}:</span>
+                <span class="note-filter-label">{{ label }} :</span>
                 <span class="note-filter-value">
                     {{
                         selected.length > 1
-                            ? `${selected.length} selected`
+                            ? t("senechal.core.NoteFilter.selected", { count: selected.length })
                             : (options.default.find((o) => selected.includes(o.value))?.label ??
                               options.search?.find((o) => selected.includes(o.value))?.label ??
                               selected[0])

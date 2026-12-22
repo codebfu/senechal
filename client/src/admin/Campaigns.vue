@@ -56,7 +56,7 @@ const filteredCampaigns = computed(() => {
             </div>
 
             <div id="action-bar">
-                <div>Total: {{ campaigns.length }}</div>
+                <div>{{ t("senechal.core.Campaigns.total", { count: campaigns.length }) }}</div>
             </div>
         </div>
     </section>

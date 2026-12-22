@@ -9,6 +9,7 @@ import type { LocalId } from "../../../../core/id";
 import type { Sync } from "../../../../core/models/types";
 import { clearExcept, registerSystem } from "../../../../core/systems";
 import type { ShapeSystem, SystemClearReason } from "../../../../core/systems/models";
+import { i18n } from "../../../../i18n";
 import { getGlobalId, getShape } from "../../../id";
 import type { IShape } from "../../../interfaces/shape";
 import type { ServerShapeOptions } from "../../../models/shapes";
@@ -231,7 +232,7 @@ class TeleportZoneSystem implements ShapeSystem<{ enabled: boolean; options?: Te
                         {
                             component: SingleButtonToast,
                             props: {
-                                text: "Teleport Zone",
+                                text: i18n.global.t("senechal.core.teleport.teleport_zone"),
                                 onClick: async () => await validateTeleport(access, tp, toZone, shapesToMove),
                             },
                         },

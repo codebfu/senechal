@@ -99,7 +99,7 @@ async function chooseTarget(): Promise<void> {
     // Select location
     const locations = locationStore.activeLocations.value;
     const choices = await modals.selectionBox(
-        "Select target location",
+        t("senechal.core.LogicSettings.select_location"),
         locations.map((l) => l.name),
     );
     if (choices === undefined || choices.length === 0) return;
@@ -123,7 +123,7 @@ async function chooseTarget(): Promise<void> {
             break;
         default: {
             const targets = await modals.selectionBox(
-                "Choose the desired teleport target",
+                t("senechal.core.LogicSettings.select_target"),
                 spawnInfo.map((s) => s.name),
             );
             if (targets === undefined || targets.length === 0) return;

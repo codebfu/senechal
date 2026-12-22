@@ -23,11 +23,11 @@ async def share_asset(sid: str, raw_data: Any):
 
     target_user = User.by_name(data.user)
     if target_user is None:
-        await send_log_toast("Username does not exist", "warn", room=sid, namespace=ASSET_NS)
+        await send_log_toast("Cet utilisateur n'existe pas", "warn", room=sid, namespace=ASSET_NS)
         return
     elif target_user == initiating_user:
         await send_log_toast(
-            "Sharing with yourself is not valid",
+            "Vous ne pouvez pas partager avec vous-même",
             "warn",
             room=sid,
             namespace=ASSET_NS,
@@ -37,11 +37,11 @@ async def share_asset(sid: str, raw_data: Any):
     try:
         entry = AssetEntry.get_by_id(data.asset)
     except AssetEntry.DoesNotExist:
-        await send_log_toast("Asset does not exist", "warn", room=sid, namespace=ASSET_NS)
+        await send_log_toast("Cette ressource n'existe pas", "warn", room=sid, namespace=ASSET_NS)
         return
 
     if entry.owner != initiating_user:
-        await send_log_toast("You do not own this asset", "warn", room=sid, namespace=ASSET_NS)
+        await send_log_toast("Cette ressource n'est pas à vous", "warn", room=sid, namespace=ASSET_NS)
         return
 
     try:
@@ -53,7 +53,7 @@ async def share_asset(sid: str, raw_data: Any):
             parent=AssetEntry.get_root_folder(target_user),
         )
     except:
-        await send_log_toast("Failed to create asset share", "warn", room=sid, namespace=ASSET_NS)
+        await send_log_toast("Le partage a échoué", "warn", room=sid, namespace=ASSET_NS)
         return
 
     for user in [entry.owner, *(s.user for s in entry.shares if s.user != target_user)]:

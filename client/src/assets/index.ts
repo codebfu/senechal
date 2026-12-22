@@ -4,6 +4,7 @@ import type { ApiAssetCore, ApiAssetEntry, ApiAssetUpload } from "../apiTypes";
 import { registerSystem } from "../core/systems";
 import type { System, SystemClearReason } from "../core/systems/models";
 import { callbackProvider, uuidv4 } from "../core/utils";
+import { i18n } from "../i18n";
 import { router } from "../router";
 
 import {
@@ -230,17 +231,16 @@ class AssetSystem implements System {
             totalSize += file.size;
             if (limit.single > 0 && file.size > limit.single) {
                 toast.error(
-                    `File ${file.name} is too large. Max size is ${limit.single} bytes. Contact the server admin if you need to upload larger files.`,
+                    i18n.global.t("senechal.core.assets.file_too_large", { name: file.name, max: limit.single }),
                     { timeout: 0 },
                 );
                 return [];
             }
             if (limit.total > 0 && totalSize > limit.total - limit.used) {
                 const remaining = Math.max(0, limit.total - limit.used);
-                toast.error(
-                    `Total size of files is too large. You have ${remaining} bytes remaining and attempted to upload ${totalSize} bytes. Contact the server admin if you need to upload larger files.`,
-                    { timeout: 0 },
-                );
+                toast.error(i18n.global.t("senechal.core.assets.total_too_large", { remaining, total: totalSize }), {
+                    timeout: 0,
+                });
                 return [];
             }
         }

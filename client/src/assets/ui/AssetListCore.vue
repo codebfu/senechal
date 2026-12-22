@@ -173,7 +173,7 @@ async function showRenameUI(id: AssetEntryId): Promise<void> {
                     {{ dir.name }}
                 </div>
             </template>
-            <div v-else>{{ searchResults.length }} Results</div>
+            <div v-else>{{ t("senechal.core.AssetListCore.results", { count: searchResults.length }) }}</div>
         </div>
         <div v-if="assetState.reactive.sharedParent" id="infobar">
             {{ t("senechal.core.AssetListCore.you_are_browsing_files_that_are") }}

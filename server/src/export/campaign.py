@@ -178,22 +178,22 @@ class CampaignExporter:
         self.sid = sid
         self.loop = loop
 
-        send_status(self.loop, "export", self.sid, f"Starting campaign export {name}")
-        send_status(self.loop, "export", self.sid, "> Generating empty database")
+        send_status(self.loop, "export", self.sid, f"Export de la campagne {name}")
+        send_status(self.loop, "export", self.sid, "> Création d'une base vide")
         self.generate_empty_db(rooms)
         for room in self.migrator.rooms:
-            send_status(self.loop, "export", self.sid, f"> Exporting room {room.name}")
-            send_status(self.loop, "export", self.sid, "    > Exporting user info")
+            send_status(self.loop, "export", self.sid, f"> Export de la campagne {room.name}")
+            send_status(self.loop, "export", self.sid, "    > Export des comptes")
             self.export_users(room)
-            send_status(self.loop, "export", self.sid, "    > Exporting room info")
+            send_status(self.loop, "export", self.sid, "    > Export des réglages")
             self.migrator.migrate_room(room, room.name)
-            send_status(self.loop, "export", self.sid, "    > Exporting locations")
+            send_status(self.loop, "export", self.sid, "    > Export des lieux")
             self.migrator.migrate_locations(room)
-            send_status(self.loop, "export", self.sid, "    > Exporting characters")
+            send_status(self.loop, "export", self.sid, "    > Export des personnages")
             self.migrator.migrate_characters(room)
-            send_status(self.loop, "export", self.sid, "    > Exporting player info")
+            send_status(self.loop, "export", self.sid, "    > Export des joueurs")
             self.migrator.migrate_players(room)
-            send_status(self.loop, "export", self.sid, "    > Exporting notes")
+            send_status(self.loop, "export", self.sid, "    > Export des notes")
             self.migrator.migrate_notes(room)
 
         if export_all_assets:
@@ -229,7 +229,7 @@ class CampaignExporter:
             self.migrator = CampaignMigrator("export", open_db(self.copy_name), self.db, rooms, self.sid, self.loop)
 
     def pack(self):
-        send_status(self.loop, "export", self.sid, "> Start packing data")
+        send_status(self.loop, "export", self.sid, "> Assemblage du fichier")
         self.db.close()
 
         tarname = f"{self.filename}.pac"
@@ -277,7 +277,7 @@ class CampaignExporter:
         self.migrator.from_db.close()
         self.copy_name.unlink()
 
-        send_status(self.loop, "export", self.sid, "> Done")
+        send_status(self.loop, "export", self.sid, "> Terminé")
 
         return tarpath, tarname
 
@@ -320,7 +320,7 @@ class CampaignImporter:
 
         self.target_db = ACTIVE_DB
 
-        send_status(self.loop, "import", self.sid, f"Starting campaign import for {user.name}")
+        send_status(self.loop, "import", self.sid, f"Import d'une campagne pour {user.name}")
         self.unpack(pac)
 
         from_room = self.migrator.rooms[0]
@@ -330,22 +330,22 @@ class CampaignImporter:
 
         with self.target_db.bind_ctx([Room]):
             if Room.get_or_none(name=new_room_name, creator=user):
-                raise Exception("Room with that name already exists")  # noqa: TRY002
+                raise Exception("Une campagne porte déjà ce nom")  # noqa: TRY002
 
         try:
             for room in self.migrator.rooms:
-                send_status(self.loop, "import", self.sid, f"> Importing room {room.name}")
-                send_status(self.loop, "import", self.sid, "    > Importing user info")
+                send_status(self.loop, "import", self.sid, f"> Import de la campagne {room.name}")
+                send_status(self.loop, "import", self.sid, "    > Import des comptes")
                 self.import_users(room)
-                send_status(self.loop, "import", self.sid, "    > Importing room info")
+                send_status(self.loop, "import", self.sid, "    > Import des réglages")
                 self.migrator.migrate_room(room, new_room_name)
-                send_status(self.loop, "import", self.sid, "    > Importing locations")
+                send_status(self.loop, "import", self.sid, "    > Import des lieux")
                 self.migrator.migrate_locations(room)
-                send_status(self.loop, "import", self.sid, "    > Importing characters")
+                send_status(self.loop, "import", self.sid, "    > Import des personnages")
                 self.migrator.migrate_characters(room)
-                send_status(self.loop, "import", self.sid, "    > Importing player info")
+                send_status(self.loop, "import", self.sid, "    > Import des joueurs")
                 self.migrator.migrate_players(room)
-                send_status(self.loop, "import", self.sid, "    > Importing notes")
+                send_status(self.loop, "import", self.sid, "    > Import des notes")
                 self.migrator.migrate_notes(room)
             print("Completed campaign import")
         except Exception:

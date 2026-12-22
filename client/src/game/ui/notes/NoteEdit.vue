@@ -196,7 +196,7 @@ async function remove(): Promise<void> {
     if (!note.value) return;
     const answer = await modals.confirm(
         t("senechal.core.NoteEdit.delete_note"),
-        "Are you sure you want to delete this note?",
+        t("senechal.core.NoteEdit.ask_delete"),
     );
     if (answer === true) {
         noteSystem.removeNote(note.value.uuid, true);
@@ -225,7 +225,7 @@ async function addAccess(): Promise<void> {
     if (!note.value) return;
     const players = playerState.raw.players;
     const selection = await modals.selectionBox(
-        "Select a player",
+        t("senechal.core.NoteEdit.select_player"),
         [...players.values()].map((p) => p.name).filter((p) => note.value?.access.some((a) => a.name === p) !== true),
         { multiSelect: true },
     );

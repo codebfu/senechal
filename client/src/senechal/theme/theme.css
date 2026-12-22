@@ -1,0 +1,58 @@
+/* Sénéchal (C13) : règles du thème sombre qui ne peuvent pas être converties à la construction (client/theme/sombre.ts) */
+
+:root {
+    color-scheme: dark;
+    accent-color: #c9a24b;
+}
+
+body {
+    background-color: #1b1d21;
+    color: #ebe8e1;
+}
+
+/* Couleur donnée par un attribut style (Modal.vue et PanelModal.vue) */
+.modal-container[style*="background-color: white"] {
+    background-color: #24262b !important;
+}
+
+.modal-container[style*="background-color: rgba(255, 255, 255"] {
+    background-color: rgba(36, 38, 43, 0.95) !important;
+}
+
+/* Le quadrillage est noir par défaut : la table reste claire */
+#board {
+    background-color: #c9c3b6;
+}
+
+/* Icônes noires sur fond transparent */
+#tools img,
+#floor-layer img {
+    filter: invert(0.9);
+}
+
+/* Icônes dorées, noircies par AssetList.vue */
+#ui header img[src*="/assetmanager/"] {
+    filter: none;
+}
+
+/* Couleurs données par des variables */
+#ui #location-bar {
+    --primary: #7d622b;
+    --secondary: 58, 62, 71;
+    --primaryBG: rgba(23, 25, 29, 0.6);
+}
+
+.counter-wrapper .rolling-counter {
+    color: inherit !important;
+}
+
+/* Couleurs données par des propriétés (ToggleGroup.vue) */
+.toggle-group {
+    background-color: #2c2f36 !important;
+    border-color: #6f5c33 !important;
+
+    > .selected,
+    &:not(.disabled) > div:hover {
+        background-color: #5c4a24 !important;
+    }
+}

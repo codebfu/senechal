@@ -1,6 +1,7 @@
 import { satisfies, validRange } from "semver";
 
 import type { ApiModMeta } from "../apiTypes";
+import { i18n } from "../i18n";
 
 export const HOST_MOD_API_VERSION = __MOD_API_VERSION__;
 
@@ -12,21 +13,28 @@ export function requirementProblems(meta: ApiModMeta, loaded: readonly ApiModMet
     const problems: string[] = [];
     if (meta.modApi !== undefined && meta.modApi !== null) {
         if (validRange(meta.modApi) === null) {
-            problems.push(`Invalid mod API range "${meta.modApi}"`);
+            problems.push(i18n.global.t("senechal.core.requirements.bad_api_range", { range: meta.modApi }));
         } else if (!satisfies(HOST_MOD_API_VERSION, meta.modApi, RANGE_OPTIONS)) {
-            problems.push(`Needs mod API ${meta.modApi}, this PlanarAlly provides ${HOST_MOD_API_VERSION}`);
+            problems.push(
+                i18n.global.t("senechal.core.requirements.needs_api", {
+                    range: meta.modApi,
+                    version: HOST_MOD_API_VERSION,
+                }),
+            );
         }
     }
     for (const [tag, range] of Object.entries(meta.dependencies)) {
         if (validRange(range) === null) {
-            problems.push(`Invalid version range "${range}" for ${tag}`);
+            problems.push(i18n.global.t("senechal.core.requirements.bad_range", { range, tag }));
             continue;
         }
         const dependency = loaded.find((mod) => mod.tag === tag);
         if (dependency === undefined) {
-            problems.push(`Needs ${tag} ${range}, which is not loaded`);
+            problems.push(i18n.global.t("senechal.core.requirements.not_loaded", { range, tag }));
         } else if (!satisfies(dependency.version, range, RANGE_OPTIONS)) {
-            problems.push(`Needs ${tag} ${range}, found ${dependency.version}`);
+            problems.push(
+                i18n.global.t("senechal.core.requirements.found", { range, tag, version: dependency.version }),
+            );
         }
     }
     return problems;

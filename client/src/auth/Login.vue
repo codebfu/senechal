@@ -36,7 +36,7 @@ function getStaticImg(img: string): string {
     return baseAdjust(`/static/img/${img}`);
 }
 
-const image = "background-borderless.png";
+const image = "senechal/fond.svg";
 const backgroundImage = `url(${getStaticImg(image)})`;
 
 async function login(): Promise<void> {
@@ -101,24 +101,14 @@ async function resetPassword(): Promise<void> {
 
 <template>
     <div>
-        <div id="background" :style="{ backgroundImage }">
-            <img id="icon" :src="getStaticImg('pa_game_icon.png')" :alt="t('senechal.core.Login.planarally_logo')" />
-        </div>
+        <div id="background" :style="{ backgroundImage }"></div>
         <main>
+            <img id="icon" :src="getStaticImg('senechal/blason.svg')" :alt="t('senechal.core.Login.planarally_logo')" />
             <form @submit.prevent>
                 <template v-if="mode === Mode.Login">
                     <div id="title">
                         {{ t("auth.login.title") }}
                         <span style="flex-grow: 1"></span>
-                        <a href="https://planarally.io" target="blank">
-                            <font-awesome-icon icon="book" :title="t('senechal.core.Login.show_documentation')" />
-                        </a>
-                        <a href="https://discord.gg/mubGnTe" target="blank">
-                            <font-awesome-icon
-                                :icon="['fab', 'discord']"
-                                :title="t('senechal.core.Login.join_the_discord_server')"
-                            />
-                        </a>
                         <div style="position: relative">
                             <font-awesome-icon
                                 icon="language"
@@ -167,15 +157,6 @@ async function resetPassword(): Promise<void> {
                     <div id="title">
                         {{ t("auth.login.register") }}
                         <span style="flex-grow: 1"></span>
-                        <a href="https://planarally.io" target="blank">
-                            <font-awesome-icon icon="book" :title="t('senechal.core.Login.show_documentation')" />
-                        </a>
-                        <a href="https://discord.gg/mubGnTe" target="blank">
-                            <font-awesome-icon
-                                :icon="['fab', 'discord']"
-                                :title="t('senechal.core.Login.join_the_discord_server')"
-                            />
-                        </a>
                         <div style="position: relative">
                             <font-awesome-icon
                                 icon="language"
@@ -277,20 +258,14 @@ main {
 
 #background {
     background-size: cover;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+}
 
-    #icon {
-        margin-top: 10%;
-        width: $width;
-    }
+#icon {
+    height: min(14vh, 14rem);
+    margin-bottom: 1.5rem;
 }
 
 main {
-    background-color: rgba(77, 0, 21, 0.8);
-    -webkit-backdrop-filter: blur(15px);
-    backdrop-filter: blur(15px);
     border-radius: 0;
 
     display: flex;

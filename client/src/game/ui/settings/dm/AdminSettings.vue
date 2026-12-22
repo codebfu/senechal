@@ -45,7 +45,7 @@ function refreshInviteCode(): void {
 async function kickPlayer(playerId: PlayerId): Promise<void> {
     const value = await modals.confirm(
         t("senechal.core.AdminSettings.kicking_player"),
-        "Are you sure you wish to kick this player?",
+        t("senechal.core.AdminSettings.ask_kick"),
     );
     if (value === true) playerSystem.kickPlayer(playerId);
 }
@@ -87,7 +87,7 @@ const toggleLock = (): void => gameSystem.setIsLocked(!gameState.raw.isLocked, t
                         :value="i"
                         :selected="player.role === i"
                     >
-                        {{ role }}
+                        {{ t(`senechal.core.AdminSettings.role_${role === "DM" ? "dm" : "player"}`) }}
                     </option>
                 </select>
                 <div :style="{ opacity: player.name === creator ? 0.3 : 1.0 }" @click="kickPlayer(player.id)">

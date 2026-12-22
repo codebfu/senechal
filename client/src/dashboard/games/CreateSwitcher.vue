@@ -11,14 +11,13 @@ const router = useRouter();
 const selected = ref(0);
 const modes = [
     {
-        type: "Start from scratch",
-        description: "This gives you an empty canvas. Allowing you to imagine your campaigns however you please.",
+        type: t("senechal.core.CreateSwitcher.from_scratch"),
+        description: t("senechal.core.CreateSwitcher.from_scratch_desc"),
         target: "create-blank-game",
     },
     {
-        type: "Import a game",
-        description:
-            "This allows you to transfer your files from another server, import a public template from another creator or import games you exported yourself!",
+        type: t("senechal.core.CreateSwitcher.import"),
+        description: t("senechal.core.CreateSwitcher.import_desc"),
         target: "import-game",
     },
 ];

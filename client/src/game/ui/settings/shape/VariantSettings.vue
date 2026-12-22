@@ -49,7 +49,7 @@ async function removeVariant(variantId: number): Promise<void> {
     if (!shape.value) return;
     const answer = await modals.confirm(
         t("senechal.core.VariantSettings.remove_variant"),
-        "Are you sure you want to remove this variant?",
+        t("senechal.core.VariantSettings.ask_remove"),
     );
     if (answer !== true) return;
     variantsSystem.remove(shape.value.id, variantId, true);
@@ -59,7 +59,7 @@ async function storeVariant(variantId: number): Promise<void> {
     if (!shape.value) return;
     const answer = await modals.confirm(
         t("senechal.core.VariantSettings.update_variant"),
-        "Update this variant with the current shape art, name and size?",
+        t("senechal.core.VariantSettings.ask_update"),
     );
     if (answer !== true) return;
     variantsSystem.store(shape.value.id, variantId);

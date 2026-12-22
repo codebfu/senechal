@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { POSITION, useToast } from "vue-toastification";
 
 import SliderComponent from "../../core/components/slider/SliderComponent.vue";
 import { baseAdjust } from "../../core/http";
@@ -25,7 +24,6 @@ import LocationBar from "./menu/LocationBar.vue";
 import MenuBar from "./menu/MenuBar.vue";
 import ModalStack from "./ModalStack.vue";
 import SelectionInfo from "./SelectionInfo.vue";
-import UpdateToast from "./toasts/UpdateToast.vue";
 import CreateTokenDialog from "./tokendialog/CreateTokenDialog.vue";
 import { tokenDialogVisible } from "./tokendialog/state";
 import TokenDirections from "./TokenDirections.vue";
@@ -35,7 +33,6 @@ const uiEl = ref<HTMLDivElement | null>(null);
 
 const coreState = coreStore.state;
 const { t } = useI18n();
-const toast = useToast();
 
 const visible = reactive({
     locations: false,
@@ -45,46 +42,7 @@ const topLeft = computed(() => visible.locations && visible.settings);
 
 const releaseVersion = computed(() => coreState.version.release);
 
-// Strips the patch part (2026.1.2 -> 2026.1), as only these major releases get a blog post.
-// Returns undefined for versions that are not a release (e.g. dev builds).
-function getMajorRelease(version: string): string | undefined {
-    return /^(\d{4}\.\d+)(\.\d+)?$/.exec(version)?.[1];
-}
-
-function notifyNewVersion(): void {
-    const release = coreState.version.release;
-    if (release === "") return;
-    const lastVersion = localStorage.getItem("last-version");
-    if (lastVersion === release) return;
-    localStorage.setItem("last-version", release);
-    // First visit, there is nothing new for this user
-    if (lastVersion === null) return;
-
-    const majorRelease = getMajorRelease(release);
-    if (majorRelease === undefined || majorRelease === getMajorRelease(lastVersion)) return;
-
-    toast(
-        {
-            component: UpdateToast,
-            props: {
-                title: t("game.ui.ui.updated_to_RELEASE", { release: majorRelease }),
-                message: t("game.ui.ui.update_msg"),
-                whatsNewText: t("game.ui.ui.whats_new"),
-                blogUrl: `https://www.planarally.io/blog/release-${majorRelease}/`,
-            },
-        },
-        {
-            position: POSITION.TOP_RIGHT,
-            timeout: 15_000,
-            icon: false,
-            closeOnClick: false,
-            toastClassName: "update-toast",
-        },
-    );
-}
-
 onMounted(() => {
-    notifyNewVersion();
     // hide all UI elements that were previously open
     activeShapeStore.setShowEditDialog(false);
     closeInitiativeDialog();
@@ -142,39 +100,23 @@ function setTempZoomDisplay(value: number): void {
     <div v-show="uiState.reactive.showUi" id="ui" ref="uiEl">
         <div v-show="topLeft" id="logo">
             <div id="logo-icons">
-                <a href="https://www.planarally.io" target="_blank" rel="noopener noreferrer">
-                    <img :src="baseAdjust('/static/favicon.png')" alt="" />
-                </a>
-                <div id="logo-links">
-                    <a
-                        href="https://github.com/kruptein/PlanarAlly"
-                        target="_blank"
-                        :title="t('game.ui.ui.github_msg')"
-                        rel="noopener noreferrer"
-                    >
-                        <font-awesome-icon :icon="['fab', 'github']" />
-                    </a>
-                    <a
-                        href="https://discord.gg/mubGnTe"
-                        target="_blank"
-                        :title="t('game.ui.ui.discord_msg')"
-                        rel="noopener noreferrer"
-                    >
-                        <font-awesome-icon :icon="['fab', 'discord']" />
-                    </a>
-                    <a
-                        href="https://www.patreon.com/planarally"
-                        target="_blank"
-                        :title="t('game.ui.ui.patreon_msg')"
-                        rel="noopener noreferrer"
-                    >
-                        <font-awesome-icon :icon="['fab', 'patreon']" />
-                    </a>
-                </div>
+                <!-- Sénéchal (C13) -->
+                <img
+                    :src="baseAdjust('/static/img/senechal/blason.svg')"
+                    :alt="t('senechal.core.Login.planarally_logo')"
+                />
             </div>
             <div id="logo-version">
-                <span>{{ t("common.version") }}</span>
-                <span>{{ releaseVersion }}</span>
+                <strong>Sénéchal</strong>
+                <span>{{ t("common.version") }} {{ releaseVersion }}</span>
+                <a
+                    href="https://github.com/codebfu/senechal"
+                    target="_blank"
+                    :title="t('game.ui.ui.github_msg')"
+                    rel="noopener noreferrer"
+                >
+                    {{ t("senechal.core.UI.based_on_planarally") }}
+                </a>
             </div>
         </div>
         <!-- RADIAL MENU -->
@@ -292,27 +234,28 @@ function setTempZoomDisplay(value: number): void {
     align-items: center;
     justify-content: space-evenly;
 
-    > a {
-        display: contents;
-
-        > img {
-            display: block;
-            max-width: 45%;
-        }
-    }
-}
-
-#logo-links {
-    display: flex;
-    justify-content: space-evenly;
-
-    > a {
-        padding: 0 3px;
+    > img {
+        display: block;
+        max-width: 60%;
+        max-height: 5rem;
     }
 }
 
 #logo-version {
-    flex: 1 1 0px;
+    flex: 2 1 0px;
+    gap: 0.25rem;
+    font-size: 0.8em;
+    text-align: center;
+
+    > strong {
+        font-size: 1.4em;
+    }
+
+    > a {
+        font-size: 0.85em;
+        opacity: 0.7;
+    }
+
     display: flex;
     flex-direction: column;
     align-items: center;

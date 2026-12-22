@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+  <defs>
+    <linearGradient id="champ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b404a"/><stop offset="1" stop-color="#1b1d22"/>
+    </linearGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d48a"/><stop offset="1" stop-color="#b38a3a"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 14H188V118C188 176 148 210 100 232 52 210 12 176 12 118Z" fill="url(#champ)" stroke="url(#or)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M26 28H174V117C174 167 140 196 100 216 60 196 26 167 26 117Z" fill="none" stroke="#c9a24b" stroke-opacity=".35" stroke-width="2"/>
+  <g fill="url(#or)">
+    <path fill-rule="evenodd" d="M100 38a20 20 0 0 1 19 26 20 20 0 1 1-10 32h-18a20 20 0 1 1-10-32 20 20 0 0 1 19-26Zm0 11a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM75 74a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm50 0a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/>
+    <rect x="86" y="96" width="28" height="9" rx="3"/>
+    <rect x="94" y="100" width="12" height="92" rx="4"/>
+    <path d="M104 148h28v13h-9v-5h-7v9h9v-2h7v14h-9v-4h-6v9h-13Z"/>
+  </g>
+</svg>

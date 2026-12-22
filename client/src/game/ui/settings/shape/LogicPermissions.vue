@@ -53,7 +53,7 @@ function onEnd(event: SortableEvent): void {
 async function add(target: "enabled" | "request" | "disabled"): Promise<void> {
     const players = playerState.raw.players;
     const selection = await modals.selectionBox(
-        "Select a player",
+        t("senechal.core.LogicPermissions.select_player"),
         [...players.values()]
             .map((p) => p.name)
             .filter(

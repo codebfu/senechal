@@ -1,12 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed } from "vue";
 
 import { baseAdjust } from "./core/http";
 import { coreStore } from "./store/core";
-
-const webmError = ref(false);
-const webmStart = 2 * Math.floor(Math.random() * 5);
-const webmPath = baseAdjust(`/static/img/loading.webm#t=${webmStart}`);
 
 const loading = computed(() => coreStore.state.loading);
 </script>
@@ -14,17 +10,8 @@ const loading = computed(() => coreStore.state.loading);
 <template>
     <div id="app">
         <div v-show="loading" id="loading">
-            <video
-                v-if="!webmError"
-                autoplay
-                loop
-                muted
-                playsinline
-                style="height: 20vh"
-                :src="webmPath"
-                @error="webmError = true"
-            />
-            <img v-else :src="baseAdjust('/static/img/loading.gif')" style="height: 20vh" />
+            <!-- Sénéchal (C13) -->
+            <img :src="baseAdjust('/static/img/senechal/blason.svg')" alt="" />
         </div>
         <router-view v-slot="{ Component }">
             <component :is="Component" />
@@ -93,10 +80,22 @@ body,
         justify-content: center;
         align-items: center;
         z-index: 1;
+
+        > img {
+            height: 20vh;
+            animation: loading-pulse 1.6s ease-in-out infinite alternate;
+        }
     }
 
     svg {
         cursor: pointer;
+    }
+}
+
+@keyframes loading-pulse {
+    from {
+        opacity: 0.35;
+        transform: scale(0.94);
     }
 }
 

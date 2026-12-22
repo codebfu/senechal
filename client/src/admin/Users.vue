@@ -105,7 +105,7 @@ async function addUser(): Promise<void> {
             </div>
 
             <div id="action-bar">
-                <div>Total: {{ users.length }}</div>
+                <div>{{ t("senechal.core.Users.total", { count: users.length }) }}</div>
                 <button @click="addUser">{{ t("senechal.core.Users.add_user") }}</button>
             </div>
         </div>

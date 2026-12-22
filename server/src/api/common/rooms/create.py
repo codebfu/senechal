@@ -24,8 +24,8 @@ def create_room(name: str, user: User, logo: int) -> Room | None:
         if logo >= 0:
             room.logo_id = logo
 
-        loc = Location.create(room=room, name="start", index=1)
-        create_floor(loc, "ground")
+        loc = Location.create(room=room, name="Départ", index=1)
+        create_floor(loc, "Rez-de-chaussée")
         PlayerRoom.create(player=user, room=room, role=Role.DM, active_location=loc)
         room.save()
 

@@ -13,8 +13,8 @@ const colors = {
     playTime: "#77d6c9",
     players: "#7ec8ff",
     campaigns: "#b99cff",
-    newUsers: "#ffa8bf",
-    newCampaigns: "#ffcf70",
+    newUsers: "#d9b45f",
+    newCampaigns: "#e58f6b",
 };
 
 const overview = ref<AdminOverview>();
@@ -61,7 +61,7 @@ function formatDuration(seconds: number): string {
 function playTimeTitle(index: number): string {
     const day = overview.value?.dailyActivity[index];
     if (day === undefined) return "";
-    return `${formatDuration(day.playTime)} in game\n${day.sessions} sessions`;
+    return t("senechal.core.Overview.day_title", { duration: formatDuration(day.playTime), sessions: day.sessions });
 }
 
 function formatDate(value: Date, includeYear: boolean): string {
@@ -119,12 +119,14 @@ onMounted(load);
                 <article class="stat-card">
                     <span class="stat-label">{{ t("senechal.core.Overview.users") }}</span>
                     <strong>{{ overview.totals.users }}</strong>
-                    <small>{{ overview.totals.activeUsers }} active in the last 30 days</small>
+                    <small>{{
+                        t("senechal.core.Overview.active_users", { count: overview.totals.activeUsers })
+                    }}</small>
                 </article>
                 <article class="stat-card">
                     <span class="stat-label">{{ t("senechal.core.Overview.campaigns") }}</span>
                     <strong>{{ overview.totals.campaigns }}</strong>
-                    <small>{{ overview.totals.memberships }} player memberships</small>
+                    <small>{{ t("senechal.core.Overview.memberships", { count: overview.totals.memberships }) }}</small>
                 </article>
                 <article class="stat-card">
                     <span class="stat-label">{{ t("senechal.core.Overview.new_users") }}</span>
@@ -140,8 +142,12 @@ onMounted(load);
                     <span class="stat-label">{{ t("senechal.core.Overview.time_in_game") }}</span>
                     <strong>{{ formatDuration(overview.activity.playTime) }}</strong>
                     <small>
-                        Last 30 days; {{ overview.activity.sessions }} sessions,
-                        {{ formatDuration(overview.activity.averageSession) }} on average
+                        {{
+                            t("senechal.core.Overview.sessions_average", {
+                                sessions: overview.activity.sessions,
+                                average: formatDuration(overview.activity.averageSession),
+                            })
+                        }}
                     </small>
                 </article>
             </div>
@@ -164,7 +170,13 @@ onMounted(load);
                         <BarChart
                             v-else
                             :labels="dayLabels"
-                            :series="[{ label: 'Time in game', color: colors.playTime, values: daily('playTime') }]"
+                            :series="[
+                                {
+                                    label: t('senechal.core.Overview.time_in_game'),
+                                    color: colors.playTime,
+                                    values: daily('playTime'),
+                                },
+                            ]"
                             :format-value="formatDuration"
                             duration
                             :day-title="playTimeTitle"
@@ -227,8 +239,16 @@ onMounted(load);
                             v-else
                             :labels="dayLabels"
                             :series="[
-                                { label: 'New users', color: colors.newUsers, values: daily('newUsers') },
-                                { label: 'New campaigns', color: colors.newCampaigns, values: daily('newCampaigns') },
+                                {
+                                    label: t('senechal.core.Overview.new_users'),
+                                    color: colors.newUsers,
+                                    values: daily('newUsers'),
+                                },
+                                {
+                                    label: t('senechal.core.Overview.new_campaigns'),
+                                    color: colors.newCampaigns,
+                                    values: daily('newCampaigns'),
+                                },
                             ]"
                         />
                     </article>

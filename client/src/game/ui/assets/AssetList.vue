@@ -156,7 +156,11 @@ function pickAsset(): void {
             </template>
             <template v-else>
                 <div>
-                    No results found for "{{ searchCore?.search.filter.value }}". Ensure you type at least 3 characters.
+                    {{
+                        t("senechal.core.AssetList.no_results", {
+                            search: searchCore?.search.filter.value,
+                        })
+                    }}
                 </div>
             </template>
         </div>

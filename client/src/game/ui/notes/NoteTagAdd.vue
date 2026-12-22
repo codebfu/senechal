@@ -50,7 +50,10 @@ async function selectTag(option: string): Promise<void> {
 async function addNewTag(): Promise<void> {
     const noteId = noteState.raw.currentNote;
     if (!noteId) return;
-    const answer = await modals.prompt(t("senechal.core.NoteTagAdd.enter_the_name_of_the_tag"), "New tag");
+    const answer = await modals.prompt(
+        t("senechal.core.NoteTagAdd.enter_the_name_of_the_tag"),
+        t("senechal.core.NoteTagAdd.new_tag"),
+    );
     if (answer !== undefined && answer.length > 0) await noteSystem.addTag(noteId, answer, true);
 }
 

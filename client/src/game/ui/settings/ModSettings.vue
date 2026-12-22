@@ -100,9 +100,9 @@ function problems(mod: ApiRoomMod): string[] {
 
 async function forceLoad(mod: ApiRoomMod): Promise<void> {
     const answer = await modals.confirm(
-        `Load ${mod.name} anyway?`,
-        `Its requirements are not met, so it may not work or may break other parts of the game. ${problems(mod).join(". ")}.`,
-        { yes: "Load anyway", focus: "deny" },
+        t("senechal.core.ModSettings.load_anyway_title", { name: mod.name }),
+        t("senechal.core.ModSettings.load_anyway_text", { problems: problems(mod).join(". ") }),
+        { yes: t("senechal.core.ModSettings.load_anyway"), focus: "deny" },
     );
     if (answer === true) setForced(mod, true);
 }
@@ -188,7 +188,7 @@ function setEnabled(mod: ApiRoomMod, enabled: boolean): void {
             <label>{{ t("senechal.core.ModSettings.mod_file_pam") }}</label>
             <div class="actions">
                 <span class="filename" :class="{ empty: selectedName === undefined }">
-                    {{ selectedName ?? "No file chosen" }}
+                    {{ selectedName ?? t("senechal.core.ModSettings.no_file") }}
                 </span>
                 <button type="button" @click="uploadInput?.click()">
                     {{ t("senechal.core.ModSettings.choose_file") }}

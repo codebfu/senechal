@@ -32,8 +32,10 @@ describe("requirementProblems", () => {
 
     it("checks dependencies against the loaded mods", () => {
         const sheet = meta("pa.sheet", "1.0.0", { dependencies: { "pa.srd": "^0.2.0" } });
-        expect(requirementProblems(sheet, [])).toEqual(["Needs pa.srd ^0.2.0, which is not loaded"]);
-        expect(requirementProblems(sheet, [meta("pa.srd", "0.1.0")])).toEqual(["Needs pa.srd ^0.2.0, found 0.1.0"]);
+        expect(requirementProblems(sheet, [])).toEqual(["Demande pa.srd ^0.2.0, qui n'est pas chargé"]);
+        expect(requirementProblems(sheet, [meta("pa.srd", "0.1.0")])).toEqual([
+            "Demande pa.srd ^0.2.0, version présente : 0.1.0",
+        ]);
         expect(requirementProblems(sheet, [meta("pa.srd", "0.2.3")])).toEqual([]);
     });
 

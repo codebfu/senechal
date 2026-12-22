@@ -160,9 +160,7 @@
                 }
             },
             "ui": {
-                "github_msg": "Le code de PlanarAlly est sur GitHub !",
-                "discord_msg": "Rejoignez la communauté PlanarAlly sur Discord !",
-                "patreon_msg": "Soutenez PlanarAlly sur Patreon !",
+                "github_msg": "Voir le code de Sénéchal sur GitHub",
                 "open_loc_menu": "Ouvrir le menu des lieux",
                 "open_settings": "Ouvrir les paramètres",
                 "updated_to_RELEASE": "Mis à jour en {release}",
@@ -456,7 +454,8 @@
                 "name": "Nom",
                 "creator": "Créateur",
                 "no_campaigns_match_the_current_filter": "Aucune campagne ne correspond au filtre.",
-                "filter_name": "filtrer par nom"
+                "filter_name": "filtrer par nom",
+                "total": "Total : {count}"
             },
             "Overview": {
                 "server_overview": "Vue d'ensemble du serveur",
@@ -487,7 +486,11 @@
                 "server_started": "Serveur démarré",
                 "never": "Jamais",
                 "enabled": "Activée",
-                "disabled": "Désactivée"
+                "disabled": "Désactivée",
+                "day_title": "{duration} de jeu\n{sessions} séance(s)",
+                "active_users": "{count} actif(s) ces 30 derniers jours",
+                "memberships": "{count} participation(s) de joueurs",
+                "sessions_average": "30 derniers jours ; {sessions} séance(s), {average} en moyenne"
             },
             "Users": {
                 "name": "Nom",
@@ -509,11 +512,13 @@
                 "confirm_reset": "Réinitialiser le mot de passe de {name} ?",
                 "new_password": "Nouveau mot de passe : {password}\nDemandez à l'utilisateur de le changer.\nIl a été copié dans le presse-papiers.",
                 "confirm_remove": "Pour confirmer la suppression de « {name} », recopiez son nom d'utilisateur :",
-                "empty_username": "Le nom d'utilisateur ne peut pas être vide"
+                "empty_username": "Le nom d'utilisateur ne peut pas être vide",
+                "total": "Total : {count}"
             },
             "AssetListCore": {
                 "you_are_browsing_files_that_are": "Vous parcourez des fichiers d'un dossier partagé avec vous",
-                "fetching_data": "Chargement…"
+                "fetching_data": "Chargement…",
+                "results": "{count} résultat(s)"
             },
             "AssetSearchCore": {
                 "include_shared_assets": "Inclure les ressources partagées",
@@ -524,13 +529,16 @@
                 "asset_sharing": "Partage de ressources",
                 "existing_shares": "Partages existants",
                 "you_have_no_known_users_that": "Aucun utilisateur connu ne correspond à ce filtre.",
-                "submit": "Valider"
+                "submit": "Valider",
+                "right_view": "lecture",
+                "right_edit": "modification",
+                "add_a_new_share": "Nouveau partage en {right}",
+                "share_with": "Partager cette ressource avec {user}",
+                "enter_a_valid_username": "Indiquez d'abord un nom d'utilisateur existant"
             },
             "Login": {
                 "return_to_login": "RETOUR À LA CONNEXION",
-                "planarally_logo": "Logo",
-                "show_documentation": "Afficher la documentation",
-                "join_the_discord_server": "Rejoindre le serveur Discord de PlanarAlly !",
+                "planarally_logo": "Blason de Sénéchal",
                 "change_language": "Changer de langue"
             },
             "AssetPicker": {
@@ -547,7 +555,7 @@
             },
             "Dashboard": {
                 "log_out": "DÉCONNEXION",
-                "planarally_logo": "Logo",
+                "planarally_logo": "Blason de Sénéchal",
                 "cross": "Fermer",
                 "nav_games": "CAMPAGNES",
                 "nav_assets": "RESSOURCES",
@@ -568,11 +576,15 @@
             "CreateSwitcher": {
                 "create_a_new_campaign": "Créer une campagne",
                 "back": "RETOUR",
-                "continue": "CONTINUER"
+                "continue": "CONTINUER",
+                "from_scratch": "Partir de zéro",
+                "from_scratch_desc": "Une campagne vide, que vous remplissez comme vous le souhaitez.",
+                "import": "Importer une campagne",
+                "import_desc": "Reprend une campagne venue d'un autre serveur, un modèle public ou une campagne que vous avez exportée."
             },
             "ExportGame": {
                 "exporting_campaign": "Export de la campagne",
-                "this_is_an_experimental_feature_if": "Fonction expérimentale de PlanarAlly : signalez les problèmes rencontrés.",
+                "this_is_an_experimental_feature_if": "Fonction expérimentale : signalez les problèmes rencontrés.",
                 "the_export_is_complete_if_you": "L'export est terminé ! Si le téléchargement ne s'est pas lancé, votre fichier est ici :",
                 "export_status": "Avancement de l'export",
                 "here_you_can_see_the_progress": "Suivez ici l'avancement de l'export. Il est conseillé de laisser cette page ouverte jusqu'à la fin.",
@@ -601,11 +613,12 @@
                 "removing_campaign": "Suppression de la campagne",
                 "name_mismatch": "Le nom ne correspond pas !",
                 "leaving": "Quitter {name} !",
-                "are_you_sure": "Vous êtes sûr ?"
+                "are_you_sure": "Vous êtes sûr ?",
+                "could_not_join": "Impossible de rejoindre la partie. Le MJ l'a peut-être verrouillée."
             },
             "ImportGame": {
                 "import_a_campaign": "Importer une campagne",
-                "this_is_an_experimental_feature_if": "Fonction expérimentale de PlanarAlly : signalez les problèmes rencontrés.",
+                "this_is_an_experimental_feature_if": "Fonction expérimentale : signalez les problèmes rencontrés.",
                 "use_original_name": "Garder le nom d'origine :",
                 "name": "Nom :",
                 "upload": "Envoyer",
@@ -640,56 +653,77 @@
                 "fetching_data": "Chargement…",
                 "cancel": "Annuler",
                 "pick": "Choisir",
-                "to_drop_assets_on_the_map": "Pour poser une ressource sur la carte, faites-la glisser hors de cette fenêtre !"
+                "to_drop_assets_on_the_map": "Pour poser une ressource sur la carte, faites-la glisser hors de cette fenêtre !",
+                "no_results": "Aucun résultat pour « {search} ». Tapez au moins 3 caractères."
             },
             "Chat": {
                 "enlarged_chat_image": "Image du chat agrandie",
                 "collapse_chat": "Replier la discussion"
             },
             "Floors": {
-                "floor_selection": "Choix du niveau"
+                "floor_selection": "Choix du niveau",
+                "name_in_use": "Ce nom est déjà utilisé."
             },
             "Initiative": {
                 "yes": "Oui",
                 "no": "Non"
             },
             "LocationBar": {
-                "show_archived_locations": "Afficher les lieux archivés"
+                "show_archived_locations": "Afficher les lieux archivés",
+                "select_location_to_restore": "Choisissez le lieu à restaurer"
             },
             "NoteCreate": {
-                "back_to_list": "Retour à la liste"
+                "back_to_list": "Retour à la liste",
+                "new_note": "Nouvelle note"
             },
             "NoteEdit": {
                 "campaign": "Campagne",
                 "location": "Lieu",
                 "action_s": "Action(s)",
                 "failed_to_load_note_from_server": "Impossible de charger la note depuis le serveur",
-                "delete_note": "Supprimer la note"
+                "delete_note": "Supprimer la note",
+                "ask_delete": "Voulez-vous vraiment supprimer cette note ?",
+                "select_player": "Choisissez un joueur"
             },
             "NoteFilter": {
                 "no_options_found": "Aucune option",
-                "search_options": "Rechercher…"
+                "search_options": "Rechercher…",
+                "selected": "{count} choisis",
+                "no_filter": "tout",
+                "active_campaign": "campagne actuelle",
+                "no_campaign": "sans campagne",
+                "active_location": "lieu actuel",
+                "no_location": "sans lieu",
+                "has_shape": "avec une forme",
+                "no_shape": "sans forme",
+                "has_tag": "avec une étiquette",
+                "no_tag": "sans étiquette"
             },
             "NoteList": {
                 "campaign": "campagne",
                 "location": "lieu",
                 "shape": "forme",
-                "tag": "étiquette"
+                "tag": "étiquette",
+                "page_of": "page {page} sur {total}"
             },
             "NoteTagAdd": {
                 "no_options_found": "Aucune option",
                 "search_options": "Rechercher…",
-                "enter_the_name_of_the_tag": "Nom de l'étiquette à ajouter."
+                "enter_the_name_of_the_tag": "Nom de l'étiquette à ajouter.",
+                "new_tag": "Nouvelle étiquette"
             },
             "AdminSettings": {
-                "kicking_player": "Exclusion d'un joueur"
+                "kicking_player": "Exclusion d'un joueur",
+                "role_player": "Joueur",
+                "role_dm": "MJ",
+                "ask_kick": "Voulez-vous vraiment expulser ce joueur ?"
             },
             "PatternSettings": {
                 "pattern_image_preview": "Aperçu du motif",
                 "set_a_pattern": "Choisir un motif"
             },
             "ModSettings": {
-                "mods_are_in_an_experimental_phase": "Les mods sont expérimentaux dans PlanarAlly : à utiliser à vos risques.",
+                "mods_are_in_an_experimental_phase": "Les mods sont expérimentaux : à utiliser à vos risques.",
                 "mod_api_version": "Version de l'API des mods",
                 "add_new_mod": "Ajouter un mod",
                 "mod_file_pam": "Fichier du mod (.pam) :",
@@ -705,7 +739,10 @@
                 "no_mods_added_yet": "Aucun mod ajouté.",
                 "reload_dev_mods_from_disk": "Recharger les mods de développement depuis le disque",
                 "sync_enabled_dev_mods_with_other": "Activer les mêmes mods de développement chez les autres clients connectés",
-                "mod_added_successfully": "Mod ajouté."
+                "mod_added_successfully": "Mod ajouté.",
+                "load_anyway_title": "Charger {name} quand même ?",
+                "load_anyway_text": "Il lui manque des éléments : il risque de ne pas marcher ou de gêner le reste du jeu. {problems}.",
+                "no_file": "Aucun fichier choisi"
             },
             "DataSettingsLeaf": {
                 "name": "Nom :",
@@ -721,14 +758,18 @@
             "GroupSettings": {
                 "center_on_this_member": "Centrer sur ce membre",
                 "changing_creation_order": "Changement de l'ordre de création",
-                "removing_group": "Suppression du groupe"
+                "removing_group": "Suppression du groupe",
+                "ask_order": "Voulez-vous vraiment changer l'ordre de création ? Tous les badges du groupe changeront.",
+                "ask_remove": "Voulez-vous vraiment supprimer ce groupe ? Des formes d'autres lieux en font peut-être partie."
             },
             "VariantSettings": {
                 "empty_no_custom_name": "vide : pas de nom personnalisé",
                 "load_variant_data_into_the_shape": "Appliquer cette variante à la forme",
                 "update_variant_with_current_shape_art": "Mettre à jour la variante avec l'image, le nom et la taille actuels de la forme",
                 "remove_variant": "Supprimer la variante",
-                "update_variant": "Mettre à jour la variante"
+                "update_variant": "Mettre à jour la variante",
+                "ask_remove": "Voulez-vous vraiment supprimer cette variante ?",
+                "ask_update": "Remplacer cette variante par l'image, le nom et la taille actuels de la forme ?"
             },
             "LogicRequestHandlerToast": {
                 "view_area": "voir la zone",
@@ -749,7 +790,8 @@
             "MapTool": {
                 "scale_full_image_instead": "Redimensionner toute l'image",
                 "set_target_pixels": "Indiquer les pixels voulus",
-                "un_lock_aspect_ratio": "(Dé)verrouiller les proportions"
+                "un_lock_aspect_ratio": "(Dé)verrouiller les proportions",
+                "positive_number": "La valeur doit être un nombre positif"
             },
             "NoteTool": {
                 "shape_already_attached": "Forme déjà liée."
@@ -759,7 +801,8 @@
             },
             "TrackerInput": {
                 "absolute_mode": "Mode absolu",
-                "relative_mode": "Mode relatif"
+                "relative_mode": "Mode relatif",
+                "bad_expression": "Ce calcul n'est pas valable."
             },
             "drag": {
                 "no_permission": "Vous n'avez pas le droit de faire cela."
@@ -768,6 +811,52 @@
                 "no_permission": "Vous n'avez pas le droit d'utiliser cette zone de téléportation.",
                 "request_sent": "Demande d'utilisation de la zone de téléportation envoyée",
                 "failed": "L'utilisation de cette zone de téléportation a échoué"
+            },
+            "AssetContext": {
+                "share": "Partager"
+            },
+            "assets": {
+                "file_too_large": "Le fichier {name} est trop gros (maximum : {max} octets). Demandez à l'administrateur du serveur si vous devez envoyer des fichiers plus gros.",
+                "total_too_large": "Ces fichiers prennent trop de place : il vous reste {remaining} octets et vous en envoyez {total}. Demandez à l'administrateur du serveur si vous avez besoin de plus de place."
+            },
+            "teleport": {
+                "teleport_zone": "Zone de téléportation"
+            },
+            "notes": {
+                "access_granted": "Une note a été partagée avec vous : {title}",
+                "open": "Ouvrir"
+            },
+            "auras": {
+                "new_aura": "Nouvelle aura"
+            },
+            "trackers": {
+                "new_tracker": "Nouveau compteur"
+            },
+            "draw": {
+                "what_text": "Quel texte faut-il écrire ?",
+                "new_text": "Nouveau texte"
+            },
+            "light": {
+                "flood_light": "projecteur",
+                "light_source": "source de lumière",
+                "light": "lumière"
+            },
+            "LogicPermissions": {
+                "select_player": "Choisissez un joueur"
+            },
+            "LogicSettings": {
+                "select_location": "Choisissez le lieu de destination",
+                "select_target": "Choisissez le point d'arrivée"
+            },
+            "requirements": {
+                "bad_api_range": "Version de l'API des mods illisible : {range}",
+                "needs_api": "Demande l'API des mods {range}, ce serveur fournit la {version}",
+                "bad_range": "Version illisible pour {tag} : {range}",
+                "not_loaded": "Demande {tag} {range}, qui n'est pas chargé",
+                "found": "Demande {tag} {range}, version présente : {version}"
+            },
+            "UI": {
+                "based_on_planarally": "basé sur PlanarAlly"
             }
         }
     },

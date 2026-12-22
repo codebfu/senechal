@@ -299,7 +299,13 @@ class LightTool extends Tool implements ITool {
             },
             { fillColour: "white", strokeColour: ["#000"] },
         );
-        propertiesSystem.setName(shape.id, floodLight ? "flood light" : "light source", NO_SYNC);
+        propertiesSystem.setName(
+            shape.id,
+            floodLight
+                ? i18n.global.t("senechal.core.light.flood_light")
+                : i18n.global.t("senechal.core.light.light_source"),
+            NO_SYNC,
+        );
 
         shape.options.lightShape = true;
         shape.options.skipDraw = true;
@@ -310,7 +316,9 @@ class LightTool extends Tool implements ITool {
             active: true,
             visionSource: true,
             visible: true,
-            name: floodLight ? "flood light" : "light",
+            name: floodLight
+                ? i18n.global.t("senechal.core.light.flood_light")
+                : i18n.global.t("senechal.core.light.light"),
             value: settings.brightRadius,
             dim: settings.dimRadius,
             colour: settings.colour,

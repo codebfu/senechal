@@ -28,7 +28,7 @@ class Character(BaseDbModel):
             raise Exception("Character with illegal Asset link detected")  # noqa: TRY002
         return ApiCharacter(
             id=self.id,
-            name=shape.name or "Unknown Shape",
+            name=shape.name or "Forme inconnue",
             shapeId=shape.uuid,
             assetHash=file_hash,
             assetId=asset_rect.asset_id,

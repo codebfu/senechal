@@ -1,5 +1,6 @@
 import type { LocalId } from "../../../core/id";
 import { uuidv4 } from "../../../core/utils";
+import { i18n } from "../../../i18n";
 
 import type { Tracker, TrackerId, UiTracker } from "./models";
 
@@ -8,7 +9,7 @@ export function createEmptyUiTracker(shape: LocalId): UiTracker {
         shape,
         temporary: true,
         ...createEmptyTracker(),
-        name: "New tracker",
+        name: i18n.global.t("senechal.core.trackers.new_tracker"),
     };
 }
 

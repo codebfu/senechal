@@ -336,7 +336,7 @@ async def add_new_location(sid: str, location: str):
         return
 
     new_location = Location.create(room=pr.room, name=location, index=pr.room.locations.count())
-    create_floor(new_location, "ground")
+    create_floor(new_location, "Rez-de-chaussée")
 
     for psid in game_state.get_sids(player=pr.player, active_location=pr.active_location):
         await sio.leave_room(psid, pr.active_location.get_path(), namespace=GAME_NS)
@@ -535,7 +535,7 @@ async def get_location_spawn_info(sid: str, location_id: int):
                             position=shape.center,
                             floor=shape.layer.floor.name,
                             uuid=shape.uuid,
-                            name=shape.name or "Unknown Shape",
+                            name=shape.name or "Forme inconnue",
                         )
                     )
     except:

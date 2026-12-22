@@ -1,5 +1,6 @@
 import type { LocalId } from "../../../core/id";
 import { uuidv4 } from "../../../core/utils";
+import { i18n } from "../../../i18n";
 
 import type { Aura, AuraId, UiAura } from "./models";
 
@@ -12,7 +13,7 @@ export function createEmptyUiAura(shape: LocalId): UiAura {
         shape,
         temporary: true,
         ...createEmptyAura(),
-        name: "New aura",
+        name: i18n.global.t("senechal.core.auras.new_aura"),
     };
 }
 

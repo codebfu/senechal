@@ -52,7 +52,7 @@ async function activate(section: Section): Promise<void> {
     await router.push({ name: section.routerName ?? section.routerPath });
 }
 
-const image = "background-borderless.png";
+const image = "senechal/fond.svg";
 const backgroundImage = `url(${getStaticImg(image)})`;
 
 async function logout(): Promise<void> {
@@ -67,7 +67,7 @@ async function logout(): Promise<void> {
             <section id="sidebar">
                 <img
                     id="icon"
-                    :src="getStaticImg('pa_game_icon.png')"
+                    :src="getStaticImg('senechal/blason.svg')"
                     :alt="t('senechal.core.Dashboard.planarally_logo')"
                 />
                 <nav>

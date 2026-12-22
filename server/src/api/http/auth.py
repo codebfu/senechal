@@ -79,20 +79,18 @@ async def register(request):
     password = data["password"]
     email = data.get("email", None)
     if User.by_name(username):
-        return web.HTTPConflict(reason="Username already taken")
+        return web.HTTPConflict(text="409: Ce nom d'utilisateur est déjà pris")
     elif not username:
-        return web.HTTPBadRequest(reason="Please provide a username")
+        return web.HTTPBadRequest(text="400: Indiquez un nom d'utilisateur")
     elif not password:
-        return web.HTTPBadRequest(reason="Please provide a password")
+        return web.HTTPBadRequest(text="400: Indiquez un mot de passe")
     else:
         try:
             with db.atomic():
                 user = User.create_new(username, password, email)
                 stats.events.user_created(user.id)
         except:
-            return web.HTTPServerError(
-                reason="An unexpected error occured on the server during account creation.  Operation reverted."
-            )
+            return web.HTTPServerError(text="500: Le compte n'a pas pu être créé à cause d'une erreur du serveur")
         response = web.HTTPOk()
         user.update_last_login()
         await remember(request, response, username)
@@ -122,12 +120,12 @@ async def forgot_password(request):
 
     # Send the email
     if not send_mail(
-        "Password reset request",
-        f"A password reset for the PlanarAlly account associated with this email address was requested. Visit {reset_url} to reset your password. If you did not do this, please ignore this email.",
-        f"A password reset for the PlanarAlly account associated with this email address was requested. Visit <a href='{reset_url}'>{reset_url}</a> to reset your password.<br><br>If you did not do this, please ignore this email.",
+        "Sénéchal : nouveau mot de passe",
+        f"Un nouveau mot de passe a été demandé pour le compte Sénéchal lié à cette adresse. Pour le choisir, ouvrez {reset_url} . Si vous n'avez rien demandé, ignorez cet e-mail.",
+        f"Un nouveau mot de passe a été demandé pour le compte Sénéchal lié à cette adresse. Pour le choisir, ouvrez <a href='{reset_url}'>{reset_url}</a>.<br><br>Si vous n'avez rien demandé, ignorez cet e-mail.",
         [email],
     ):
-        return web.HTTPInternalServerError(reason="Failed to send email - check with your administrator")
+        return web.HTTPInternalServerError(text="500: L'e-mail n'a pas pu être envoyé, prévenez l'administrateur")
 
     return web.HTTPOk()
 

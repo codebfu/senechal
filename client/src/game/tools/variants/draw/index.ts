@@ -439,7 +439,10 @@ class DrawTool extends Tool implements ITool {
                 }
                 case DrawShape.Text: {
                     event?.preventDefault();
-                    const text = await this.promptFunction!("What should the text say?", "New text");
+                    const text = await this.promptFunction!(
+                        i18n.global.t("senechal.core.draw.what_text"),
+                        i18n.global.t("senechal.core.draw.new_text"),
+                    );
                     if (text === undefined) {
                         this.active.value = false;
                         return;
