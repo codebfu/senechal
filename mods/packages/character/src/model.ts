@@ -72,6 +72,8 @@ export interface CharacterBuild {
 
 export interface PlayState extends CharacterState {
     conditions: Condition[];
+    /** Remaining rounds of timed conditions, decremented at the end of the character's turn. */
+    conditionRounds?: Partial<Record<Condition, number>>;
     activeEffects: Effect[];
     heroicInspiration: boolean;
     notes: string;
