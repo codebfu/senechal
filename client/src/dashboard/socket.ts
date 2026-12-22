@@ -2,6 +2,7 @@ import { useToast } from "vue-toastification";
 
 import { baseAdjust } from "../core/http";
 import { socketManager } from "../core/socket";
+import { i18n } from "../i18n"; // Sénéchal (C12)
 
 import { dashboardState } from "./state";
 
@@ -21,7 +22,7 @@ socket.on("Campaign.Import.Chunk", (chunk: number) => dashboardState.chunksProce
 
 socket.on("Campaign.Import.Done", (data: { success: true } | { success: false; reason: string }) => {
     if (data.success) {
-        toast.info("A campaign import just finished!");
+        toast.info(i18n.global.t("senechal.core.socket.a_campaign_import_just_finished"));
     } else {
         toast.error(`Something went wrong with the campaign import :( (${data.reason})`, {
             timeout: false,

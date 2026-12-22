@@ -47,7 +47,10 @@ async function addVariant(): Promise<void> {
 
 async function removeVariant(variantId: number): Promise<void> {
     if (!shape.value) return;
-    const answer = await modals.confirm("Remove variant", "Are you sure you want to remove this variant?");
+    const answer = await modals.confirm(
+        t("senechal.core.VariantSettings.remove_variant"),
+        "Are you sure you want to remove this variant?",
+    );
     if (answer !== true) return;
     variantsSystem.remove(shape.value.id, variantId, true);
 }
@@ -55,7 +58,7 @@ async function removeVariant(variantId: number): Promise<void> {
 async function storeVariant(variantId: number): Promise<void> {
     if (!shape.value) return;
     const answer = await modals.confirm(
-        "Update variant",
+        t("senechal.core.VariantSettings.update_variant"),
         "Update this variant with the current shape art, name and size?",
     );
     if (answer !== true) return;
@@ -96,14 +99,14 @@ async function storeAsVariant(): Promise<void> {
                     type="text"
                     class="variant-name"
                     :value="variant.name ?? ''"
-                    placeholder="empty - no custom name"
+                    :placeholder="t('senechal.core.VariantSettings.empty_no_custom_name')"
                     @change="updateVariantName(variant.id, ($event.target as HTMLInputElement).value)"
                 />
                 <div class="variant-actions">
                     <button
                         class="primary"
                         @click.stop="loadVariant(variant.id)"
-                        title="Load variant data into the shape"
+                        :title="t('senechal.core.VariantSettings.load_variant_data_into_the_shape')"
                     >
                         <font-awesome-icon icon="upload" />
                     </button>
@@ -111,11 +114,15 @@ async function storeAsVariant(): Promise<void> {
                     <button
                         class="secondary"
                         @click.stop="storeVariant(variant.id)"
-                        title="Update variant with current shape art, name and size"
+                        :title="t('senechal.core.VariantSettings.update_variant_with_current_shape_art')"
                     >
                         <font-awesome-icon icon="download" />
                     </button>
-                    <button class="secondary" @click.stop="removeVariant(variant.id)" title="Remove variant">
+                    <button
+                        class="secondary"
+                        @click.stop="removeVariant(variant.id)"
+                        :title="t('senechal.core.VariantSettings.remove_variant')"
+                    >
                         <font-awesome-icon icon="trash-alt" />
                     </button>
                 </div>

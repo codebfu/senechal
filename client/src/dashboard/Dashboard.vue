@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { computed, type ComputedRef } from "vue";
+import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 
 import { getStaticImg } from "../core/http";
 
 import { dashboardState } from "./state";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 const route = useRoute();
 const router = useRouter();
@@ -61,7 +65,11 @@ async function logout(): Promise<void> {
         <div id="background" :style="{ backgroundImage }"></div>
         <main>
             <section id="sidebar">
-                <img id="icon" :src="getStaticImg('pa_game_icon.png')" alt="PlanarAlly logo" />
+                <img
+                    id="icon"
+                    :src="getStaticImg('pa_game_icon.png')"
+                    :alt="t('senechal.core.Dashboard.planarally_logo')"
+                />
                 <nav>
                     <template v-for="section of visibleSections" :key="section.nav">
                         <div
@@ -77,8 +85,8 @@ async function logout(): Promise<void> {
                     </template>
                     <div style="flex-grow: 1; height: 10.4rem"></div>
                     <button @click="logout">
-                        <img :src="getStaticImg('cross.svg')" alt="Cross" />
-                        LOG OUT
+                        <img :src="getStaticImg('cross.svg')" :alt="t('senechal.core.Dashboard.cross')" />
+                        {{ t("senechal.core.Dashboard.log_out") }}
                     </button>
                 </nav>
             </section>

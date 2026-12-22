@@ -1,8 +1,12 @@
 <script setup lang="ts" generic="T extends PropertyKey">
 import { computed, ref } from "vue";
+import { useI18n } from "vue-i18n";
 
 import { getImageSrcFromHash } from "../../../assets/utils";
 import { NO_FILTER } from "../../systems/notes/types";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 const props = defineProps<{
     label: string;
@@ -116,7 +120,12 @@ function onFocusOut(event: FocusEvent): void {
                 </div>
                 <template v-if="options.search !== undefined && options.search.length > 0">
                     <div class="note-filter-search">
-                        <input ref="searchInput" v-model="searchQuery" type="text" placeholder="Search options..." />
+                        <input
+                            ref="searchInput"
+                            v-model="searchQuery"
+                            type="text"
+                            :placeholder="t('senechal.core.NoteFilter.search_options')"
+                        />
                     </div>
                     <div class="note-filter-options">
                         <div
@@ -136,7 +145,9 @@ function onFocusOut(event: FocusEvent): void {
                             />
                             {{ option.label }}
                         </div>
-                        <div v-if="filteredOptions.length === 0" class="note-filter-no-results">No options found</div>
+                        <div v-if="filteredOptions.length === 0" class="note-filter-no-results">
+                            {{ t("senechal.core.NoteFilter.no_options_found") }}
+                        </div>
                     </div>
                 </template>
             </div>

@@ -167,7 +167,7 @@ const activeLocation = toRef(locationSettingsState.reactive, "activeLocation");
             </div>
             <div
                 id="archive-locations"
-                title="Show archived locations"
+                :title="t('senechal.core.LocationBar.show_archived_locations')"
                 :class="{ noArchived: !hasArchivedLocations }"
                 @click="showArchivedLocations"
             >

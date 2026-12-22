@@ -97,10 +97,18 @@ function setMode(mode: boolean): void {
             <div id="error">{{ error }}</div>
             <div id="answer-row">
                 <div id="toggle">
-                    <div :class="{ active: !relativeMode }" title="Absolute mode" @click="setMode(false)">
+                    <div
+                        :class="{ active: !relativeMode }"
+                        :title="t('senechal.core.TrackerInput.absolute_mode')"
+                        @click="setMode(false)"
+                    >
                         <font-awesome-icon icon="equals" />
                     </div>
-                    <div :class="{ active: relativeMode }" title="Relative mode" @click="setMode(true)">
+                    <div
+                        :class="{ active: relativeMode }"
+                        :title="t('senechal.core.TrackerInput.relative_mode')"
+                        @click="setMode(true)"
+                    >
                         <font-awesome-icon icon="plus-minus" />
                     </div>
                 </div>

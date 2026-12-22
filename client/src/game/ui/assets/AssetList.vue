@@ -141,7 +141,7 @@ function pickAsset(): void {
 
 <template>
     <header>
-        <div>ASSETS</div>
+        <div>{{ t("senechal.core.AssetList.assets") }}</div>
         <AssetListCoreActions />
     </header>
     <AssetSearchCore ref="searchCore" />
@@ -152,7 +152,7 @@ function pickAsset(): void {
         >
             <template v-if="searchCore?.search.loading.value">
                 <div class="loader"></div>
-                <div>Fetching data...</div>
+                <div>{{ t("senechal.core.AssetList.fetching_data") }}</div>
             </template>
             <template v-else>
                 <div>
@@ -182,8 +182,8 @@ function pickAsset(): void {
             />
 
             <div v-if="assetGameState.reactive.picker !== null" id="asset-picker" class="asset-footer">
-                <button @click="closeAssetManager">Cancel</button>
-                <button :disabled="!canPick" @click="pickAsset">Pick</button>
+                <button @click="closeAssetManager">{{ t("senechal.core.AssetList.cancel") }}</button>
+                <button :disabled="!canPick" @click="pickAsset">{{ t("senechal.core.AssetList.pick") }}</button>
             </div>
 
             <div class="asset-footer">
@@ -192,7 +192,7 @@ function pickAsset(): void {
 
             <div id="drag-info-helper" ref="assetsDialogFooter" class="asset-footer">
                 <font-awesome-icon icon="map-location-dot" />
-                To drop assets on the map, drag them outside of this modal!
+                {{ t("senechal.core.AssetList.to_drop_assets_on_the_map") }}
             </div>
         </template>
     </div>

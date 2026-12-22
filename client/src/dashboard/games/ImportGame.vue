@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { useToast } from "vue-toastification";
 
 import { http } from "../../core/http";
@@ -8,6 +9,9 @@ import { dashboardState } from "../state";
 
 import type { RoomInfo } from "./types";
 import { open } from "./utils";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 const toast = useToast();
 
@@ -69,7 +73,7 @@ async function uploadSave(): Promise<void> {
     }
     const responses = await Promise.all(chunks);
     if (responses.some((r) => !r.ok)) {
-        toast.error("Something went wrong while uploading the campaign to the server :(", {
+        toast.error(t("senechal.core.ImportGame.something_went_wrong_while_uploading_the"), {
             timeout: false,
         });
     }
@@ -78,30 +82,31 @@ async function uploadSave(): Promise<void> {
 
 <template>
     <div id="content">
-        <div class="title">Import a campaign</div>
-        <div>This is an experimental feature! If you discover any problems let me know :)</div>
+        <div class="title">{{ t("senechal.core.ImportGame.import_a_campaign") }}</div>
+        <div>{{ t("senechal.core.ImportGame.this_is_an_experimental_feature_if") }}</div>
         <div class="entry">
-            <label for="takeOverName">Use original name:</label>
+            <label for="takeOverName">{{ t("senechal.core.ImportGame.use_original_name") }}</label>
             <input id="takeOverName" v-model="takeOverName" type="checkbox" />
         </div>
         <div class="entry">
-            <label for="name">Name:</label>
+            <label for="name">{{ t("senechal.core.ImportGame.name") }}</label>
             <input id="name" v-model="name" type="text" :disabled="takeOverName" />
         </div>
         <template v-if="dashboardState.chunkLength === 0">
-            <button @click="prepareUpload">Upload</button>
+            <button @click="prepareUpload">{{ t("senechal.core.ImportGame.upload") }}</button>
             <input id="files" type="file" hidden accept=".pac" @change="uploadSave" />
         </template>
         <template v-else>
             <div>
-                <label for="chunks" style="margin-right: 20px">Upload progress:</label>
+                <label for="chunks" style="margin-right: 20px">{{
+                    t("senechal.core.ImportGame.upload_progress")
+                }}</label>
                 <progress id="chunks" max="100" :value="chunkProgress">{{ chunkProgress }}%</progress>
             </div>
             <template v-if="chunkProgress === 100">
-                <div>Campaign successfully uploaded. Processing data.</div>
+                <div>{{ t("senechal.core.ImportGame.campaign_successfully_uploaded_processing_data") }}</div>
                 <div style="margin-top: 10px">
-                    The server is now processing the file. Below you can see the progress of the import process. The
-                    import will continue regardless of whether you have this page open.
+                    {{ t("senechal.core.ImportGame.the_server_is_now_processing_the") }}
                 </div>
             </template>
             <pre style="max-height: 30vh; overflow: auto">
@@ -109,15 +114,15 @@ async function uploadSave(): Promise<void> {
                 <div v-for="message of messages" :key="message">{{ message }}</div>
             </pre>
         </template>
-        <!-- <div class="entry subtitle">2. Transfer directly from another server</div> -->
+        <!-- <div class="entry subtitle">{{ t("senechal.core.ImportGame.2_transfer_directly_from_another_server") }}</div> -->
         <div class="action">
             <button class="go" @click="$router.push({ name: 'create-game' })">
                 <font-awesome-icon icon="chevron-left" />
-                <span>BACK</span>
+                <span>{{ t("senechal.core.ImportGame.back") }}</span>
             </button>
             <button v-if="done.success" class="go" @click="open(done as RoomInfo)">
                 <font-awesome-icon icon="play" />
-                <span>OPEN</span>
+                <span>{{ t("senechal.core.ImportGame.open") }}</span>
             </button>
         </div>
     </div>

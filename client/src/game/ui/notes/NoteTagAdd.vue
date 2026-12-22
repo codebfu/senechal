@@ -50,7 +50,7 @@ async function selectTag(option: string): Promise<void> {
 async function addNewTag(): Promise<void> {
     const noteId = noteState.raw.currentNote;
     if (!noteId) return;
-    const answer = await modals.prompt("Enter the name of the tag to add.", "New tag");
+    const answer = await modals.prompt(t("senechal.core.NoteTagAdd.enter_the_name_of_the_tag"), "New tag");
     if (answer !== undefined && answer.length > 0) await noteSystem.addTag(noteId, answer, true);
 }
 
@@ -79,7 +79,12 @@ function onFocusOut(event: FocusEvent): void {
                     </div>
                 </div>
                 <div class="note-filter-search">
-                    <input ref="searchInput" v-model="searchQuery" type="text" placeholder="Search options..." />
+                    <input
+                        ref="searchInput"
+                        v-model="searchQuery"
+                        type="text"
+                        :placeholder="t('senechal.core.NoteTagAdd.search_options')"
+                    />
                 </div>
                 <div class="note-filter-options">
                     <div
@@ -90,7 +95,9 @@ function onFocusOut(event: FocusEvent): void {
                     >
                         {{ option }}
                     </div>
-                    <div v-if="filteredOptions.length === 0" class="note-filter-no-results">No options found</div>
+                    <div v-if="filteredOptions.length === 0" class="note-filter-no-results">
+                        {{ t("senechal.core.NoteTagAdd.no_options_found") }}
+                    </div>
                 </div>
             </div>
         </div>

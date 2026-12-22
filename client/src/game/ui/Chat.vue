@@ -117,7 +117,7 @@ function handleMessage(event: KeyboardEvent): void {
 
 <template>
     <dialog v-show="enlargedUrl" ref="dialog" @click="closeDialog">
-        <img v-if="enlargedUrl" :src="enlargedUrl" alt="Enlarged chat image" />
+        <img v-if="enlargedUrl" :src="enlargedUrl" :alt="t('senechal.core.Chat.enlarged_chat_image')" />
     </dialog>
     <div id="chat" :class="{ collapsed: !expanded }">
         <div id="chat-title" @click="toggleChat">
@@ -127,7 +127,12 @@ function handleMessage(event: KeyboardEvent): void {
                     ({{ chatState.raw.messages.length - messagesSeenCount }})
                 </span>
             </div>
-            <font-awesome-icon v-show="expanded" icon="chevron-down" title="Collapse chat" @click.stop="toggleChat" />
+            <font-awesome-icon
+                v-show="expanded"
+                icon="chevron-down"
+                :title="t('senechal.core.Chat.collapse_chat')"
+                @click.stop="toggleChat"
+            />
         </div>
         <div v-show="expanded" id="chat-container" ref="chatContainer" @click="compendiumSystem.ruleClick">
             <template

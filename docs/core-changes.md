@@ -36,7 +36,7 @@ Il sert à garder les fusions avec PlanarAlly prévisibles : chaque modification
 | `mod-api/package.json`, `mod-api/package-lock.json` | `@types/node` 26, Vite 8.4.5 | Idem |
 | `server/pyproject.toml`, `server/uv.lock` | python-socketio 5.20.0, python-engineio 4.15.3, ruff 0.17.8 ; dépendances indirectes mises à jour ; pytest 9.2.0 (dev) et section `[tool.pytest.ini_options]` pour les tests Sénéchal (`server/tests/`) | Reprendre les versions les plus récentes, garder pytest et sa section, puis `uv lock --upgrade` |
 
-## Modifications du cœur (C1 à C11)
+## Modifications du cœur (C1 à C12)
 
 Les modifications du cœur prévues dans `docs/PLAN.md` (section 3.4). Le code Sénéchal est rangé à part autant que possible :
 `server/src/senechal/`, `server/src/api/socket/senechal/`, `client/src/senechal/` ; les fichiers d'origine n'appellent que ce code.
@@ -200,6 +200,19 @@ Code : `server/src/senechal/characters.py`, `server/src/api/socket/senechal/char
 | `client/src/game/ui/menu/Characters.vue` | Un joueur peut glisser son personnage non posé ; « Supprimer » est réservé au MJ | Garder `canDrag` et le `return` avant la suppression |
 | `server/src/api/socket/character.py` | `Character.Remove` réservé au MJ (la fiche serait perdue) | Garder notre condition |
 | `server/src/api/socket/shape/__init__.py` | `Shapes.Location.Move` accepte un joueur qui pose son personnage sur sa carte | Garder nos deux conditions |
+
+### Lot 6 — textes de PlanarAlly en français (C12)
+
+Deux sortes de textes restaient en anglais. Les 242 clés que le `fr.json` de PlanarAlly ne traduit pas sont traduites
+dans `client/src/senechal/locales/fr.json` (fusionné par-dessus au démarrage) : `client/src/locales/fr.json` reste
+celui de PlanarAlly. Les textes écrits en dur dans les composants (tableau de bord, administration, mods, notes, outils…)
+passent par `t("senechal.core.<composant>.<texte>")`, avec leur traduction dans le même fichier Sénéchal ; en l'absence
+de traduction anglaise, vue-i18n se replie sur le français. Les toasts sont montés hors de l'application : ils utilisent
+`i18n.global.t`. Les messages d'erreur internes (vision, transformations, opérations) restent en anglais.
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| Sous `client/src/` : `admin/AdminNav.vue`, `admin/Campaigns.vue`, `admin/Overview.vue`, `admin/Users.vue`, `assets/ui/AssetListCore.vue`, `assets/ui/AssetSearchCore.vue`, `assets/ui/AssetShare.vue`, `auth/Login.vue`, `core/components/modals/AssetPicker.vue`, `core/components/modals/SelectionBox.vue`, `dashboard/Assets.vue`, `dashboard/Dashboard.vue`, `dashboard/Settings.vue`, `dashboard/games/CreateGame.vue`, `dashboard/games/CreateSwitcher.vue`, `dashboard/games/ExportGame.vue`, `dashboard/games/GameList.vue`, `dashboard/games/ImportGame.vue`, `dashboard/socket.ts`, `game/api/events/logic.ts`, `game/api/events/mods.ts`, `game/tools/variants/select/index.ts`, `game/ui/Chat.vue`, `game/ui/Floors.vue`, `game/ui/TrackerInput.vue`, `game/ui/assets/AssetList.vue`, `game/ui/initiative/Initiative.vue`, `game/ui/menu/LocationBar.vue`, `game/ui/notes/NoteCreate.vue`, `game/ui/notes/NoteEdit.vue`, `game/ui/notes/NoteFilter.vue`, `game/ui/notes/NoteList.vue`, `game/ui/notes/NoteTagAdd.vue`, `game/ui/settings/ModSettings.vue`, `game/ui/settings/dm/AdminSettings.vue`, `game/ui/settings/floor/PatternSettings.vue`, `game/ui/settings/shape/DataSettingsLeaf.vue`, `game/ui/settings/shape/ExtraSettings.vue`, `game/ui/settings/shape/GroupSettings.vue`, `game/ui/settings/shape/VariantSettings.vue`, `game/ui/toasts/LogicRequestHandlerToast.vue`, `game/ui/tools/DrawTool.vue`, `game/ui/tools/MapTool.vue`, `game/ui/tools/NoteTool.vue`, `game/ui/tools/SpellTool.vue`, `game/ui/tools/dice/DiceMacros.vue` | Textes remplacés par `t("senechal.core.…")` (et `useI18n` ajouté si besoin) | Garder la version de PlanarAlly, puis remettre nos `t(…)` ; si PlanarAlly a traduit le texte entre-temps, préférer sa clé |
 
 ## Plusieurs administrateurs
 

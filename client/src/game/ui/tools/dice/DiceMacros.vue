@@ -49,7 +49,7 @@ function openSettings(): void {
 <template>
     <div id="dice-macros" class="container">
         <h1>
-            Dice Macros
+            {{ t("senechal.core.DiceMacros.dice_macros") }}
             <font-awesome-icon icon="cog" @click="openSettings" />
         </h1>
         <input

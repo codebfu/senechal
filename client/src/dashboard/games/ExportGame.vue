@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { useI18n } from "vue-i18n";
 
 import { baseAdjust } from "../../core/http";
 import { socket } from "../socket";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 const messages = ref<string[]>([]);
 const downloadUrl = ref<string | null>(null);
@@ -16,23 +20,22 @@ socket.on("Campaign.Export.Done", (filename: string) => {
 
 <template>
     <div id="content">
-        <div class="title">Exporting campaign</div>
-        <div>This is an experimental feature! If you discover any problems let me know :)</div>
+        <div class="title">{{ t("senechal.core.ExportGame.exporting_campaign") }}</div>
+        <div>{{ t("senechal.core.ExportGame.this_is_an_experimental_feature_if") }}</div>
         <div v-if="downloadUrl" class="complete">
-            The export is complete! If you did not get a download prompt, you can find your file here:
+            {{ t("senechal.core.ExportGame.the_export_is_complete_if_you") }}
             <a :href="downloadUrl">{{ downloadUrl }}</a>
         </div>
-        <div class="entry subtitle">Export Status</div>
+        <div class="entry subtitle">{{ t("senechal.core.ExportGame.export_status") }}</div>
         <div>
-            Here you can see the progress of your export. Currently it's recommended to leave this page open until the
-            export is complete.
+            {{ t("senechal.core.ExportGame.here_you_can_see_the_progress") }}
         </div>
         <pre style="max-height: 30vh; overflow: auto">>
             <div v-for="message of messages" :key="message">{{ message }}</div>
         </pre>
         <button class="go" @click="$router.push({ name: 'create-game' })">
             <font-awesome-icon icon="chevron-left" />
-            <span>BACK</span>
+            <span>{{ t("senechal.core.ExportGame.back") }}</span>
         </button>
     </div>
 </template>

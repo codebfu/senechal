@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 const router = useRouter();
 
@@ -28,7 +32,7 @@ async function create(): Promise<void> {
 
 <template>
     <div id="content">
-        <div class="title">Create a new campaign</div>
+        <div class="title">{{ t("senechal.core.CreateSwitcher.create_a_new_campaign") }}</div>
         <div id="switch">
             <div
                 v-for="[i, mode] of modes.entries()"
@@ -45,10 +49,10 @@ async function create(): Promise<void> {
         <div class="action">
             <button class="go" @click="router.push({ name: 'games' })">
                 <font-awesome-icon icon="chevron-left" />
-                <span>BACK</span>
+                <span>{{ t("senechal.core.CreateSwitcher.back") }}</span>
             </button>
             <button class="go" @click="create">
-                <span>CONTINUE</span>
+                <span>{{ t("senechal.core.CreateSwitcher.continue") }}</span>
                 <font-awesome-icon icon="play" />
             </button>
         </div>

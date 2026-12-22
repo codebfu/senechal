@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef } from "vue";
+import { useI18n } from "vue-i18n";
 
 import { assetSystem } from "../../../assets";
 import { AssetId } from "../../../assets/models";
@@ -7,6 +8,9 @@ import { socket } from "../../../assets/socket";
 import { assetState } from "../../../assets/state";
 import AssetListCore from "../../../assets/ui/AssetListCore.vue";
 import AssetSearchCore from "../../../assets/ui/AssetSearchCore.vue";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 defineProps<{ visible: boolean }>();
 const emit = defineEmits<{
@@ -53,7 +57,9 @@ function setLogo(): void {
             />
 
             <div id="assets-footer">
-                <button :disabled="assetState.reactive.selected.length === 0" @click="setLogo">Submit</button>
+                <button :disabled="assetState.reactive.selected.length === 0" @click="setLogo">
+                    {{ t("senechal.core.AssetPicker.submit") }}
+                </button>
             </div>
         </div>
     </div>

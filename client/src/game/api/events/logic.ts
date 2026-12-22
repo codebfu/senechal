@@ -2,6 +2,7 @@ import { POSITION, useToast } from "vue-toastification";
 
 import type { LogicRequestInfo } from "../../../apiTypes";
 import { defined, filter, guard, map } from "../../../core/iter";
+import { i18n } from "../../../i18n"; // Sénéchal (C12)
 import { getPlacedId } from "../../id";
 import { doorSystem } from "../../systems/logic/door";
 import { Access } from "../../systems/logic/models";
@@ -58,7 +59,7 @@ socket.on("Logic.Request", async (data: LogicRequestInfo) => {
 });
 
 socket.on("Logic.Request.Declined", () => {
-    toast.error("Request declined by DM", {
+    toast.error(i18n.global.t("senechal.core.logic.request_declined_by_dm"), {
         position: POSITION.TOP_RIGHT,
     });
 });

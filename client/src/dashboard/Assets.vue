@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, watch } from "vue";
+import { useI18n } from "vue-i18n";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
 
 import { assetSystem } from "../assets";
@@ -9,6 +10,9 @@ import AssetListCore from "../assets/ui/AssetListCore.vue";
 import AssetListCoreActions from "../assets/ui/AssetListCoreActions.vue";
 import AssetUploadProgress from "../assets/ui/AssetUploadProgress.vue";
 import { ctrlOrCmdPressed } from "../core/utils";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 const route = useRoute();
 const router = useRouter();
@@ -51,7 +55,7 @@ function emptySelection(event: MouseEvent): void {
 <template>
     <div id="content" @click="emptySelection">
         <div class="content-title">
-            <span>MANAGE ASSETS</span>
+            <span>{{ t("senechal.core.Assets.manage_assets") }}</span>
             <AssetListCoreActions />
         </div>
 

@@ -57,7 +57,7 @@ function sortData(data: RoomInfoWithId[]): void {
 onMounted(async () => {
     if (route.params.error === "join_game") {
         await modals.confirm(
-            "Failed to join session",
+            t("senechal.core.GameList.failed_to_join_session"),
             "It was not possible to join the game session. This might be because the DM has locked the session.",
             { showNo: false, yes: t("ok") },
         );
@@ -88,7 +88,7 @@ async function rename(): Promise<void> {
     if (state.focussed === undefined) return;
 
     const name = await modals.prompt(
-        "What should the new name be for this session?",
+        t("senechal.core.GameList.what_should_the_new_name_be"),
         t("common.rename").toString(),
         (val) => ({
             valid: !state.owned.some((s) => s.name === val),
@@ -152,11 +152,11 @@ async function exportCampaign(): Promise<void> {
     <div id="content">
         <div id="dm">
             <div class="title">
-                <span>DUNGEON MASTER</span>
-                <span @click="router.push({ name: 'create-game' })">NEW GAME +</span>
+                <span>{{ t("senechal.core.GameList.dungeon_master") }}</span>
+                <span @click="router.push({ name: 'create-game' })">{{ t("senechal.core.GameList.new_game") }}</span>
             </div>
             <div class="filters">
-                <span>Sort:</span>
+                <span>{{ t("senechal.core.GameList.sort") }}</span>
                 <font-awesome-icon
                     icon="clock-rotate-left"
                     :class="{ selected: sort === 'clock' }"
@@ -175,37 +175,37 @@ async function exportCampaign(): Promise<void> {
                     <img
                         class="logo"
                         :src="session.logo ? getImageSrcFromHash(session.logo) : baseAdjust('/static/img/dice.svg')"
-                        alt="Campaign logo"
+                        :alt="t('senechal.core.GameList.campaign_logo')"
                     />
                     <div
                         v-if="state.focussed?.name === session.name"
                         class="logo-edit"
                         @click.stop="showAssetPicker = true"
                     >
-                        <img :src="baseAdjust('/static/img/edit.svg')" alt="Edit" />
+                        <img :src="baseAdjust('/static/img/edit.svg')" :alt="t('senechal.core.GameList.edit')" />
                     </div>
                     <div class="data">
                         <div class="name">{{ session.name }}</div>
                         <div class="played">
-                            <span>LAST PLAYED:</span>
+                            <span>{{ t("senechal.core.GameList.last_played") }}</span>
                             <span>{{ session.last_played ?? "unknown" }}</span>
                         </div>
                     </div>
                     <div class="edit" @click.stop="rename">
-                        <img :src="baseAdjust('/static/img/edit.svg')" alt="Rename" />
+                        <img :src="baseAdjust('/static/img/edit.svg')" :alt="t('senechal.core.GameList.rename')" />
                     </div>
                     <div class="actions">
                         <button @click.stop="open(session)">
-                            <img :src="getStaticImg('play.svg')" alt="Play" />
-                            LAUNCH
+                            <img :src="getStaticImg('play.svg')" :alt="t('senechal.core.GameList.play')" />
+                            {{ t("senechal.core.GameList.launch") }}
                         </button>
                         <button @click.stop="exportCampaign">
                             <font-awesome-icon icon="download" />
-                            EXPORT
+                            {{ t("senechal.core.GameList.export") }}
                         </button>
                         <button @click.stop="leaveOrDelete">
-                            <img :src="getStaticImg('cross.svg')" alt="Remove" />
-                            DELETE
+                            <img :src="getStaticImg('cross.svg')" :alt="t('senechal.core.GameList.remove')" />
+                            {{ t("senechal.core.GameList.delete") }}
                         </button>
                     </div>
                 </div>
@@ -213,11 +213,11 @@ async function exportCampaign(): Promise<void> {
         </div>
         <div id="player">
             <div class="title">
-                <span>PLAYER</span>
+                <span>{{ t("senechal.core.GameList.player") }}</span>
                 <span></span>
             </div>
             <div class="filters">
-                <span>Sort:</span>
+                <span>{{ t("senechal.core.GameList.sort") }}</span>
                 <font-awesome-icon
                     icon="clock-rotate-left"
                     :class="{ selected: sort === 'clock' }"
@@ -236,28 +236,28 @@ async function exportCampaign(): Promise<void> {
                     <img
                         class="logo"
                         :src="session.logo ? getImageSrcFromHash(session.logo) : baseAdjust('/static/img/dice.svg')"
-                        alt="Campaign logo"
+                        :alt="t('senechal.core.GameList.campaign_logo')"
                     />
                     <div class="data">
                         <div class="name">{{ session.name }}</div>
                         <div class="played">
-                            <span>DM:</span>
+                            <span>{{ t("senechal.core.GameList.dm") }}</span>
                             <span>{{ session.creator }}</span>
                         </div>
                         <div class="played">
-                            <span>LAST PLAYED:</span>
+                            <span>{{ t("senechal.core.GameList.last_played") }}</span>
                             <span>{{ session.last_played ?? "unknown" }}</span>
                         </div>
                     </div>
                     <div class="edit"></div>
                     <div class="actions">
                         <button @click.stop="open(session)">
-                            <img :src="getStaticImg('play.svg')" alt="Play" />
-                            LAUNCH
+                            <img :src="getStaticImg('play.svg')" :alt="t('senechal.core.GameList.play')" />
+                            {{ t("senechal.core.GameList.launch") }}
                         </button>
                         <button @click.stop="leaveOrDelete">
-                            <img :src="getStaticImg('cross.svg')" alt="Leave" />
-                            LEAVE
+                            <img :src="getStaticImg('cross.svg')" :alt="t('senechal.core.GameList.leave_2')" />
+                            {{ t("senechal.core.GameList.leave") }}
                         </button>
                     </div>
                 </div>

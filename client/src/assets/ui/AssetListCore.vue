@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue";
 import type { DeepReadonly } from "vue";
+import { useI18n } from "vue-i18n";
 
 import { assetSystem } from "..";
 import type { ApiAssetEntry } from "../../apiTypes";
@@ -16,6 +17,9 @@ import { canEdit } from "./access";
 import AssetContextMenu from "./AssetContext.vue";
 import { useAssetContextMenu } from "./context";
 import { useDrag } from "./drag";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 const activeSelectionUrl = `url(${baseAdjust("/static/img/assetmanager/active_selection.png")})`;
 
@@ -172,7 +176,7 @@ async function showRenameUI(id: AssetEntryId): Promise<void> {
             <div v-else>{{ searchResults.length }} Results</div>
         </div>
         <div v-if="assetState.reactive.sharedParent" id="infobar">
-            You are browsing files that are part of a shared folder with you
+            {{ t("senechal.core.AssetListCore.you_are_browsing_files_that_are") }}
         </div>
         <div
             id="assets"
@@ -264,7 +268,7 @@ async function showRenameUI(id: AssetEntryId): Promise<void> {
             </div>
             <div v-if="assetState.reactive.loadingFolder" id="assets-loading-overlay">
                 <div class="loader"></div>
-                <div>Fetching data...</div>
+                <div>{{ t("senechal.core.AssetListCore.fetching_data") }}</div>
             </div>
         </div>
     </section>

@@ -155,7 +155,7 @@ async function _setCreationOrder(order: CREATION_ORDER_TYPES): Promise<void> {
         defaultCreationOrder = order;
     } else {
         const doChange = await modals.confirm(
-            "Changing creation order",
+            t("senechal.core.GroupSettings.changing_creation_order"),
             "Are you sure you wish to change the creation order? This will change all badges in this group.",
         );
         if (doChange === true) {
@@ -209,7 +209,7 @@ async function deleteGroup(): Promise<void> {
     if (groupId === undefined) return;
 
     const remove = await modals.confirm(
-        "Removing group",
+        t("senechal.core.GroupSettings.removing_group"),
         "Are you sure you wish to remove this group. There might be shapes in other locations that are associated with this group as well.",
     );
     if (remove === true) {
@@ -269,7 +269,7 @@ async function deleteGroup(): Promise<void> {
             <template v-for="[member, badge] of groupMembers" :key="member">
                 <div
                     class="badge"
-                    title="Center on this member"
+                    :title="t('senechal.core.GroupSettings.center_on_this_member')"
                     @click="centerMember(member)"
                     @mouseenter="toggleHighlight(member, true)"
                     @mouseleave="toggleHighlight(member, false)"

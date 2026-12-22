@@ -118,7 +118,7 @@ const alerts = computed(() => {
                     class="draw-select-option"
                     :class="{ 'radius-right': !showBorderColour }"
                     :disabled="true"
-                    title="Overriden by default colours, see vision tab"
+                    :title="t('senechal.core.DrawTool.overriden_by_default_colours_see_vision')"
                 />
                 <ColourPicker
                     v-if="!(drawTool.state.preferDefaultColours && defaultColoursApply)"
@@ -133,7 +133,7 @@ const alerts = computed(() => {
                     class="draw-select-option"
                     :v-show="showBorderColour"
                     :disabled="true"
-                    title="Overriden by default colours, see vision tab"
+                    :title="t('senechal.core.DrawTool.overriden_by_default_colours_see_vision')"
                 />
             </div>
             <div v-show="drawTool.state.selectedShape === DrawShape.Polygon" class="draw-checkbox-line">
@@ -204,9 +204,9 @@ const alerts = computed(() => {
             <div class="draw-checkbox-line">
                 <label
                     for="vision-dialog-colour-override-toggle"
-                    title="When checked, the default colours as defined in your client settings will be used instead of the colours selected in the draw tool when relevant. This setting is ignored if no relevant blocker is active."
+                    :title="t('senechal.core.DrawTool.when_checked_the_default_colours_as')"
                 >
-                    Prefer default colours
+                    {{ t("senechal.core.DrawTool.prefer_default_colours") }}
                 </label>
                 <div>
                     <input

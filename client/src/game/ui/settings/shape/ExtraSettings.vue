@@ -205,11 +205,11 @@ async function applyDDraft(): Promise<void> {
         }
     } catch (error) {
         console.error(error);
-        toast.error("Failed to apply DDraft data");
+        toast.error(t("senechal.core.ExtraSettings.failed_to_apply_ddraft_data"));
     } finally {
         applyingDDraft.value = false;
     }
-    toast.success("DDraft data applied successfully");
+    toast.success(t("senechal.core.ExtraSettings.ddraft_data_applied_successfully"));
 }
 </script>
 

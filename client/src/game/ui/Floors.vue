@@ -86,7 +86,7 @@ const selectedLayer = computed(() => {
         >
             <a href="#">
                 <template v-if="playerSettingsState.reactive.useToolIcons.value">
-                    <img :src="getStaticFloorImg('floors.svg')" alt="Floor Selection" />
+                    <img :src="getStaticFloorImg('floors.svg')" :alt="t('senechal.core.Floors.floor_selection')" />
                 </template>
                 <template v-else>{{ floorIndex }}</template>
             </a>

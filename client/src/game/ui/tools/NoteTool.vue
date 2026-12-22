@@ -53,7 +53,9 @@ function attach(): void {
         <div>{{ t("game.ui.tools.NoteTool.line1") }}</div>
         <div>{{ t("game.ui.tools.NoteTool.line2") }}</div>
         <div style="margin-top: 1rem; display: flex; justify-content: flex-end">
-            <div v-show="shapeAlreadyHooked" style="color: red">Shape already attached.</div>
+            <div v-show="shapeAlreadyHooked" style="color: red">
+                {{ t("senechal.core.NoteTool.shape_already_attached") }}
+            </div>
             <button
                 style="margin-right: 0.5rem"
                 :disabled="selectedShape === undefined || shapeAlreadyHooked"

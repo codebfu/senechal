@@ -43,7 +43,10 @@ function refreshInviteCode(): void {
 }
 
 async function kickPlayer(playerId: PlayerId): Promise<void> {
-    const value = await modals.confirm("Kicking player", "Are you sure you wish to kick this player?");
+    const value = await modals.confirm(
+        t("senechal.core.AdminSettings.kicking_player"),
+        "Are you sure you wish to kick this player?",
+    );
     if (value === true) playerSystem.kickPlayer(playerId);
 }
 

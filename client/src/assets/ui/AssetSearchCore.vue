@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
+import { useI18n } from "vue-i18n";
 
 import { useAssetSearch } from "../search";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 const searchBar = useTemplateRef("searchBar");
 const search = useAssetSearch(searchBar);
@@ -18,20 +22,20 @@ defineExpose({ search });
                     ref="searchBar"
                     v-model="search.filter.value"
                     type="text"
-                    placeholder="search through your assets.."
+                    :placeholder="t('senechal.core.AssetSearchCore.search_through_your_assets')"
                 />
                 <font-awesome-icon
                     v-show="search.filter.value.length > 0"
                     id="clear-button"
                     icon="circle-xmark"
-                    title="Clear Search"
+                    :title="t('senechal.core.AssetSearchCore.clear_search')"
                     @click.stop="search.clear"
                 />
             </div>
         </div>
         <div v-if="search.filter.value.length >= 3" id="search-options">
             <input id="include-shared-assets" v-model="search.includeSharedAssets.value" type="checkbox" />
-            <label for="include-shared-assets">Include shared assets</label>
+            <label for="include-shared-assets">{{ t("senechal.core.AssetSearchCore.include_shared_assets") }}</label>
         </div>
     </div>
 </template>

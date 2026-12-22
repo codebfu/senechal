@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 
 import { socket } from "./socket";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 interface Campaign {
     name: string;
@@ -28,10 +32,15 @@ const filteredCampaigns = computed(() => {
     <section class="content-section">
         <div id="campaigns">
             <div id="campaigns-header">
-                <div class="header username">Name</div>
-                <div class="header username">Creator</div>
+                <div class="header username">{{ t("senechal.core.Campaigns.name") }}</div>
+                <div class="header username">{{ t("senechal.core.Campaigns.creator") }}</div>
 
-                <input v-model="filter" class="filter fullWidth" type="text" placeholder="filter name" />
+                <input
+                    v-model="filter"
+                    class="filter fullWidth"
+                    type="text"
+                    :placeholder="t('senechal.core.Campaigns.filter_name')"
+                />
             </div>
 
             <div id="campaigns-list">
@@ -40,7 +49,9 @@ const filteredCampaigns = computed(() => {
                     <div class="username">{{ campaign.creator }}</div>
                 </template>
                 <template v-if="filteredCampaigns.length === 0">
-                    <div class="fullWidth">No campaigns match the current filter.</div>
+                    <div class="fullWidth">
+                        {{ t("senechal.core.Campaigns.no_campaigns_match_the_current_filter") }}
+                    </div>
                 </template>
             </div>
 

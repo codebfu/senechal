@@ -102,7 +102,7 @@ async function resetPassword(): Promise<void> {
 <template>
     <div>
         <div id="background" :style="{ backgroundImage }">
-            <img id="icon" :src="getStaticImg('pa_game_icon.png')" alt="PlanarAlly logo" />
+            <img id="icon" :src="getStaticImg('pa_game_icon.png')" :alt="t('senechal.core.Login.planarally_logo')" />
         </div>
         <main>
             <form @submit.prevent>
@@ -111,15 +111,18 @@ async function resetPassword(): Promise<void> {
                         {{ t("auth.login.title") }}
                         <span style="flex-grow: 1"></span>
                         <a href="https://planarally.io" target="blank">
-                            <font-awesome-icon icon="book" title="Show documentation" />
+                            <font-awesome-icon icon="book" :title="t('senechal.core.Login.show_documentation')" />
                         </a>
                         <a href="https://discord.gg/mubGnTe" target="blank">
-                            <font-awesome-icon :icon="['fab', 'discord']" title="Join the discord server!" />
+                            <font-awesome-icon
+                                :icon="['fab', 'discord']"
+                                :title="t('senechal.core.Login.join_the_discord_server')"
+                            />
                         </a>
                         <div style="position: relative">
                             <font-awesome-icon
                                 icon="language"
-                                title="Change language"
+                                :title="t('senechal.core.Login.change_language')"
                                 @click="showLanguageDropdown = !showLanguageDropdown"
                             />
                             <LanguageDropdown v-if="showLanguageDropdown" id="language-dropdown" />
@@ -165,15 +168,18 @@ async function resetPassword(): Promise<void> {
                         {{ t("auth.login.register") }}
                         <span style="flex-grow: 1"></span>
                         <a href="https://planarally.io" target="blank">
-                            <font-awesome-icon icon="book" title="Show documentation" />
+                            <font-awesome-icon icon="book" :title="t('senechal.core.Login.show_documentation')" />
                         </a>
                         <a href="https://discord.gg/mubGnTe" target="blank">
-                            <font-awesome-icon :icon="['fab', 'discord']" title="Join the discord server!" />
+                            <font-awesome-icon
+                                :icon="['fab', 'discord']"
+                                :title="t('senechal.core.Login.join_the_discord_server')"
+                            />
                         </a>
                         <div style="position: relative">
                             <font-awesome-icon
                                 icon="language"
-                                title="Change language"
+                                :title="t('senechal.core.Login.change_language')"
                                 @click="showLanguageDropdown = !showLanguageDropdown"
                             />
                             <LanguageDropdown v-if="showLanguageDropdown" id="language-dropdown" />
@@ -204,7 +210,7 @@ async function resetPassword(): Promise<void> {
                     </button>
                     <button type="button" @click="mode = Mode.Login">
                         <img :src="getStaticImg('min.svg')" />
-                        RETURN TO LOGIN
+                        {{ t("senechal.core.Login.return_to_login") }}
                     </button>
                 </template>
                 <template v-else-if="mode === Mode.ForgotPassword">
@@ -228,7 +234,9 @@ async function resetPassword(): Promise<void> {
                     >
                         {{ t("common.submit") }}
                     </button>
-                    <button type="button" @click="mode = Mode.Login">RETURN TO LOGIN</button>
+                    <button type="button" @click="mode = Mode.Login">
+                        {{ t("senechal.core.Login.return_to_login") }}
+                    </button>
                 </template>
                 <template v-else-if="mode === Mode.ResetPassword">
                     <div id="title">

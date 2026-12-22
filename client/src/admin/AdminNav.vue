@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 
 import { AdminSection } from "./types";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 const activeSection = defineModel<AdminSection>("activeSection");
 
@@ -52,7 +56,7 @@ async function activate(section: Section): Promise<void> {
 <template>
     <aside id="sidebar">
         <div class="sidebar-header">
-            <h2>Admin Panel</h2>
+            <h2>{{ t("senechal.core.AdminNav.admin_panel") }}</h2>
         </div>
 
         <nav class="sidebar-nav">
@@ -71,7 +75,7 @@ async function activate(section: Section): Promise<void> {
         <div class="sidebar-footer">
             <button class="return-button" @click="$emit('exit')">
                 <font-awesome-icon icon="arrow-left" />
-                <span>Main App</span>
+                <span>{{ t("senechal.core.AdminNav.main_app") }}</span>
             </button>
         </div>
     </aside>

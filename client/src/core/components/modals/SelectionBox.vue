@@ -112,8 +112,8 @@ function selectAll(): void {
                     </template>
                 </div>
                 <div v-if="options?.multiSelect" class="small-actions">
-                    <div @click="clear">clear</div>
-                    <div @click="selectAll">select all</div>
+                    <div @click="clear">{{ t("senechal.core.SelectionBox.clear") }}</div>
+                    <div @click="selectAll">{{ t("senechal.core.SelectionBox.select_all") }}</div>
                 </div>
                 <div class="button" @click="submit">{{ defaultButton }}</div>
                 <template v-if="customButton.length > 0">
@@ -127,8 +127,8 @@ function selectAll(): void {
                 </template>
             </template>
             <template v-else>
-                <div>No possible selection targets found</div>
-                <div class="button" @click="close">Ok</div>
+                <div>{{ t("senechal.core.SelectionBox.no_possible_selection_targets_found") }}</div>
+                <div class="button" @click="close">{{ t("senechal.core.SelectionBox.ok") }}</div>
             </template>
         </div>
     </Modal>

@@ -274,7 +274,7 @@ class SelectTool extends Tool implements ISelectTool {
                 return;
             } else {
                 if (doorSystem.canUse(_.hoveredDoor, playerSystem.getCurrentPlayerId()!) === Access.Request) {
-                    toast.info("Request to open door sent", {
+                    toast.info(i18n.global.t("senechal.core.index.request_to_open_door_sent"), {
                         position: POSITION.TOP_RIGHT,
                     });
                 }

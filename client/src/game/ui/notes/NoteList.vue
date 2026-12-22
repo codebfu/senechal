@@ -301,10 +301,15 @@ function clearSearchBar(): void {
         </div>
         <div id="search-filters">
             <span style="padding-right: 1rem">{{ t("game.ui.notes.NoteList.filters.title") }}</span>
-            <NoteFilter v-model="filters.rooms" label="campaign" :options="roomFilterOptions" :multi-select="false" />
+            <NoteFilter
+                v-model="filters.rooms"
+                :label="t('senechal.core.NoteList.campaign')"
+                :options="roomFilterOptions"
+                :multi-select="false"
+            />
             <NoteFilter
                 v-model="filters.locations"
-                label="location"
+                :label="t('senechal.core.NoteList.location')"
                 :multi-select="true"
                 :options="locationFilterOptions"
                 :disabled="filters.rooms.includes(NO_FILTER) || filters.rooms.includes(NO_LINK_FILTER)"
@@ -312,11 +317,16 @@ function clearSearchBar(): void {
             <NoteFilter
                 v-show="!shapeFiltered"
                 v-model="filters.shapes"
-                label="shape"
+                :label="t('senechal.core.NoteList.shape')"
                 :options="shapeFilterOptions"
                 :multi-select="true"
             />
-            <NoteFilter v-model="filters.tags" label="tag" :options="tagFilterOptions" :multi-select="true" />
+            <NoteFilter
+                v-model="filters.tags"
+                :label="t('senechal.core.NoteList.tag')"
+                :options="tagFilterOptions"
+                :multi-select="true"
+            />
             <div id="filter-bubbles">
                 <div v-if="shapeName" class="shape-name tag-bubble removable" @click="clearShapeFilter">
                     {{ shapeName }}

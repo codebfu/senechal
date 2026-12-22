@@ -8,6 +8,7 @@ import type {
     ApiModLink,
     ApiModReplace,
 } from "../../../apiTypes";
+import { i18n } from "../../../i18n"; // Sénéchal (C12)
 import {
     applyDevModActiveState,
     forgetRoomMod,
@@ -54,6 +55,6 @@ socket.on("Mods.Dev.ActiveState.Set", (data: ApiDevModsActiveState) => {
 socket.on("Mods.Dev.Updated", (data: ApiDevModsUpdate) => {
     syncDevMods(data.mods, data.force ?? false).catch((error: unknown) => {
         console.error("Failed to reload dev mods", error);
-        toast.error("Failed to reload dev mods", { timeout: false });
+        toast.error(i18n.global.t("senechal.core.mods.failed_to_reload_dev_mods"), { timeout: false });
     });
 });

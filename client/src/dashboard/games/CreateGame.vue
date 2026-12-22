@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
 
@@ -11,6 +12,9 @@ import { coreStore } from "../../store/core";
 
 import { open } from "./utils";
 
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
+
 const router = useRouter();
 const toast = useToast();
 
@@ -21,7 +25,7 @@ const showAssetPicker = ref(false);
 
 async function create(): Promise<void> {
     if (name.value === "") {
-        toast.error("Fill in a name!");
+        toast.error(t("senechal.core.CreateGame.fill_in_a_name"));
         return;
     }
     const response = await http.postJson("/api/rooms", {
@@ -37,7 +41,7 @@ async function create(): Promise<void> {
         });
         await router.push(`/game/${encodeURIComponent(coreStore.state.username)}/${encodeURIComponent(name.value)}`);
     } else if (response.statusText === "Conflict") {
-        toast.error("A campaign with that name already exists!");
+        toast.error(t("senechal.core.CreateGame.a_campaign_with_that_name_already"));
     } else {
         toast.error(`An unknown error occured :( ${response.statusText})`);
     }
@@ -52,16 +56,16 @@ function setLogo(data: { id: AssetId; fileHash: string }): void {
 
 <template>
     <div id="content">
-        <div class="title">Create a new campaign from scratch</div>
+        <div class="title">{{ t("senechal.core.CreateGame.create_a_new_campaign_from_scratch") }}</div>
         <div class="entry">
-            <label for="name">Name:</label>
+            <label for="name">{{ t("senechal.core.CreateGame.name") }}</label>
             <input id="name" v-model="name" type="text" autofocus />
         </div>
         <div class="entry">
-            <label for="logo">Logo:</label>
+            <label for="logo">{{ t("senechal.core.CreateGame.logo") }}</label>
             <div class="logo">
                 <img
-                    alt="Campaign Logo Preview"
+                    :alt="t('senechal.core.CreateGame.campaign_logo_preview')"
                     :src="logo.id >= 0 ? getImageSrcFromHash(logo.path) : baseAdjust('/static/img/d20.svg')"
                 />
                 <div class="edit" @click="showAssetPicker = true">
@@ -72,10 +76,10 @@ function setLogo(data: { id: AssetId; fileHash: string }): void {
         <div class="entry">
             <button class="go" @click="$router.push({ name: 'create-game' })">
                 <font-awesome-icon icon="chevron-left" />
-                <span>BACK</span>
+                <span>{{ t("senechal.core.CreateGame.back") }}</span>
             </button>
             <button class="go" @click="create">
-                <span>CREATE</span>
+                <span>{{ t("senechal.core.CreateGame.create") }}</span>
                 <font-awesome-icon icon="play" />
             </button>
         </div>

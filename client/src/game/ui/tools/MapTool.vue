@@ -133,7 +133,7 @@ function calculateY(gridX: number, gridType: GridType): void {
                 <div id="map-selection-choice">
                     <div>{{ t("game.ui.tools.MapTool.drag_to_resize") }}</div>
                     <div id="next" @click="skipManualDrag">
-                        Scale full image instead
+                        {{ t("senechal.core.MapTool.scale_full_image_instead") }}
                         <font-awesome-icon icon="arrow-right" />
                     </div>
                 </div>
@@ -141,7 +141,11 @@ function calculateY(gridX: number, gridType: GridType): void {
             <template v-else>
                 <div id="map-grid">
                     <div class="explanation">{{ t("game.ui.tools.MapTool.set_target_grid_cells") }}</div>
-                    <div class="map-lock" title="(Un)lock aspect ratio" @click="state.lock = !state.lock">
+                    <div
+                        class="map-lock"
+                        :title="t('senechal.core.MapTool.un_lock_aspect_ratio')"
+                        @click="state.lock = !state.lock"
+                    >
                         <font-awesome-icon v-if="state.lock" icon="link" />
                         <font-awesome-icon v-else icon="unlink" />
                     </div>
@@ -164,9 +168,13 @@ function calculateY(gridX: number, gridType: GridType): void {
                 </div>
                 <div id="map-separator"></div>
                 <div v-show="!mapTool.state.manualDrag" id="map-size">
-                    <div class="explanation">Set target pixels</div>
+                    <div class="explanation">{{ t("senechal.core.MapTool.set_target_pixels") }}</div>
 
-                    <div class="map-lock" title="(Un)lock aspect ratio" @click="state.lock = !state.lock">
+                    <div
+                        class="map-lock"
+                        :title="t('senechal.core.MapTool.un_lock_aspect_ratio')"
+                        @click="state.lock = !state.lock"
+                    >
                         <font-awesome-icon v-if="state.lock" icon="link" />
                         <font-awesome-icon v-else icon="unlink" />
                     </div>

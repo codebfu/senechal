@@ -735,8 +735,8 @@ function n(e: any): number {
                 <div v-if="confirmationDialog" class="initiative-confirm-dialog">
                     <span>{{ confirmationDialog.message }}</span>
                     <div>
-                        <button @click="confirmation(true)">Yes</button>
-                        <button @click="confirmation(false)">No</button>
+                        <button @click="confirmation(true)">{{ t("senechal.core.Initiative.yes") }}</button>
+                        <button @click="confirmation(false)">{{ t("senechal.core.Initiative.no") }}</button>
                     </div>
                 </div>
             </Transition>

@@ -2,6 +2,7 @@
 import { computed } from "vue";
 
 import type { LogicDoorRequest, LogicRequestInfo, LogicTeleportRequest } from "../../../apiTypes";
+import { i18n } from "../../../i18n";
 import { sendDeclineRequest } from "../../api/emits/logic";
 import { getPlacedId, getShapeFromGlobal } from "../../id";
 import { setCenterPosition } from "../../position";
@@ -15,11 +16,14 @@ const props = defineProps<{ data: LogicRequestInfo }>();
 
 const player = computed(() => playerSystem.getPlayer(props.data.requester));
 
-const text = computed(
-    () =>
-        `${player.value?.name ?? "unknown player"} requests to use ${
-            props.data.request.logic === "door" ? "door" : "teleport zone"
-        }`,
+// Sénéchal (C12): translated texts; toasts are mounted outside the app, hence i18n.global
+const text = computed(() =>
+    i18n.global.t(
+        props.data.request.logic === "door"
+            ? "senechal.core.LogicRequestHandlerToast.door_request"
+            : "senechal.core.LogicRequestHandlerToast.teleport_request",
+        { name: player.value?.name ?? i18n.global.t("senechal.core.LogicRequestHandlerToast.unknown_player") },
+    ),
 );
 
 function reject(): void {
@@ -67,9 +71,24 @@ function showArea(): void {
     <div class="toast-container">
         <span>{{ text }}</span>
         <div class="actions">
-            <font-awesome-icon icon="eye" class="action" title="view area" @click="showArea" />
-            <font-awesome-icon icon="check-circle" class="action" title="accept" @click="accept" />
-            <font-awesome-icon icon="times-circle" class="action" title="reject" @click="reject" />
+            <font-awesome-icon
+                icon="eye"
+                class="action"
+                :title="i18n.global.t('senechal.core.LogicRequestHandlerToast.view_area')"
+                @click="showArea"
+            />
+            <font-awesome-icon
+                icon="check-circle"
+                class="action"
+                :title="i18n.global.t('senechal.core.LogicRequestHandlerToast.accept')"
+                @click="accept"
+            />
+            <font-awesome-icon
+                icon="times-circle"
+                class="action"
+                :title="i18n.global.t('senechal.core.LogicRequestHandlerToast.reject')"
+                @click="reject"
+            />
         </div>
     </div>
 </template>

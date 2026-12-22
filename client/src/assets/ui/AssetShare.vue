@@ -64,7 +64,7 @@ function submit(): void {
     <Modal :visible="visible" :colour="'transparent'">
         <template #header="m">
             <div class="modal-header" draggable="true" @dragstart="m.dragStart" @dragend="m.dragEnd">
-                Asset Sharing
+                {{ t("senechal.core.AssetShare.asset_sharing") }}
                 <div class="header-close" :title="t('common.close')" @click="emit('close')">
                     <font-awesome-icon :icon="['far', 'window-close']" />
                 </div>
@@ -73,7 +73,7 @@ function submit(): void {
         <template #default>
             <div class="modal-body">
                 <template v-if="shares.length > 0">
-                    <h3>Existing Shares</h3>
+                    <h3>{{ t("senechal.core.AssetShare.existing_shares") }}</h3>
                     <div id="share-table">
                         <template v-for="share of shares" :key="share.user">
                             <div>{{ share.user }}</div>
@@ -110,7 +110,7 @@ function submit(): void {
                             {{ name }}
                         </div>
                         <div v-if="filteredNames.length === 0" style="font-style: italic">
-                            You have no known users that match this filter.
+                            {{ t("senechal.core.AssetShare.you_have_no_known_users_that") }}
                         </div>
                     </div>
                 </div>
@@ -124,7 +124,7 @@ function submit(): void {
                     "
                     @click="submit"
                 >
-                    Submit
+                    {{ t("senechal.core.AssetShare.submit") }}
                 </button>
             </div>
         </template>

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 
 import { socket } from "./socket";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 interface User {
     name: string;
@@ -34,7 +38,7 @@ async function reset(name: string): Promise<void> {
                 `New password is: ${newPw}\nMake sure that the user changes it manually\nIt has been copied to your clipboard`,
             );
         } else {
-            window.alert("Password reset failed");
+            window.alert(t("senechal.core.Users.password_reset_failed"));
         }
     }
 }
@@ -44,20 +48,20 @@ async function remove(name: string): Promise<void> {
     if (check === name) {
         const success = (await socket.emitWithAck("Users.Remove", name)) as boolean;
         if (success) {
-            window.alert("Account removed");
+            window.alert(t("senechal.core.Users.account_removed"));
             users.value = users.value.filter((u) => u.name !== name);
         } else {
-            window.alert("Account removal failed");
+            window.alert(t("senechal.core.Users.account_removal_failed"));
         }
     }
 }
 
 async function addUser(): Promise<void> {
-    const name = window.prompt("Enter the username of the new user:");
+    const name = window.prompt(t("senechal.core.Users.enter_the_username_of_the_new"));
     if (name === null || name.length === 0) {
         window.alert("Username cannot be empty");
     } else if (users.value.some((u) => u.name.toLowerCase() === name.toLowerCase())) {
-        window.alert("A user with this name already exists");
+        window.alert(t("senechal.core.Users.a_user_with_this_name_already"));
     } else {
         const newPw = (await socket.emitWithAck("Users.Add", name)) as string | false;
         if (newPw !== false) {
@@ -66,7 +70,7 @@ async function addUser(): Promise<void> {
                 `New password is: ${newPw}\nMake sure that the user changes it manually\nIt has been copied to your clipboard`,
             );
         } else {
-            window.alert("User creation failed");
+            window.alert(t("senechal.core.Users.user_creation_failed"));
         }
     }
 }
@@ -76,18 +80,18 @@ async function addUser(): Promise<void> {
     <section>
         <div id="users">
             <div id="users-header">
-                <div class="username">Name</div>
-                <div>Email</div>
-                <div>Last login</div>
-                <div>Reset password</div>
-                <div>Remove user</div>
+                <div class="username">{{ t("senechal.core.Users.name") }}</div>
+                <div>{{ t("senechal.core.Users.email") }}</div>
+                <div>{{ t("senechal.core.Users.last_login") }}</div>
+                <div>{{ t("senechal.core.Users.reset_password") }}</div>
+                <div>{{ t("senechal.core.Users.remove_user") }}</div>
 
                 <input
                     v-model="filter"
                     class="filter fullWidth"
                     type="text"
                     autocomplete="off"
-                    placeholder="filter name or email"
+                    :placeholder="t('senechal.core.Users.filter_name_or_email')"
                 />
             </div>
 
@@ -96,17 +100,17 @@ async function addUser(): Promise<void> {
                     <div class="username">{{ user.name }}</div>
                     <div>{{ user.email }}</div>
                     <div>{{ user.lastLogin }}</div>
-                    <div class="pointer" @click="reset(user.name)">reset</div>
-                    <div class="pointer" @click="remove(user.name)">remove</div>
+                    <div class="pointer" @click="reset(user.name)">{{ t("senechal.core.Users.reset") }}</div>
+                    <div class="pointer" @click="remove(user.name)">{{ t("senechal.core.Users.remove") }}</div>
                 </template>
                 <template v-if="filteredUsers.length === 0">
-                    <div class="fullWidth">No users match the current filter.</div>
+                    <div class="fullWidth">{{ t("senechal.core.Users.no_users_match_the_current_filter") }}</div>
                 </template>
             </div>
 
             <div id="action-bar">
                 <div>Total: {{ users.length }}</div>
-                <button @click="addUser">Add User</button>
+                <button @click="addUser">{{ t("senechal.core.Users.add_user") }}</button>
             </div>
         </div>
     </section>

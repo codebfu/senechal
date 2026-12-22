@@ -53,7 +53,7 @@ async function changePassword(): Promise<void> {
         });
         if (response.ok) {
             hidePasswordChange();
-            toast.success("Password changed successfully");
+            toast.success(t("senechal.core.Settings.password_changed_successfully"));
         } else {
             toast.error((await getErrorReason(response)) ?? t("settings.AccountSettings.server_request_error"));
         }
@@ -84,7 +84,7 @@ async function deleteAccount(): Promise<void> {
 
 <template>
     <div id="content">
-        <div class="title">Account Settings</div>
+        <div class="title">{{ t("senechal.core.Settings.account_settings") }}</div>
         <div class="entry subtitle">{{ t("settings.AccountSettings.general") }}</div>
         <div class="entry">
             <label for="name">{{ t("settings.AccountSettings.username") }}</label>

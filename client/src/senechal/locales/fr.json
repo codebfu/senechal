@@ -10,7 +10,282 @@
                     "remove_prompt": "Voulez-vous vraiment supprimer le personnage {name} ?",
                     "not_placed": "Pas encore sur la carte"
                 }
+            },
+            "initiative": {
+                "add_effect": "Ajouter un effet",
+                "end_turn": "Fin du tour",
+                "next_round": "Round suivant",
+                "previous_round": "Round précédent",
+                "clear_entries": "Vider la liste",
+                "remove_group_msg": "Voulez-vous vraiment retirer ce groupe de l'ordre d'initiative ?",
+                "clear_entries_msg": "Voulez-vous vraiment retirer toutes les entrées de l'initiative ?",
+                "clear_initiatives_msg": "Voulez-vous vraiment effacer tous les scores d'initiative ?",
+                "empty_initiative": "Aucune entrée visible",
+                "infinite_toggle_hint": "L'effet dure-t-il indéfiniment ?",
+                "end_turn_toggle_hint": "Décompter à la fin du tour",
+                "start_turn_toggle_hint": "Décompter au début du tour",
+                "effect_duration_hint": "Nombre de rounds que dure l'effet",
+                "effect_name_hint": "Nom de l'effet"
+            },
+            "selection": {
+                "edit_dialog": {
+                    "dialog": {
+                        "move_tracker_up": "Monter le suiveur",
+                        "move_tracker_down": "Descendre le suiveur"
+                    },
+                    "properties": {
+                        "change_asset": "Changer de ressource",
+                        "block_toggle": {
+                            "no": "Non",
+                            "complete": "Complet",
+                            "behind": "Derrière"
+                        }
+                    },
+                    "grid": {
+                        "width": "Largeur",
+                        "height": "Hauteur"
+                    },
+                    "customData": {
+                        "customData": "Données personnalisées",
+                        "addBranch": "Ajouter une branche",
+                        "addElement": "Ajouter un élément",
+                        "nameConflictTitle": "Nom déjà utilisé",
+                        "nameConflictText": "Ce nom existe déjà. Choisissez-en un autre.",
+                        "newBranchPrompt": "Quel nom donner à cette branche ?",
+                        "noChildren": "Vous pouvez ajouter ici des données personnalisées pour cette forme.\n\nElles peuvent servir de fiche de personnage rudimentaire,\nmais aussi aux suiveurs, aux auras et au système de dés !",
+                        "removeBranchTitle": "Supprimer la branche",
+                        "removeBranchPrompt": "Voulez-vous vraiment supprimer cette branche et tout son contenu ?",
+                        "removeElementTitle": "Supprimer l'élément",
+                        "removeElementPrompt": "Voulez-vous vraiment supprimer cet élément ?",
+                        "userSource": "Utilisateur",
+                        "lockedHint": "Ces données sont gérées par un mod.",
+                        "unlockedHint": "Vos modifications peuvent casser le mod ou être écrasées par lui.",
+                        "unlockEditing": "Autoriser la modification",
+                        "lockEditing": "Verrouiller",
+                        "removeSource": "Tout supprimer",
+                        "removeSourceTitle": "Supprimer toutes les données de {source}",
+                        "removeSourcePrompt": "Voulez-vous vraiment supprimer les {count} données de {source} sur cette forme ? Le mod risque de les ajouter à nouveau."
+                    },
+                    "variants": {
+                        "variants": "Variantes",
+                        "addVariant": "Ajouter une variante",
+                        "storeAsVariant": "Enregistrer l'apparence actuelle comme variante",
+                        "empty": "Vous pouvez ajouter ici d'autres apparences pour cette forme.\n\nUtile pour une forme qui change de tenue ou d'aspect (par exemple les phases d'un boss).\n\nChaque variante a un nom et sa propre ressource.\nQuand vous activez une variante, ses données sont copiées sur la forme principale et deviennent visibles pour tous les joueurs.\nRedimensionner la ressource sur la carte ne modifie que la variante active,\nce qui permet de passer d'une variante à une autre de taille différente."
+                    }
+                },
+                "ShapeContext": {
+                    "open_notes": "Ouvrir les notes",
+                    "create_character": "Créer un personnage",
+                    "move": "Déplacer",
+                    "group": "Groupe",
+                    "create_group": "Créer un groupe",
+                    "enlarge_group": "Agrandir le groupe",
+                    "remove_group": "Supprimer le groupe",
+                    "split_from_group": "Retirer du groupe",
+                    "merge_groups": "Fusionner les groupes",
+                    "expand": "Déplier",
+                    "collapse": "Replier",
+                    "merging_group_title": "Fusion de groupes",
+                    "merging_group_text": "Garder les numéros d'origine ? Certains numéros risquent d'être en double !",
+                    "merging_group_no": "Non, les renuméroter",
+                    "add_to_initiative": {
+                        "title": "Ajout à l'initiative",
+                        "text": "Certaines formes sélectionnées font partie du même groupe. Ajouter une seule entrée pour elles ?",
+                        "no": "non, une entrée pour chacune"
+                    },
+                    "choose_spawn_location": {
+                        "title": "Choisissez le point d'apparition"
+                    },
+                    "enter_name_for_template": "Nom du modèle",
+                    "splitting_group": {
+                        "title": "Séparation du groupe",
+                        "text": "Garder les numéros d'origine ?",
+                        "no": "Non, les renuméroter"
+                    },
+                    "mirror": "Miroir"
+                }
+            },
+            "settings": {
+                "VisionSettings": {
+                    "ambient_light": "Lumière ambiante (extérieur) :"
+                }
+            },
+            "tools": {
+                "DrawTool": {
+                    "ambient_barrier": "limite de lumière ambiante"
+                },
+                "LightTool": {
+                    "place": "Placer",
+                    "edit": "Modifier",
+                    "point": "Ponctuelle",
+                    "ambient": "Ambiante",
+                    "barrier": "Limite",
+                    "bright_radius": "Rayon de lumière vive",
+                    "dim_radius": "Rayon de lumière faible",
+                    "angle": "Angle (°)",
+                    "colour": "Couleur",
+                    "click_to_place": "Cliquez sur la carte pour placer une source de lumière.",
+                    "click_to_place_ambient": "Cliquez sur la carte pour placer une lumière ambiante.",
+                    "ambient_light_hint": "La lumière ambiante simule l'extérieur ou le soleil. Placez-en une pour éclairer toute la zone.",
+                    "click_light_on_map_to_select": "Cliquez sur une lumière de la carte pour la modifier ou la déplacer.",
+                    "delete_light": "Supprimer la lumière",
+                    "click_on_highlighted_vertex": "Cliquez sur un sommet en surbrillance",
+                    "add_extra_points": "Ajoutez d'autres points (facultatif)",
+                    "click_highlighted_point_to_close": "Cliquez sur un point en surbrillance pour fermer",
+                    "press_escape_to_cancel": "Échap pour annuler",
+                    "define_natural_barriers": "Tracez les limites naturelles entre l'extérieur et l'intérieur pour la lumière ambiante."
+                },
+                "DiceTool": {
+                    "unknown_variable": "Variable inconnue « {name} »",
+                    "ambiguous_variable": "« {name} » correspond à plusieurs variables, utilisez l'une de : {options}",
+                    "recursive_variable": "« {name} » fait référence à elle-même",
+                    "disabled": "Les dés sont désactivés dans cette campagne",
+                    "math_errors": {
+                        "empty": "L'expression de dés est vide",
+                        "invalid": "Expression de dés illisible : {error}",
+                        "unknown_name": "Nom inconnu « {name} »",
+                        "unknown_function": "Fonction inconnue « {name} », fonctions disponibles : {functions}",
+                        "unsupported": "« {expression} » n'est pas permis dans une expression de dés",
+                        "unsupported_operator": "L'opérateur « {op} » n'est pas permis dans une expression de dés",
+                        "dice_operator": "Impossible de combiner des dés avec « {op} »",
+                        "dice_in_function": "Impossible d'utiliser des dés dans {name}()",
+                        "argument_count": "{name}() a reçu un mauvais nombre d'arguments",
+                        "fraction": "{value} n'est pas un nombre entier, utilisez floor, ceil ou round",
+                        "invalid_number": "L'expression de dés ne donne pas un nombre valide"
+                    },
+                    "macros": {
+                        "filter": "Filtrer les macros",
+                        "no_match": "Aucune macro ne correspond au filtre"
+                    }
+                }
+            },
+            "ui": {
+                "github_msg": "Le code de PlanarAlly est sur GitHub !",
+                "discord_msg": "Rejoignez la communauté PlanarAlly sur Discord !",
+                "patreon_msg": "Soutenez PlanarAlly sur Patreon !",
+                "open_loc_menu": "Ouvrir le menu des lieux",
+                "open_settings": "Ouvrir les paramètres",
+                "updated_to_RELEASE": "Mis à jour en {release}",
+                "update_msg": "Sénéchal a été mis à jour, découvrez les nouveautés !",
+                "whats_new": "Nouveautés",
+                "return_to_content": "Cliquez pour revenir au contenu"
+            },
+            "notes": {
+                "NoteCreate": {
+                    "header": "Nouvelle note",
+                    "title": "Titre :",
+                    "title_placeholder": "Nouvelle note…",
+                    "type": "Type :",
+                    "type_description": "(Modifiable plus tard ; une note peut aussi être liée à plusieurs campagnes ou lieux.)",
+                    "campaign_note_title": "Note de campagne",
+                    "campaign_note_body": "Une note qui concerne toute la campagne en cours. Souvent utilisée pour l'univers, le contexte ou des notes personnelles.",
+                    "location_note_title": "Note de lieu",
+                    "location_note_body": "Une note qui ne concerne que le lieu en cours. Souvent utilisée pour ce qui ne sert pas ailleurs (règles spéciales, salles secrètes, etc.).",
+                    "no_link_note_title": "Note sans lien",
+                    "no_link_note_body": "Une note liée à aucune campagne ni aucun lieu. Souvent utilisée pour des modèles de ressources ou des règles générales (profils de monstres, règles des états, tables de jets, etc.)."
+                },
+                "NoteDialog": {
+                    "show": "afficher",
+                    "open_in_manager": "ouvrir dans le gestionnaire de notes",
+                    "collapse": "Réduire la note",
+                    "restore": "Restaurer la note",
+                    "pop_out": "Ouvrir la note à part",
+                    "close": "Fermer la note",
+                    "edit": "Modifier",
+                    "view_source": "voir la source"
+                },
+                "NoteList": {
+                    "title": "NOTES",
+                    "title_with_token": "de",
+                    "search_placeholder": "rechercher dans vos notes…",
+                    "clear_search": "Effacer la recherche",
+                    "filter": {
+                        "where_to_search": "Où chercher",
+                        "title": "titre",
+                        "text": "texte",
+                        "author": "auteur",
+                        "local_locations": "Locales : lieux",
+                        "active_location": "seulement dans le lieu actif",
+                        "archived_location": "inclure les lieux archivés",
+                        "local_shapes": "Locales : formes",
+                        "note_with_shape": "afficher les notes liées à des formes",
+                        "active_location_title": "N'afficher que les notes créées dans le lieu actif"
+                    },
+                    "empty_note": "Vous n'avez encore aucune note !",
+                    "empty_search": "Aucune note ne correspond à ce filtre.",
+                    "name": "NOM",
+                    "owner": "PROPRIÉTAIRE",
+                    "tags": "ÉTIQUETTES",
+                    "actions": "ACTIONS",
+                    "toggle_tags": "Filtrer par étiquette : ",
+                    "filters": {
+                        "title": "Filtres :",
+                        "tag_placeholder": "Rechercher une étiquette…",
+                        "hide_title": "Masquer la recherche d'étiquettes",
+                        "show_title": "Afficher la recherche d'étiquettes"
+                    }
+                },
+                "NoteEdit": {
+                    "back": "Retour à la liste",
+                    "no_tags": "Aucune étiquette.",
+                    "add_tag": "Ajouter une étiquette",
+                    "add_new_tag": "Nouvelle étiquette",
+                    "md_aware": "Ce champ accepte le Markdown !",
+                    "shapes": {
+                        "linked": "Cette note est liée à",
+                        "linked_shape": "forme(s)",
+                        "used": "dont certaines sont dans ce lieu",
+                        "and": "et",
+                        "listed": "et sont listées ci-dessous.",
+                        "add": "Ajouter une forme",
+                        "go_to_map": "Voir la forme sur la carte",
+                        "remove": "Retirer le lien avec la forme"
+                    },
+                    "campaigns": {
+                        "link_to_current_campaign": "Lier à la campagne en cours",
+                        "link_to_current_location": "Lier au lieu en cours"
+                    },
+                    "show_icon": "Afficher une icône de note sur la forme",
+                    "show_icon_title": "Affiche une icône en bas à gauche de la forme sur la carte, pour se souvenir d'une note importante",
+                    "show_text": "Afficher le texte au survol de la forme",
+                    "show_text_title": "Affiche le texte de la note en haut de l'écran quand on survole la forme.",
+                    "tab_label": {
+                        "view": "lecture",
+                        "edit": "modifier",
+                        "view_title": "Voir la note mise en forme",
+                        "edit_title": "Modifier la note",
+                        "triggers": "déclencheurs et affichage",
+                        "triggers_label1": "Choisir quand la note apparaît",
+                        "triggers_label2": "Seules les notes liées à des formes ont des déclencheurs",
+                        "access_title": "Régler les droits d'accès",
+                        "shapes": "formes",
+                        "shapes_title": "Voir les formes liées à cette note",
+                        "access": "accès",
+                        "campaigns": "campagnes",
+                        "campaigns_title": "Voir les campagnes et lieux liés à cette note"
+                    }
+                },
+                "note_types": {
+                    "global": "globale",
+                    "local": "locale",
+                    "all": "toutes"
+                }
+            },
+            "access": {
+                "can_view": "Peut voir",
+                "can_edit": "Peut modifier",
+                "remove_access": "Retirer l'accès",
+                "default_access": "par défaut"
+            },
+            "chat": {
+                "title": "Discussion",
+                "no_messages": "Aucun message pour l'instant."
             }
+        },
+        "common": {
+            "view": "voir",
+            "edit": "modifier",
+            "access": "Accès"
         }
     },
     "senechal": {
@@ -167,6 +442,361 @@
                 "location": "Le nouveau lieu n'a pas pu être chargé.",
                 "unexpected": "L'import a échoué."
             }
+        },
+        "core": {
+            "AdminNav": {
+                "admin_panel": "Administration",
+                "main_app": "Application"
+            },
+            "Campaigns": {
+                "name": "Nom",
+                "creator": "Créateur",
+                "no_campaigns_match_the_current_filter": "Aucune campagne ne correspond au filtre.",
+                "filter_name": "filtrer par nom"
+            },
+            "Overview": {
+                "server_overview": "Vue d'ensemble du serveur",
+                "local_server_usage_and_telemetry_health": "Utilisation du serveur et état de la télémétrie",
+                "refresh": "Actualiser",
+                "loading_server_statistics": "Chargement des statistiques du serveur…",
+                "server_statistics_could_not_be_loaded": "Impossible de charger les statistiques du serveur.",
+                "stats_collection_is_disabled_in_the": "La collecte des statistiques est désactivée dans la configuration du serveur. L'activité ci-dessous ne comprend que ce qui a été collecté quand elle était activée.",
+                "users": "Utilisateurs",
+                "campaigns": "Campagnes",
+                "new_users": "Nouveaux utilisateurs",
+                "last_30_days": "30 derniers jours",
+                "new_campaigns": "Nouvelles campagnes",
+                "time_in_game": "Temps de jeu",
+                "last_14_days_a_session_ends": "14 derniers jours ; une session se termine après 30 minutes sans action, survolez un jour pour le détail",
+                "no_sessions_in_this_period": "Aucune session sur cette période.",
+                "players_and_campaigns": "Joueurs et campagnes",
+                "last_14_days_unique_players_that": "14 derniers jours ; joueurs distincts connectés et campagnes jouées",
+                "players": "Joueurs",
+                "growth": "Croissance",
+                "last_14_days": "14 derniers jours",
+                "no_new_users_or_campaigns_in": "Aucun nouvel utilisateur ni nouvelle campagne sur cette période.",
+                "telemetry": "Télémétrie",
+                "collection": "Collecte",
+                "export": "Export",
+                "pending_events": "Événements en attente",
+                "exported_up_to": "Exporté jusqu'au",
+                "server_started": "Serveur démarré"
+            },
+            "Users": {
+                "name": "Nom",
+                "email": "Adresse e-mail",
+                "last_login": "Dernière connexion",
+                "reset_password": "Réinitialiser le mot de passe",
+                "remove_user": "Supprimer l'utilisateur",
+                "reset": "réinitialiser",
+                "remove": "supprimer",
+                "no_users_match_the_current_filter": "Aucun utilisateur ne correspond au filtre.",
+                "add_user": "Ajouter un utilisateur",
+                "filter_name_or_email": "filtrer par nom ou adresse e-mail",
+                "password_reset_failed": "La réinitialisation du mot de passe a échoué",
+                "account_removed": "Compte supprimé",
+                "account_removal_failed": "La suppression du compte a échoué",
+                "enter_the_username_of_the_new": "Nom d'utilisateur du nouveau compte :",
+                "a_user_with_this_name_already": "Un utilisateur porte déjà ce nom",
+                "user_creation_failed": "La création de l'utilisateur a échoué"
+            },
+            "AssetListCore": {
+                "you_are_browsing_files_that_are": "Vous parcourez des fichiers d'un dossier partagé avec vous",
+                "fetching_data": "Chargement…"
+            },
+            "AssetSearchCore": {
+                "include_shared_assets": "Inclure les ressources partagées",
+                "search_through_your_assets": "rechercher dans vos ressources…",
+                "clear_search": "Effacer la recherche"
+            },
+            "AssetShare": {
+                "asset_sharing": "Partage de ressources",
+                "existing_shares": "Partages existants",
+                "you_have_no_known_users_that": "Aucun utilisateur connu ne correspond à ce filtre.",
+                "submit": "Valider"
+            },
+            "Login": {
+                "return_to_login": "RETOUR À LA CONNEXION",
+                "planarally_logo": "Logo",
+                "show_documentation": "Afficher la documentation",
+                "join_the_discord_server": "Rejoindre le serveur Discord de PlanarAlly !",
+                "change_language": "Changer de langue"
+            },
+            "AssetPicker": {
+                "submit": "Valider"
+            },
+            "SelectionBox": {
+                "clear": "aucun",
+                "select_all": "tout sélectionner",
+                "no_possible_selection_targets_found": "Rien à sélectionner",
+                "ok": "OK"
+            },
+            "Assets": {
+                "manage_assets": "GÉRER LES RESSOURCES"
+            },
+            "Dashboard": {
+                "log_out": "DÉCONNEXION",
+                "planarally_logo": "Logo",
+                "cross": "Fermer"
+            },
+            "CreateGame": {
+                "create_a_new_campaign_from_scratch": "Créer une campagne vierge",
+                "name": "Nom :",
+                "logo": "Logo :",
+                "back": "RETOUR",
+                "create": "CRÉER",
+                "campaign_logo_preview": "Aperçu du logo de la campagne",
+                "fill_in_a_name": "Indiquez un nom !",
+                "a_campaign_with_that_name_already": "Une campagne porte déjà ce nom !"
+            },
+            "CreateSwitcher": {
+                "create_a_new_campaign": "Créer une campagne",
+                "back": "RETOUR",
+                "continue": "CONTINUER"
+            },
+            "ExportGame": {
+                "exporting_campaign": "Export de la campagne",
+                "this_is_an_experimental_feature_if": "Fonction expérimentale de PlanarAlly : signalez les problèmes rencontrés.",
+                "the_export_is_complete_if_you": "L'export est terminé ! Si le téléchargement ne s'est pas lancé, votre fichier est ici :",
+                "export_status": "Avancement de l'export",
+                "here_you_can_see_the_progress": "Suivez ici l'avancement de l'export. Il est conseillé de laisser cette page ouverte jusqu'à la fin.",
+                "back": "RETOUR"
+            },
+            "GameList": {
+                "dungeon_master": "MAÎTRE DU JEU",
+                "new_game": "NOUVELLE CAMPAGNE +",
+                "sort": "Tri :",
+                "last_played": "DERNIÈRE PARTIE :",
+                "launch": "LANCER",
+                "export": "EXPORTER",
+                "delete": "SUPPRIMER",
+                "player": "JOUEUR",
+                "dm": "MJ :",
+                "leave": "QUITTER",
+                "campaign_logo": "Logo de la campagne",
+                "edit": "Modifier",
+                "rename": "Renommer",
+                "play": "Jouer",
+                "remove": "Supprimer",
+                "leave_2": "Quitter",
+                "failed_to_join_session": "Impossible de rejoindre la partie",
+                "what_should_the_new_name_be": "Nouveau nom de la campagne ?"
+            },
+            "ImportGame": {
+                "import_a_campaign": "Importer une campagne",
+                "this_is_an_experimental_feature_if": "Fonction expérimentale de PlanarAlly : signalez les problèmes rencontrés.",
+                "use_original_name": "Garder le nom d'origine :",
+                "name": "Nom :",
+                "upload": "Envoyer",
+                "upload_progress": "Envoi :",
+                "campaign_successfully_uploaded_processing_data": "Campagne envoyée. Traitement des données en cours.",
+                "the_server_is_now_processing_the": "Le serveur traite le fichier ; l'avancement de l'import s'affiche ci-dessous. L'import continue même si vous fermez cette page.",
+                "2_transfer_directly_from_another_server": "2. Transférer directement depuis un autre serveur",
+                "back": "RETOUR",
+                "open": "OUVRIR",
+                "something_went_wrong_while_uploading_the": "L'envoi de la campagne au serveur a échoué."
+            },
+            "Settings": {
+                "account_settings": "Paramètres du compte",
+                "password_changed_successfully": "Mot de passe modifié"
+            },
+            "socket": {
+                "a_campaign_import_just_finished": "Un import de campagne vient de se terminer !"
+            },
+            "logic": {
+                "request_declined_by_dm": "Demande refusée par le MJ"
+            },
+            "mods": {
+                "failed_to_reload_dev_mods": "Impossible de recharger les mods de développement"
+            },
+            "index": {
+                "request_to_open_door_sent": "Demande d'ouverture de porte envoyée"
+            },
+            "AssetList": {
+                "assets": "RESSOURCES",
+                "fetching_data": "Chargement…",
+                "cancel": "Annuler",
+                "pick": "Choisir",
+                "to_drop_assets_on_the_map": "Pour poser une ressource sur la carte, faites-la glisser hors de cette fenêtre !"
+            },
+            "Chat": {
+                "enlarged_chat_image": "Image du chat agrandie",
+                "collapse_chat": "Replier la discussion"
+            },
+            "Floors": {
+                "floor_selection": "Choix du niveau"
+            },
+            "Initiative": {
+                "yes": "Oui",
+                "no": "Non"
+            },
+            "LocationBar": {
+                "show_archived_locations": "Afficher les lieux archivés"
+            },
+            "NoteCreate": {
+                "back_to_list": "Retour à la liste"
+            },
+            "NoteEdit": {
+                "campaign": "Campagne",
+                "location": "Lieu",
+                "action_s": "Action(s)",
+                "failed_to_load_note_from_server": "Impossible de charger la note depuis le serveur",
+                "delete_note": "Supprimer la note"
+            },
+            "NoteFilter": {
+                "no_options_found": "Aucune option",
+                "search_options": "Rechercher…"
+            },
+            "NoteList": {
+                "campaign": "campagne",
+                "location": "lieu",
+                "shape": "forme",
+                "tag": "étiquette"
+            },
+            "NoteTagAdd": {
+                "no_options_found": "Aucune option",
+                "search_options": "Rechercher…",
+                "enter_the_name_of_the_tag": "Nom de l'étiquette à ajouter."
+            },
+            "AdminSettings": {
+                "kicking_player": "Exclusion d'un joueur"
+            },
+            "PatternSettings": {
+                "pattern_image_preview": "Aperçu du motif",
+                "set_a_pattern": "Choisir un motif"
+            },
+            "ModSettings": {
+                "mods_are_in_an_experimental_phase": "Les mods sont expérimentaux dans PlanarAlly : à utiliser à vos risques.",
+                "mod_api_version": "Version de l'API des mods",
+                "add_new_mod": "Ajouter un mod",
+                "mod_file_pam": "Fichier du mod (.pam) :",
+                "choose_file": "Choisir un fichier",
+                "development_mods": "Mods de développement",
+                "reload_dev_mods": "Recharger les mods de développement",
+                "sync_active_state": "Synchroniser l'activation",
+                "list_of_added_mods": "Mods ajoutés",
+                "dev": "(dév.)",
+                "forced": "(forcé)",
+                "stop_forcing": "Ne plus forcer",
+                "load_anyway": "Charger quand même",
+                "no_mods_added_yet": "Aucun mod ajouté.",
+                "reload_dev_mods_from_disk": "Recharger les mods de développement depuis le disque",
+                "sync_enabled_dev_mods_with_other": "Activer les mêmes mods de développement chez les autres clients connectés",
+                "mod_added_successfully": "Mod ajouté."
+            },
+            "DataSettingsLeaf": {
+                "name": "Nom :",
+                "type": "Type :",
+                "value": "Valeur :",
+                "reference": "Référence :",
+                "description": "Description :"
+            },
+            "ExtraSettings": {
+                "failed_to_apply_ddraft_data": "Impossible d'appliquer les données Dungeondraft",
+                "ddraft_data_applied_successfully": "Données Dungeondraft appliquées"
+            },
+            "GroupSettings": {
+                "center_on_this_member": "Centrer sur ce membre",
+                "changing_creation_order": "Changement de l'ordre de création",
+                "removing_group": "Suppression du groupe"
+            },
+            "VariantSettings": {
+                "empty_no_custom_name": "vide : pas de nom personnalisé",
+                "load_variant_data_into_the_shape": "Appliquer cette variante à la forme",
+                "update_variant_with_current_shape_art": "Mettre à jour la variante avec l'image, le nom et la taille actuels de la forme",
+                "remove_variant": "Supprimer la variante",
+                "update_variant": "Mettre à jour la variante"
+            },
+            "LogicRequestHandlerToast": {
+                "view_area": "voir la zone",
+                "accept": "accepter",
+                "reject": "refuser",
+                "door_request": "{name} demande à utiliser une porte",
+                "teleport_request": "{name} demande à utiliser une zone de téléportation",
+                "unknown_player": "Un joueur inconnu"
+            },
+            "DiceMacros": {
+                "dice_macros": "Macros de dés"
+            },
+            "DrawTool": {
+                "prefer_default_colours": "Préférer les couleurs par défaut",
+                "overriden_by_default_colours_see_vision": "Remplacé par les couleurs par défaut, voir l'onglet Vision",
+                "when_checked_the_default_colours_as": "Si coché, les couleurs par défaut de vos paramètres sont utilisées à la place de celles de l'outil de dessin quand c'est pertinent. Ignoré si aucun obstacle concerné n'est actif."
+            },
+            "MapTool": {
+                "scale_full_image_instead": "Redimensionner toute l'image",
+                "set_target_pixels": "Indiquer les pixels voulus",
+                "un_lock_aspect_ratio": "(Dé)verrouiller les proportions"
+            },
+            "NoteTool": {
+                "shape_already_attached": "Forme déjà liée."
+            },
+            "SpellTool": {
+                "odd_hex_orientation": "Orientation hexagonale impaire"
+            },
+            "TrackerInput": {
+                "absolute_mode": "Mode absolu",
+                "relative_mode": "Mode relatif"
+            }
+        }
+    },
+    "locale": {
+        "fr": "Français"
+    },
+    "common": {
+        "ok": "OK",
+        "link": "Lien"
+    },
+    "errors": {
+        "shape-order-mismatch": "Une incohérence dans l'ordre des formes a été détectée sur le serveur et corrigée automatiquement. Rechargez la page pour être sûr de voir le bon ordre."
+    },
+    "auth": {
+        "login": {
+            "title": "CONNEXION À SÉNÉCHAL"
+        }
+    },
+    "layer": {
+        "map": "carte",
+        "tokens": "jetons",
+        "dm": "MJ",
+        "fow": "brouillard"
+    },
+    "tool": {
+        "Build": "Construction",
+        "Play": "Jeu",
+        "Select": "Sélection",
+        "Pan": "Vue",
+        "Draw": "Dessin",
+        "Ruler": "Règle",
+        "Ping": "Signal",
+        "Map": "Carte",
+        "Light": "Lumière",
+        "Filter": "Filtre",
+        "Vision": "Vision",
+        "Spell": "Sort",
+        "Dice": "Dés"
+    },
+    "settings": {
+        "AccountSettings": {
+            "no_pwd_msg": "Aucun nouveau mot de passe saisi !",
+            "pwd_not_match": "Les deux mots de passe ne correspondent pas !",
+            "server_request_error": "La requête au serveur a échoué",
+            "change_pwd": "Changer le mot de passe",
+            "remove_account_msg": "Voulez-vous vraiment supprimer votre compte ?",
+            "delete_request_error": "La suppression a échoué.",
+            "no_email_set": "aucune adresse e-mail",
+            "general": "Général",
+            "username": "Nom d'utilisateur :",
+            "email": "Adresse e-mail :",
+            "danger_zone": "Zone dangereuse",
+            "new_pwd": "Nouveau mot de passe :",
+            "repeat_pwd": "Confirmer le mot de passe :",
+            "delete_account": "Supprimer le compte",
+            "delete_confirm_msg": "Cette action est irréversible !"
+        },
+        "settings": {
+            "account_settings": "Paramètres du compte",
+            "AccountSettings": "Compte"
         }
     }
 }

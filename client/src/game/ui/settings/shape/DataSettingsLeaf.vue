@@ -110,27 +110,27 @@ async function removeElement(): Promise<void> {
             <font-awesome-icon v-if="editable" icon="trash-alt" @click.stop="removeElement" />
         </div>
         <fieldset v-if="mode === 'edit'" class="edit-form" :disabled="!editable">
-            <div>Name:</div>
+            <div>{{ t("senechal.core.DataSettingsLeaf.name") }}</div>
             <input ref="nameInput" type="text" :value="data.name" @change="syncName" />
-            <div>Type:</div>
+            <div>{{ t("senechal.core.DataSettingsLeaf.type") }}</div>
             <select :value="data.kind" @change="updateType">
                 <option v-for="type in types" :key="type" :value="type">{{ type }}</option>
             </select>
-            <div>Value:</div>
+            <div>{{ t("senechal.core.DataSettingsLeaf.value") }}</div>
             <input
                 v-if="typeof floempie.editRender === 'function'"
                 v-bind="floempie.editRender(data).attrs"
                 @change="syncValue"
             />
             <component :is="floempie.editRender.component" v-else :element="data" />
-            <div>Reference:</div>
+            <div>{{ t("senechal.core.DataSettingsLeaf.reference") }}</div>
             <input
                 type="text"
                 :placeholder="getCustomDataReference(data.name)"
                 :value="data.reference"
                 @change="syncReference"
             />
-            <div>Description:</div>
+            <div>{{ t("senechal.core.DataSettingsLeaf.description") }}</div>
             <textarea :value="data.description" @change="syncDescription" />
         </fieldset>
     </div>

@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 
 import BarChart from "./BarChart.vue";
 import { socket } from "./socket";
 import type { AdminOverview, DailyActivity } from "./types";
+
+// Sénéchal (C12): translated texts
+const { t } = useI18n();
 
 const colors = {
     playTime: "#77d6c9",
@@ -92,49 +96,48 @@ onMounted(load);
     <section class="content-section">
         <div class="section-header">
             <div>
-                <h1>Server Overview</h1>
-                <p>Local server usage and telemetry health</p>
+                <h1>{{ t("senechal.core.Overview.server_overview") }}</h1>
+                <p>{{ t("senechal.core.Overview.local_server_usage_and_telemetry_health") }}</p>
             </div>
             <button class="add-button" :disabled="loading" @click="load">
                 <font-awesome-icon icon="sync-alt" />
-                Refresh
+                {{ t("senechal.core.Overview.refresh") }}
             </button>
         </div>
 
-        <div v-if="loading" class="status-message">Loading server statistics…</div>
+        <div v-if="loading" class="status-message">{{ t("senechal.core.Overview.loading_server_statistics") }}</div>
         <div v-else-if="failed || overview === undefined" class="status-message error">
-            Server statistics could not be loaded.
+            {{ t("senechal.core.Overview.server_statistics_could_not_be_loaded") }}
         </div>
 
         <template v-else>
             <div v-if="!overview.telemetry.enabled" class="notice">
-                Stats collection is disabled in the server config. The activity below only includes what was collected
-                while it was enabled.
+                {{ t("senechal.core.Overview.stats_collection_is_disabled_in_the") }}
             </div>
 
             <div class="stats-grid">
                 <article class="stat-card">
-                    <span class="stat-label">Users</span>
+                    <span class="stat-label">{{ t("senechal.core.Overview.users") }}</span>
                     <strong>{{ overview.totals.users }}</strong>
                     <small>{{ overview.totals.activeUsers }} active in the last 30 days</small>
                 </article>
                 <article class="stat-card">
-                    <span class="stat-label">Campaigns</span>
+                    <span class="stat-label">{{ t("senechal.core.Overview.campaigns") }}</span>
                     <strong>{{ overview.totals.campaigns }}</strong>
                     <small>{{ overview.totals.memberships }} player memberships</small>
                 </article>
                 <article class="stat-card">
-                    <span class="stat-label">New users</span>
+                    <span class="stat-label">{{ t("senechal.core.Overview.new_users") }}</span>
                     <strong>{{ overview.activity.newUsers }}</strong>
-                    <small>Last 30 days</small>
+                    <small>{{ t("senechal.core.Overview.last_30_days") }}</small>
                 </article>
                 <article class="stat-card">
-                    <span class="stat-label">New campaigns</span>
+                    <span class="stat-label">{{ t("senechal.core.Overview.new_campaigns") }}</span>
                     <strong>{{ overview.activity.newCampaigns }}</strong>
-                    <small>Last 30 days</small>
+                    <small>{{ t("senechal.core.Overview.last_30_days") }}</small>
                 </article>
                 <article class="stat-card">
-                    <span class="stat-label">Time in game</span>
+                    <span class="stat-label">{{ t("senechal.core.Overview.time_in_game") }}</span>
                     <strong>{{ formatDuration(overview.activity.playTime) }}</strong>
                     <small>
                         Last 30 days; {{ overview.activity.sessions }} sessions,
@@ -148,15 +151,16 @@ onMounted(load);
                     <article class="panel">
                         <div class="panel-heading">
                             <div>
-                                <h2>Time in game</h2>
+                                <h2>{{ t("senechal.core.Overview.time_in_game") }}</h2>
                                 <p>
-                                    Last 14 days; a session ends after 30 minutes without user input, hover a day for
-                                    details
+                                    {{ t("senechal.core.Overview.last_14_days_a_session_ends") }}
                                 </p>
                             </div>
                         </div>
 
-                        <div v-if="maxPlayTime === 0" class="empty-activity">No sessions in this period.</div>
+                        <div v-if="maxPlayTime === 0" class="empty-activity">
+                            {{ t("senechal.core.Overview.no_sessions_in_this_period") }}
+                        </div>
                         <BarChart
                             v-else
                             :labels="dayLabels"
@@ -170,16 +174,24 @@ onMounted(load);
                     <article class="panel">
                         <div class="panel-heading">
                             <div>
-                                <h2>Players and campaigns</h2>
-                                <p>Last 14 days; unique players that connected and campaigns that were played</p>
+                                <h2>{{ t("senechal.core.Overview.players_and_campaigns") }}</h2>
+                                <p>{{ t("senechal.core.Overview.last_14_days_unique_players_that") }}</p>
                             </div>
                             <div class="legend">
-                                <span><i :style="{ backgroundColor: colors.players }"></i>Players</span>
-                                <span><i :style="{ backgroundColor: colors.campaigns }"></i>Campaigns</span>
+                                <span
+                                    ><i :style="{ backgroundColor: colors.players }"></i
+                                    >{{ t("senechal.core.Overview.players") }}</span
+                                >
+                                <span
+                                    ><i :style="{ backgroundColor: colors.campaigns }"></i
+                                    >{{ t("senechal.core.Overview.campaigns") }}</span
+                                >
                             </div>
                         </div>
 
-                        <div v-if="maxUsage === 0" class="empty-activity">No sessions in this period.</div>
+                        <div v-if="maxUsage === 0" class="empty-activity">
+                            {{ t("senechal.core.Overview.no_sessions_in_this_period") }}
+                        </div>
                         <BarChart
                             v-else
                             :labels="dayLabels"
@@ -193,17 +205,23 @@ onMounted(load);
                     <article class="panel">
                         <div class="panel-heading">
                             <div>
-                                <h2>Growth</h2>
-                                <p>Last 14 days</p>
+                                <h2>{{ t("senechal.core.Overview.growth") }}</h2>
+                                <p>{{ t("senechal.core.Overview.last_14_days") }}</p>
                             </div>
                             <div class="legend">
-                                <span><i :style="{ backgroundColor: colors.newUsers }"></i>New users</span>
-                                <span><i :style="{ backgroundColor: colors.newCampaigns }"></i>New campaigns</span>
+                                <span
+                                    ><i :style="{ backgroundColor: colors.newUsers }"></i
+                                    >{{ t("senechal.core.Overview.new_users") }}</span
+                                >
+                                <span
+                                    ><i :style="{ backgroundColor: colors.newCampaigns }"></i
+                                    >{{ t("senechal.core.Overview.new_campaigns") }}</span
+                                >
                             </div>
                         </div>
 
                         <div v-if="maxGrowth === 0" class="empty-activity">
-                            No new users or campaigns in this period.
+                            {{ t("senechal.core.Overview.no_new_users_or_campaigns_in") }}
                         </div>
                         <BarChart
                             v-else
@@ -217,30 +235,30 @@ onMounted(load);
                 </div>
 
                 <article class="panel telemetry-panel">
-                    <h2>Telemetry</h2>
+                    <h2>{{ t("senechal.core.Overview.telemetry") }}</h2>
                     <dl>
                         <div>
-                            <dt>Collection</dt>
+                            <dt>{{ t("senechal.core.Overview.collection") }}</dt>
                             <dd :class="{ enabled: overview.telemetry.enabled }">
                                 {{ overview.telemetry.enabled ? "Enabled" : "Disabled" }}
                             </dd>
                         </div>
                         <div>
-                            <dt>Export</dt>
+                            <dt>{{ t("senechal.core.Overview.export") }}</dt>
                             <dd :class="{ enabled: overview.telemetry.exportEnabled }">
                                 {{ overview.telemetry.exportEnabled ? "Enabled" : "Disabled" }}
                             </dd>
                         </div>
                         <div>
-                            <dt>Pending events</dt>
+                            <dt>{{ t("senechal.core.Overview.pending_events") }}</dt>
                             <dd>{{ overview.telemetry.pendingEvents }}</dd>
                         </div>
                         <div>
-                            <dt>Exported up to</dt>
+                            <dt>{{ t("senechal.core.Overview.exported_up_to") }}</dt>
                             <dd>{{ formatDateTime(overview.telemetry.lastExport) }}</dd>
                         </div>
                         <div>
-                            <dt>Server started</dt>
+                            <dt>{{ t("senechal.core.Overview.server_started") }}</dt>
                             <dd>{{ formatDateTime(overview.telemetry.serverStarted) }}</dd>
                         </div>
                     </dl>

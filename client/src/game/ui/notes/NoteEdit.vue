@@ -40,7 +40,7 @@ onActivated(async () => {
         const success = await noteSystem.downloadNote(noteState.reactive.currentNote);
         if (!success) {
             emit("mode", NoteManagerMode.List);
-            toast.error("Failed to load note from server");
+            toast.error(t("senechal.core.NoteEdit.failed_to_load_note_from_server"));
         }
     }
 });
@@ -194,7 +194,10 @@ function removeTag(tag: string): void {
 
 async function remove(): Promise<void> {
     if (!note.value) return;
-    const answer = await modals.confirm("Delete note", "Are you sure you want to delete this note?");
+    const answer = await modals.confirm(
+        t("senechal.core.NoteEdit.delete_note"),
+        "Are you sure you want to delete this note?",
+    );
     if (answer === true) {
         noteSystem.removeNote(note.value.uuid, true);
         emit("mode", NoteManagerMode.List);
@@ -433,9 +436,9 @@ function searchTag(tag: string): void {
         </div>
         <div v-else-if="activeTab === TabLabel.Campaigns" id="note-campaigns" class="tab-container">
             <div id="campaign-headers">
-                <div>Campaign</div>
-                <div>Location</div>
-                <div>Action(s)</div>
+                <div>{{ t("senechal.core.NoteEdit.campaign") }}</div>
+                <div>{{ t("senechal.core.NoteEdit.location") }}</div>
+                <div>{{ t("senechal.core.NoteEdit.action_s") }}</div>
             </div>
             <template
                 v-for="{ roomCreator, roomName, locationId, locationName } of sortedRooms"

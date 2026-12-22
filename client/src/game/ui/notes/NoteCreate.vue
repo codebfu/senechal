@@ -95,7 +95,12 @@ function handleEnter(event: KeyboardEvent): void {
 
 <template>
     <header>
-        <span id="return" title="Back to list" @click="$emit('mode', NoteManagerMode.List)">↩</span>
+        <span
+            id="return"
+            :title="t('senechal.core.NoteCreate.back_to_list')"
+            @click="$emit('mode', NoteManagerMode.List)"
+            >↩</span
+        >
         {{ t("game.ui.notes.NoteCreate.header") }}
     </header>
     <div id="create-note">

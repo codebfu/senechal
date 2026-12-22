@@ -52,11 +52,16 @@ function setPatternData(data: { offsetX?: Event; offsetY?: Event; scaleX?: Event
     <div>
         <img
             v-if="backgroundPattern.hash !== ''"
-            alt="Pattern image preview"
+            :alt="t('senechal.core.PatternSettings.pattern_image_preview')"
             :src="getImageSrcFromHash(backgroundPattern.hash)"
             class="pattern-preview"
         />
-        <font-awesome-icon id="set-pattern" icon="plus-square" title="Set a pattern" @click.stop="setPatternImage" />
+        <font-awesome-icon
+            id="set-pattern"
+            icon="plus-square"
+            :title="t('senechal.core.PatternSettings.set_a_pattern')"
+            @click.stop="setPatternImage"
+        />
     </div>
     <div></div>
 

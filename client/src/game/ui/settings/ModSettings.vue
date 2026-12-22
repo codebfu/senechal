@@ -67,7 +67,7 @@ function addMod(): void {
                     version: mod.version,
                     hash: mod.hash,
                 });
-                toast.success("Mod added successfully.");
+                toast.success(t("senechal.core.ModSettings.mod_added_successfully"));
             } else {
                 toast.error(await response.text(), { timeout: false });
             }
@@ -176,19 +176,23 @@ function setEnabled(mod: ApiRoomMod, enabled: boolean): void {
             </Modal>
             <component v-else :is="settingsComponent" @close="closeSettings" />
         </teleport>
-        <em style="max-width: 40vw; grid-column: span 2">Mods are in an experimental phase. Use at your own risk.</em>
+        <em style="max-width: 40vw; grid-column: span 2">{{
+            t("senechal.core.ModSettings.mods_are_in_an_experimental_phase")
+        }}</em>
         <div class="row">
-            <label>Mod API version</label>
+            <label>{{ t("senechal.core.ModSettings.mod_api_version") }}</label>
             <div class="actions">{{ HOST_MOD_API_VERSION }}</div>
         </div>
-        <div class="spanrow header">Add new mod</div>
+        <div class="spanrow header">{{ t("senechal.core.ModSettings.add_new_mod") }}</div>
         <div class="row">
-            <label>Mod file (.pam):</label>
+            <label>{{ t("senechal.core.ModSettings.mod_file_pam") }}</label>
             <div class="actions">
                 <span class="filename" :class="{ empty: selectedName === undefined }">
                     {{ selectedName ?? "No file chosen" }}
                 </span>
-                <button type="button" @click="uploadInput?.click()">Choose file</button>
+                <button type="button" @click="uploadInput?.click()">
+                    {{ t("senechal.core.ModSettings.choose_file") }}
+                </button>
                 <button type="button" :disabled="selectedName === undefined" @click="addMod">
                     {{ t("common.submit") }}
                 </button>
@@ -196,26 +200,31 @@ function setEnabled(mod: ApiRoomMod, enabled: boolean): void {
             </div>
         </div>
         <div v-if="devModsActive" class="row">
-            <label>Development mods</label>
+            <label>{{ t("senechal.core.ModSettings.development_mods") }}</label>
             <div class="actions dev-actions">
-                <button type="button" title="Reload dev mods from disk" @click="sendReloadDevMods">
-                    Reload dev mods
+                <button
+                    type="button"
+                    :title="t('senechal.core.ModSettings.reload_dev_mods_from_disk')"
+                    @click="sendReloadDevMods"
+                >
+                    {{ t("senechal.core.ModSettings.reload_dev_mods") }}
                 </button>
                 <button
                     type="button"
-                    title="Sync enabled dev mods with other connected clients"
+                    :title="t('senechal.core.ModSettings.sync_enabled_dev_mods_with_other')"
                     @click="syncDevModState"
                 >
-                    Sync active state
+                    {{ t("senechal.core.ModSettings.sync_active_state") }}
                 </button>
             </div>
         </div>
-        <div class="spanrow header">List of added mods</div>
+        <div class="spanrow header">{{ t("senechal.core.ModSettings.list_of_added_mods") }}</div>
         <template v-for="mod in roomMods" :key="loadedModId(mod)">
             <div class="row">
                 <label :for="`mod-enabled-${loadedModId(mod)}`" :class="{ inactive: !mod.enabled }">
-                    {{ mod.tag }} {{ mod.version }}<template v-if="mod.dev"> (dev)</template>
-                    <template v-if="mod.forced"> (forced)</template>
+                    {{ mod.tag }} {{ mod.version
+                    }}<template v-if="mod.dev"> {{ t("senechal.core.ModSettings.dev") }}</template>
+                    <template v-if="mod.forced"> {{ t("senechal.core.ModSettings.forced") }}</template>
                 </label>
                 <div class="actions">
                     <font-awesome-icon
@@ -241,11 +250,15 @@ function setEnabled(mod: ApiRoomMod, enabled: boolean): void {
                 <ul v-if="problems(mod).length > 0">
                     <li v-for="problem of problems(mod)" :key="problem">{{ problem }}</li>
                 </ul>
-                <button v-if="mod.forced" type="button" @click="setForced(mod, false)">Stop forcing</button>
-                <button v-else-if="!isLoaded(mod)" type="button" @click="forceLoad(mod)">Load anyway</button>
+                <button v-if="mod.forced" type="button" @click="setForced(mod, false)">
+                    {{ t("senechal.core.ModSettings.stop_forcing") }}
+                </button>
+                <button v-else-if="!isLoaded(mod)" type="button" @click="forceLoad(mod)">
+                    {{ t("senechal.core.ModSettings.load_anyway") }}
+                </button>
             </div>
         </template>
-        <div v-if="roomMods.length === 0" class="spanrow">No mods added yet.</div>
+        <div v-if="roomMods.length === 0" class="spanrow">{{ t("senechal.core.ModSettings.no_mods_added_yet") }}</div>
     </div>
 </template>
 

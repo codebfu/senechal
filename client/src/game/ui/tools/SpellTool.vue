@@ -70,7 +70,9 @@ async function selectShape(shape: SpellShape): Promise<void> {
                 :step="stepSize"
             />
             <template v-if="isHexGrid">
-                <label for="oddHexOrientation" style="flex: 5">Odd Hex Orientation</label>
+                <label for="oddHexOrientation" style="flex: 5">{{
+                    t("senechal.core.SpellTool.odd_hex_orientation")
+                }}</label>
                 <input
                     id="oddHexOrientation"
                     v-model.number="spellTool.state.oddHexOrientation"
