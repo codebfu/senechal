@@ -224,7 +224,7 @@ test("une carte garde sa taille en cases et peut être redimensionnée", async (
     expect(calques.get("fow")).toMatchObject([{ x: 100, y: 100 }]);
 
     // Gestionnaire de ressources : la carte glissée sur la partie prend sa taille en cases, pas celle de ses pixels
-    await page.locator('.layer:has(img[alt="map"])').click();
+    await page.locator('.layer:has(img[src$="map.svg"])').click();
     await page.locator(".rm-toggler").hover();
     await page.locator("#rm-settings").click();
     await page.getByRole("button", { name: "Ressources" }).click();
@@ -242,7 +242,7 @@ test("une carte garde sa taille en cases et peut être redimensionnée", async (
     expect(calques.get("map")![1]).toMatchObject({ width: 250, height: 200 });
 
     // Une carte déjà posée se redimensionne avec l'outil « Carte »
-    await page.locator('.layer:has(img[alt="map"])').click();
+    await page.locator('.layer:has(img[src$="map.svg"])').click();
     await page.locator("#tool-status-modes").click();
     await page.locator("#Map-selector").click();
     await page.mouse.click(taille.width - 230, taille.height - 230);
