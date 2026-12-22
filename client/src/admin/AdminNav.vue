@@ -68,7 +68,7 @@ async function activate(section: Section): Promise<void> {
                 @click="activate(item)"
             >
                 <font-awesome-icon :icon="item.icon" class="nav-icon" />
-                <span>{{ item.label }}</span>
+                <span>{{ t(`senechal.core.AdminNav.section_${item.label.toLowerCase()}`) }}</span>
             </div>
         </nav>
 

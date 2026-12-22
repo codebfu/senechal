@@ -80,7 +80,7 @@ function formatDay(value: string): string {
 }
 
 function formatDateTime(value: string | null): string {
-    if (value === null) return "Never";
+    if (value === null) return t("senechal.core.Overview.never");
     const date = new Date(value);
     const time = new Intl.DateTimeFormat(undefined, {
         hour: "2-digit",
@@ -240,13 +240,21 @@ onMounted(load);
                         <div>
                             <dt>{{ t("senechal.core.Overview.collection") }}</dt>
                             <dd :class="{ enabled: overview.telemetry.enabled }">
-                                {{ overview.telemetry.enabled ? "Enabled" : "Disabled" }}
+                                {{
+                                    overview.telemetry.enabled
+                                        ? t("senechal.core.Overview.enabled")
+                                        : t("senechal.core.Overview.disabled")
+                                }}
                             </dd>
                         </div>
                         <div>
                             <dt>{{ t("senechal.core.Overview.export") }}</dt>
                             <dd :class="{ enabled: overview.telemetry.exportEnabled }">
-                                {{ overview.telemetry.exportEnabled ? "Enabled" : "Disabled" }}
+                                {{
+                                    overview.telemetry.exportEnabled
+                                        ? t("senechal.core.Overview.enabled")
+                                        : t("senechal.core.Overview.disabled")
+                                }}
                             </dd>
                         </div>
                         <div>

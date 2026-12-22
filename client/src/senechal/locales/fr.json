@@ -446,7 +446,11 @@
         "core": {
             "AdminNav": {
                 "admin_panel": "Administration",
-                "main_app": "Application"
+                "main_app": "Application",
+                "section_overview": "Vue d'ensemble",
+                "section_users": "Utilisateurs",
+                "section_campaigns": "Campagnes",
+                "section_notifications": "Notifications"
             },
             "Campaigns": {
                 "name": "Nom",
@@ -480,7 +484,10 @@
                 "export": "Export",
                 "pending_events": "Événements en attente",
                 "exported_up_to": "Exporté jusqu'au",
-                "server_started": "Serveur démarré"
+                "server_started": "Serveur démarré",
+                "never": "Jamais",
+                "enabled": "Activée",
+                "disabled": "Désactivée"
             },
             "Users": {
                 "name": "Nom",
@@ -541,7 +548,11 @@
             "Dashboard": {
                 "log_out": "DÉCONNEXION",
                 "planarally_logo": "Logo",
-                "cross": "Fermer"
+                "cross": "Fermer",
+                "nav_games": "CAMPAGNES",
+                "nav_assets": "RESSOURCES",
+                "nav_settings": "PARAMÈTRES",
+                "nav_admin": "ADMINISTRATION"
             },
             "CreateGame": {
                 "create_a_new_campaign_from_scratch": "Créer une campagne vierge",
@@ -585,7 +596,12 @@
                 "remove": "Supprimer",
                 "leave_2": "Quitter",
                 "failed_to_join_session": "Impossible de rejoindre la partie",
-                "what_should_the_new_name_be": "Nouveau nom de la campagne ?"
+                "what_should_the_new_name_be": "Nouveau nom de la campagne ?",
+                "confirm_remove": "Recopiez le nom de la campagne pour confirmer : {name}",
+                "removing_campaign": "Suppression de la campagne",
+                "name_mismatch": "Le nom ne correspond pas !",
+                "leaving": "Quitter {name} !",
+                "are_you_sure": "Vous êtes sûr ?"
             },
             "ImportGame": {
                 "import_a_campaign": "Importer une campagne",

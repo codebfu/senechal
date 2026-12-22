@@ -121,16 +121,19 @@ async function leaveOrDelete(): Promise<void> {
     const isOwner = state.focussed.creator === coreStore.state.username;
     if (isOwner) {
         const name = await modals.prompt(
-            `Type the room name to confirm: ${state.focussed.name}`,
-            "Removing Campaign",
+            t("senechal.core.GameList.confirm_remove", { name: state.focussed.name }),
+            t("senechal.core.GameList.removing_campaign"),
             (val) => ({
                 valid: val === state.focussed?.name,
-                reason: "Room name does not match!",
+                reason: t("senechal.core.GameList.name_mismatch"),
             }),
         );
         if (name !== state.focussed.name) return;
     } else {
-        const answer = await modals.confirm(`Leaving ${state.focussed.name}!`, "Are you sure?");
+        const answer = await modals.confirm(
+            t("senechal.core.GameList.leaving", { name: state.focussed.name }),
+            t("senechal.core.GameList.are_you_sure"),
+        );
         if (answer !== true) return;
     }
     const response = await http.delete(`/api/rooms/${state.focussed.creator}/${state.focussed.name}`);

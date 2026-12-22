@@ -80,7 +80,7 @@ async function logout(): Promise<void> {
                             }"
                             @click="activate(section)"
                         >
-                            {{ section.nav }}
+                            {{ t(`senechal.core.Dashboard.nav_${section.nav.toLowerCase()}`) }}
                         </div>
                     </template>
                     <div style="flex-grow: 1; height: 10.4rem"></div>
