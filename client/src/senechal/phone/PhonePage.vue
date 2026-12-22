@@ -3,7 +3,8 @@
 // - choix du personnage (token) ;
 // - plateau de dés tirés par le serveur et derniers jets visibles par le joueur ;
 // - demande de prise de contrôle du MJ (accepter, refuser, reprendre la main) et « voir comme ».
-// La carte n'est pas affichée sur téléphone ; la fiche de personnage viendra au lot 3.
+// - fiche du personnage choisi (lot 3), en vue compacte ou complète.
+// La carte n'est pas affichée sur téléphone.
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
@@ -15,6 +16,7 @@ import { coreStore } from "../../store/core";
 
 import { answerOnPhone, connectPhone, disconnectPhone, phoneState, rollOnPhone, takeBackOnPhone } from "./connection";
 import { setPrefersFullView } from "./device";
+import PhoneSheet from "./PhoneSheet.vue";
 
 const { t } = useI18n();
 const toast = useToast();
@@ -179,6 +181,8 @@ function shareLabel(share: DiceRollRequest["shareWith"]): string {
             </label>
             <p v-if="phoneState.tokens.length === 0" class="small">{{ t("senechal.phone.no_token") }}</p>
         </section>
+
+        <PhoneSheet :token="token" :share-with="shareWith" @rolled="lastRollId = $event" />
 
         <!-- Dés -->
         <section class="card dice">

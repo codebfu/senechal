@@ -81,6 +81,35 @@
                 "dm": "MJ",
                 "none": "Moi seul",
                 "players": "Joueurs choisis"
+            },
+            "sheet": {
+                "none": "Pas de fiche pour ce token : ouvrir « Fiche de personnage » depuis la partie pour le créer ou l'importer.",
+                "compact": "Vue compacte",
+                "full": "Fiche complète",
+                "ac": "CA",
+                "hp": "PV",
+                "initiative": "Initiative",
+                "damage": "Dégâts",
+                "heal": "Soins",
+                "attacks": "Attaques",
+                "critical": "critique",
+                "slots": "Emplacements",
+                "slot_level": "niv. {level}",
+                "pact": "Pacte",
+                "saves": "Sauvegardes",
+                "save_of": "sauvegarde de {ability}",
+                "skills": "Compétences",
+                "abilities": "Caractéristiques",
+                "passive": "Perception passive {value}",
+                "speed": "vitesse {value} m",
+                "proficiency": "maîtrise {value}",
+                "conditions": "États",
+                "spells": "Sorts",
+                "cantrip": "mineur",
+                "inventory": "Inventaire",
+                "equipped": "équipé",
+                "auto_fail": "{label} : échec automatique (état)",
+                "concentration": "Concentration : sauvegarde de Constitution DD {dc}"
             }
         }
     }

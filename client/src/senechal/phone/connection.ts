@@ -144,3 +144,49 @@ export async function answerOnPhone(id: number, accept: boolean): Promise<void> 
 export async function takeBackOnPhone(id: number): Promise<void> {
     await emitTakeover("Senechal.Takeover.End", { id });
 }
+
+// Fiche de personnage (lot 3) : DataBlock « personnage » du mod senechal.sheet, attaché au token
+
+const SHEET = { source: "senechal.sheet", name: "personnage", category: "shape" } as const;
+
+export const phoneSheet = reactive({ shape: "", raw: null as string | null, loaded: false });
+
+interface DataBlockLoadResponse {
+    dataBlock: { data: string };
+}
+
+export async function loadSheet(shape: string): Promise<void> {
+    phoneSheet.shape = shape;
+    phoneSheet.loaded = false;
+    phoneSheet.raw = null;
+    if (shape === "") return;
+    const response = (await socket.emitWithAck("DataBlock.Load", { ...SHEET, shape })) as DataBlockLoadResponse | null;
+    if (phoneSheet.shape !== shape) return;
+    const data = response?.dataBlock.data;
+    phoneSheet.raw = data === undefined || data === "" ? null : data;
+    phoneSheet.loaded = true;
+}
+
+export function saveSheet(data: string): void {
+    if (phoneSheet.shape === "" || phoneSheet.raw === null) return;
+    phoneSheet.raw = data;
+    socket.emit("DataBlock.Save", { ...SHEET, shape: phoneSheet.shape, data });
+}
+
+// Modification faite ailleurs (ordinateur du joueur, MJ)
+socket.on(
+    "DataBlock.Saved",
+    (block: { source: string; name: string; category: string; shape?: string; data: string }) => {
+        if (block.source === SHEET.source && block.name === SHEET.name && block.shape === phoneSheet.shape) {
+            phoneSheet.raw = block.data;
+        }
+    },
+);
+
+export async function rollLabelled(
+    expression: string,
+    label: string,
+    shareWith: DiceRollRequest["shareWith"],
+): Promise<PhoneRoll> {
+    return rollOnPhone({ expression, input: label, shareWith, targets: [] });
+}

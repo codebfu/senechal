@@ -15,10 +15,12 @@
         "types": ["vite/client", "@intlify/unplugin-vue-i18n/messages"],
         "lib": ["esnext", "dom", "dom.iterable", "scripthost"],
         "skipLibCheck": true,
+        "resolveJsonModule": true,
         "noUncheckedIndexedAccess": true,
         "rootDir": "..",
         "paths": {
             "@planarally/mod-api": ["../mod-api/src/index.ts"],
+            "@senechal/*": ["../mods/packages/*/src/index.ts"],
             "vue": ["./node_modules/vue"]
         }
     },

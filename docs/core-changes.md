@@ -123,7 +123,7 @@ Sur un téléphone (écran tactile étroit), `/game/:creator/:room` redirige ver
 (retenu dans le navigateur, effacé par « Page téléphone » du menu). La page ouvre sa propre connexion Socket.IO et ne demande pas la carte :
 `Senechal.Phone.Info` (campagne, dés activés, tokens dont le joueur a l'accès complet), historique des dés, prises de contrôle.
 On y choisit son token, lance les dés (tirés par le serveur, partage tous / MJ / moi seul), voit les derniers jets et répond au MJ
-(accepter, refuser, reprendre la main ; le téléphone vibre à la demande). La fiche de personnage (vue compacte ou complète) viendra au lot 3,
+(accepter, refuser, reprendre la main ; le téléphone vibre à la demande). La fiche de personnage (vue compacte ou complète) est arrivée au lot 3 (voir plus bas),
 les jets demandés par le MJ au lot 4 (`server/src/api/socket/senechal/phone.py`, `client/src/senechal/phone/`).
 
 | Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
@@ -142,6 +142,17 @@ Chaque échec et chaque refus est journalisé (`Failed login for … from …`, 
 | Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
 |---|---|---|
 | `server/src/api/http/auth.py` | `login` : contrôle et comptage des échecs, journalisation, message d'échec en français (corps de la réponse) | Garder notre bloc dans `login` |
+
+### Lot 3 — fiche de personnage sur la page téléphone
+
+La page téléphone affiche la fiche du token choisi (DataBlock `personnage` du mod `senechal.sheet`), en vue compacte ou
+complète au choix du joueur, avec les mêmes calculs que le mod : le client importe les paquets `@senechal/character`,
+`@senechal/rules-5e` et `@senechal/srd-data` par des alias (comme `@planarally/mod-api`). Ils ne sont chargés que par
+la page téléphone (morceau séparé du build). Les modifications passent par `DataBlock.Save` et suivent `DataBlock.Saved`.
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `client/vite.config.ts`, `client/tsconfig.json` | Alias `@senechal/*` vers `mods/packages/*/src`, `resolveJsonModule` | Garder nos lignes |
 
 ## Plusieurs administrateurs
 

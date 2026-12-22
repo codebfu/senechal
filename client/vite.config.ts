@@ -70,6 +70,11 @@ export default defineConfig({
                 find: "@planarally/mod-api",
                 replacement: fileURLToPath(new URL("../mod-api/src/index.ts", import.meta.url)),
             },
+            // Sénéchal : paquets de règles partagés avec les mods (fiche sur la page téléphone)
+            ...["character", "rules-5e", "srd-data"].map((name) => ({
+                find: `@senechal/${name}`,
+                replacement: fileURLToPath(new URL(`../mods/packages/${name}/src/index.ts`, import.meta.url)),
+            })),
             {
                 find: new RegExp("^vue$"),
                 replacement: viteEnv.VITE_VUE_URL.startsWith(".")
