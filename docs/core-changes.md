@@ -36,7 +36,7 @@ Il sert à garder les fusions avec PlanarAlly prévisibles : chaque modification
 | `mod-api/package.json`, `mod-api/package-lock.json` | `@types/node` 26, Vite 8.4.5 | Idem |
 | `server/pyproject.toml`, `server/uv.lock` | python-socketio 5.20.0, python-engineio 4.15.3, ruff 0.17.8 ; dépendances indirectes mises à jour ; pytest 9.2.0 (dev) et section `[tool.pytest.ini_options]` pour les tests Sénéchal (`server/tests/`) | Reprendre les versions les plus récentes, garder pytest et sa section, puis `uv lock --upgrade` |
 
-## Modifications du cœur (C1 à C10)
+## Modifications du cœur (C1 à C11)
 
 Les modifications du cœur prévues dans `docs/PLAN.md` (section 3.4). Le code Sénéchal est rangé à part autant que possible :
 `server/src/senechal/`, `server/src/api/socket/senechal/`, `client/src/senechal/` ; les fichiers d'origine n'appellent que ce code.
@@ -182,6 +182,24 @@ plus cliquables. Le menu ne remonte plus que du dépassement, sans passer au-des
 | Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
 |---|---|---|
 | `client/src/core/components/contextMenu/ContextMenu.vue` | Calcul de `deltaTop` | Garder notre ligne |
+
+### Personnage créé par le joueur (C11)
+
+La fiche est attachée à un token : sans token donné par le MJ, un joueur ne pouvait rien créer. Le bouton « Mon personnage » du mod
+`senechal.sheet` (joueurs seulement) appelle `ui.characters.getOwn()` : le serveur renvoie le personnage du joueur, ou crée un
+personnage de PlanarAlly sans calque (« pas encore sur la carte »). Un seul par joueur et par campagne (table `senechal_player_character`) ;
+un token du MJ qui a déjà une fiche est repris. Le joueur ou le MJ le glisse ensuite depuis la liste « Personnages ».
+Le token porte le nom du joueur, puis celui de la fiche une fois créée. Le MJ peut changer son image avec l'onglet des variantes.
+Code : `server/src/senechal/characters.py`, `server/src/api/socket/senechal/character.py`, `client/src/senechal/characters/`.
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `mod-api/src/index.ts` | `MenuButton.playerOnly` et `ui.characters.getOwn` | Garder nos lignes |
+| `client/src/mods/hostApi.ts` | Branche `getOwn` | Garder notre ligne |
+| `client/src/game/ui/menu/MenuBar.vue` | Boutons réservés aux joueurs | Garder notre condition |
+| `client/src/game/ui/menu/Characters.vue` | Un joueur peut glisser son personnage non posé ; « Supprimer » est réservé au MJ | Garder `canDrag` et le `return` avant la suppression |
+| `server/src/api/socket/character.py` | `Character.Remove` réservé au MJ (la fiche serait perdue) | Garder notre condition |
+| `server/src/api/socket/shape/__init__.py` | `Shapes.Location.Move` accepte un joueur qui pose son personnage sur sa carte | Garder nos deux conditions |
 
 ## Plusieurs administrateurs
 

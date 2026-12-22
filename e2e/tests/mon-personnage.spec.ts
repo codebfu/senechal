@@ -71,10 +71,11 @@ test("un joueur crée son personnage sans le MJ, puis le pose sur la carte", asy
     // Le joueur glisse son personnage sur la carte ; il ne peut pas le supprimer
     await page.getByRole("button", { name: "Personnages", exact: true }).click();
     const personnage = page.locator(".character");
-    await expect(personnage.locator(".location")).toBeVisible();
+    await expect(personnage.locator(".location")).toHaveText("Pas encore sur la carte");
     await personnage.locator("button.actions").click();
-    await expect(page.getByText("Fiche de personnage", { exact: true })).toBeVisible();
-    await expect(page.getByText("Supprimer", { exact: false })).toHaveCount(0);
+    const menu = page.locator(".ContextMenu:visible");
+    await expect(menu).toContainText("Fiche de personnage");
+    await expect(menu).not.toContainText("Supprimer");
     await page.keyboard.press("Escape");
     await page.mouse.click(700, 100);
     const taille = page.viewportSize()!;

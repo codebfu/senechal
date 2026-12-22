@@ -1,4 +1,18 @@
 {
+    "game": {
+        "ui": {
+            "menu": {
+                "Characters": {
+                    "actions": "Actions",
+                    "focus": "Aller au personnage",
+                    "remove": "Supprimer le personnage",
+                    "remove_title": "Suppression du personnage",
+                    "remove_prompt": "Voulez-vous vraiment supprimer le personnage {name} ?",
+                    "not_placed": "Pas encore sur la carte"
+                }
+            }
+        }
+    },
     "senechal": {
         "dice": {
             "server_error": "Le serveur n'a pas pu lancer les dés",
