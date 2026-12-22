@@ -5,6 +5,7 @@ import { useToast } from "vue-toastification";
 import { assetSystem } from "..";
 import { map } from "../../core/iter";
 import type { DropAssetInfo } from "../../game/dropAsset";
+import { i18n } from "../../i18n"; // Sénéchal (C12)
 import type { AssetEntryId } from "../models";
 import { assetState } from "../state";
 
@@ -60,7 +61,7 @@ async function onDrop(event: DragEvent): Promise<void> {
     hideDropZone();
     const currentFolder = assetState.currentFolder.value;
     if (!canEdit(currentFolder)) {
-        toast.error("You do not have permission to do this.");
+        toast.error(i18n.global.t("senechal.core.drag.no_permission"));
         return;
     }
 
@@ -137,7 +138,7 @@ async function stopDrag(event: DragEvent, target: AssetEntryId): Promise<void> {
     (event.target as HTMLElement).classList.remove("inode-hovered");
 
     if (!canEdit(target)) {
-        if (!assetState.raw.selected.includes(target)) toast.error("You do not have permission to do this.");
+        if (!assetState.raw.selected.includes(target)) toast.error(i18n.global.t("senechal.core.drag.no_permission"));
     } else {
         if (draggingSelection) {
             if (assetState.raw.selected.includes(target)) return;

@@ -29,14 +29,12 @@ const filteredUsers = computed(() => {
 });
 
 async function reset(name: string): Promise<void> {
-    const ok = window.confirm(`Are you sure you want to reset ${name}'s password?`);
+    const ok = window.confirm(t("senechal.core.Users.confirm_reset", { name }));
     if (ok) {
         const newPw = (await socket.emitWithAck("Users.Reset", name)) as string | false;
         if (newPw !== false) {
             await navigator.clipboard.writeText(newPw);
-            window.alert(
-                `New password is: ${newPw}\nMake sure that the user changes it manually\nIt has been copied to your clipboard`,
-            );
+            window.alert(t("senechal.core.Users.new_password", { password: newPw }));
         } else {
             window.alert(t("senechal.core.Users.password_reset_failed"));
         }
@@ -44,7 +42,7 @@ async function reset(name: string): Promise<void> {
 }
 
 async function remove(name: string): Promise<void> {
-    const check = window.prompt(`To confirm user "${name}" removal repeat the username below:`);
+    const check = window.prompt(t("senechal.core.Users.confirm_remove", { name }));
     if (check === name) {
         const success = (await socket.emitWithAck("Users.Remove", name)) as boolean;
         if (success) {
@@ -59,16 +57,14 @@ async function remove(name: string): Promise<void> {
 async function addUser(): Promise<void> {
     const name = window.prompt(t("senechal.core.Users.enter_the_username_of_the_new"));
     if (name === null || name.length === 0) {
-        window.alert("Username cannot be empty");
+        window.alert(t("senechal.core.Users.empty_username"));
     } else if (users.value.some((u) => u.name.toLowerCase() === name.toLowerCase())) {
         window.alert(t("senechal.core.Users.a_user_with_this_name_already"));
     } else {
         const newPw = (await socket.emitWithAck("Users.Add", name)) as string | false;
         if (newPw !== false) {
             await navigator.clipboard.writeText(newPw);
-            window.alert(
-                `New password is: ${newPw}\nMake sure that the user changes it manually\nIt has been copied to your clipboard`,
-            );
+            window.alert(t("senechal.core.Users.new_password", { password: newPw }));
         } else {
             window.alert(t("senechal.core.Users.user_creation_failed"));
         }

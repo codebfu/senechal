@@ -24,7 +24,7 @@ const toast = useToast();
 socket.on("Mods.Room.Replaced", (data: ApiModReplace) => {
     replaceRoomMod(data.mod).catch((error: unknown) => {
         console.error("Failed to replace mod", data.mod.tag, error);
-        toast.error(`Failed to load mod ${data.mod.tag}`, { timeout: false });
+        toast.error(i18n.global.t("senechal.core.mods.load_failed", { mod: data.mod.tag }), { timeout: false });
     });
 });
 

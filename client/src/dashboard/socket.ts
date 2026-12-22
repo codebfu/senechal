@@ -24,7 +24,7 @@ socket.on("Campaign.Import.Done", (data: { success: true } | { success: false; r
     if (data.success) {
         toast.info(i18n.global.t("senechal.core.socket.a_campaign_import_just_finished"));
     } else {
-        toast.error(`Something went wrong with the campaign import :( (${data.reason})`, {
+        toast.error(i18n.global.t("senechal.core.socket.import_failed", { reason: data.reason }), {
             timeout: false,
         });
     }

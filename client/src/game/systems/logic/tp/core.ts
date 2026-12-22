@@ -2,6 +2,7 @@ import { POSITION, useToast } from "vue-toastification";
 
 import { toArrayP, toGP } from "../../../../core/geometry";
 import type { LocalId, GlobalId } from "../../../../core/id";
+import { i18n } from "../../../../i18n"; // Sénéchal (C12)
 import { sendRequest } from "../../../api/emits/logic";
 import { sendSetPlayersPosition } from "../../../api/emits/players";
 import { requestShapeInfo, sendShapesMove } from "../../../api/emits/shape/core";
@@ -49,10 +50,10 @@ export async function validateTeleport(
         await teleport(tp, toZone, shapesToMove);
     } else {
         if (access === Access.Disabled) {
-            toast.error("You don't have permission to use this TP zone.");
+            toast.error(i18n.global.t("senechal.core.tp.no_permission"));
             return;
         } else if (access === Access.Request) {
-            toast.info("Request to use teleport zone sent", {
+            toast.info(i18n.global.t("senechal.core.tp.request_sent"), {
                 position: POSITION.TOP_RIGHT,
             });
         }
@@ -66,7 +67,7 @@ export async function validateTeleport(
                 logic: "tp",
             });
         } else {
-            toast.error("Something went wrong while using this tp zone :(");
+            toast.error(i18n.global.t("senechal.core.tp.failed"));
         }
     }
 }

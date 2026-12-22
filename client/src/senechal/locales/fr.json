@@ -498,7 +498,11 @@
                 "account_removal_failed": "La suppression du compte a échoué",
                 "enter_the_username_of_the_new": "Nom d'utilisateur du nouveau compte :",
                 "a_user_with_this_name_already": "Un utilisateur porte déjà ce nom",
-                "user_creation_failed": "La création de l'utilisateur a échoué"
+                "user_creation_failed": "La création de l'utilisateur a échoué",
+                "confirm_reset": "Réinitialiser le mot de passe de {name} ?",
+                "new_password": "Nouveau mot de passe : {password}\nDemandez à l'utilisateur de le changer.\nIl a été copié dans le presse-papiers.",
+                "confirm_remove": "Pour confirmer la suppression de « {name} », recopiez son nom d'utilisateur :",
+                "empty_username": "Le nom d'utilisateur ne peut pas être vide"
             },
             "AssetListCore": {
                 "you_are_browsing_files_that_are": "Vous parcourez des fichiers d'un dossier partagé avec vous",
@@ -547,7 +551,8 @@
                 "create": "CRÉER",
                 "campaign_logo_preview": "Aperçu du logo de la campagne",
                 "fill_in_a_name": "Indiquez un nom !",
-                "a_campaign_with_that_name_already": "Une campagne porte déjà ce nom !"
+                "a_campaign_with_that_name_already": "Une campagne porte déjà ce nom !",
+                "unknown_error": "Erreur inattendue ({status})"
             },
             "CreateSwitcher": {
                 "create_a_new_campaign": "Créer une campagne",
@@ -601,13 +606,15 @@
                 "password_changed_successfully": "Mot de passe modifié"
             },
             "socket": {
-                "a_campaign_import_just_finished": "Un import de campagne vient de se terminer !"
+                "a_campaign_import_just_finished": "Un import de campagne vient de se terminer !",
+                "import_failed": "L'import de la campagne a échoué ({reason})"
             },
             "logic": {
                 "request_declined_by_dm": "Demande refusée par le MJ"
             },
             "mods": {
-                "failed_to_reload_dev_mods": "Impossible de recharger les mods de développement"
+                "failed_to_reload_dev_mods": "Impossible de recharger les mods de développement",
+                "load_failed": "Impossible de charger le mod {mod}"
             },
             "index": {
                 "request_to_open_door_sent": "Demande d'ouverture de porte envoyée"
@@ -737,6 +744,14 @@
             "TrackerInput": {
                 "absolute_mode": "Mode absolu",
                 "relative_mode": "Mode relatif"
+            },
+            "drag": {
+                "no_permission": "Vous n'avez pas le droit de faire cela."
+            },
+            "tp": {
+                "no_permission": "Vous n'avez pas le droit d'utiliser cette zone de téléportation.",
+                "request_sent": "Demande d'utilisation de la zone de téléportation envoyée",
+                "failed": "L'utilisation de cette zone de téléportation a échoué"
             }
         }
     },

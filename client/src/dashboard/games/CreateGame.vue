@@ -43,7 +43,7 @@ async function create(): Promise<void> {
     } else if (response.statusText === "Conflict") {
         toast.error(t("senechal.core.CreateGame.a_campaign_with_that_name_already"));
     } else {
-        toast.error(`An unknown error occured :( ${response.statusText})`);
+        toast.error(t("senechal.core.CreateGame.unknown_error", { status: response.statusText }));
     }
 }
 
