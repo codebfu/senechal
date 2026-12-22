@@ -29,6 +29,7 @@ import { locationSettingsState } from "../../game/systems/settings/location/stat
 import { visionState } from "../../game/vision/state";
 import { i18n } from "../../i18n";
 
+import { getImageName } from "./scale";
 import { MapImportError, type ImportedMap, type MapDoor, type MapPoint, type MapWall } from "./types";
 
 const LOCATION_TIMEOUT = 30_000;
@@ -123,7 +124,7 @@ export async function placeMap(
 ): Promise<void> {
     // L'image part en premier : en cas d'échec, aucun lieu vide n'est créé
     const files = new DataTransfer();
-    files.items.add(image);
+    files.items.add(new File([image], getImageName(map, image.name), { type: image.type }));
     const [entry] = await assetSystem.upload(files.files, {
         target: () => assetState.raw.root,
         newDirectories: [i18n.global.t("senechal.maps.folder")],

@@ -169,13 +169,17 @@ Le MJ importe une carte depuis le menu « Importer une carte », ou en déposant
 ou scène Foundry (`.json`). La carte va dans un nouveau lieu ou dans le lieu actuel, à la taille de la grille, avec ses murs, ses portes (ouvertes et fermées d'un clic par le MJ) et ses lumières.
 L'image d'une scène Foundry est demandée quand le fichier n'en contient que le chemin. Limites : seul le niveau de départ d'une scène Foundry à plusieurs niveaux est importé ;
 les murs à sens unique bloquent des deux côtés ; l'alignement des grilles hexagonales est à vérifier ; dessins, tokens, notes et sons sont ignorés.
-Tout est côté client (`client/src/senechal/maps/`) ; l'envoi de fichiers `.dd2vtt` par le gestionnaire de ressources de PlanarAlly reste inchangé.
+La taille en cases, lue dans le fichier, est modifiable dans la fenêtre d'import : murs, portes et lumières suivent.
+L'import est côté client (`client/src/senechal/maps/`). L'envoi de fichiers `.dd2vtt` par le gestionnaire de ressources de PlanarAlly reste possible : l'image est alors posée seule, à la taille en cases
+du fichier (et non plus selon ses pixels et le zoom), comme les images du dossier « Cartes importées », dont le nom contient cette taille ; murs et lumières s'ajoutent depuis les propriétés de la forme, onglet « Extra ».
+Une carte déjà posée se redimensionne avec l'outil « Carte » (mode construction, calque « map »), qui ne déplace que l'image : la redimensionner avant d'ajouter ses murs.
 
 | Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
 |---|---|---|
 | `client/src/game/Game.vue` | Monte `MapImport` | Garder nos lignes |
 | `client/src/game/ui/menu/MenuBar.vue` | Entrée « Importer une carte » (MJ) | Garder nos lignes |
-| `client/src/game/dropAsset.ts` | Un fichier de carte déposé par le MJ ouvre l'import | Garder l'appel à `importDroppedMap` |
+| `client/src/game/dropAsset.ts` | Un fichier de carte déposé par le MJ ouvre l'import ; une ressource `.dd2vtt` est posée à sa taille en cases | Garder les appels à `importDroppedMap` et `getMapCells` |
+| `server/src/api/socket/asset_manager/core.py` | `Asset.GetExtraData` répond même si la carte a été envoyée par un autre utilisateur ; une même image peut être envoyée seule et dans une carte (l'envoi échouait) | Garder le `.get(user_id)`, et `kind` dans les `defaults` de `handle_regular_file` |
 
 ## Workflows GitHub hérités
 

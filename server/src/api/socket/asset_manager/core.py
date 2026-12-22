@@ -191,7 +191,8 @@ async def get_asset_extra_data(sid: str, asset_id: int):
         return
     ddraft_data = json.loads(asset.kind_specific_data)
     user_id = str(user.id)
-    if not ddraft_data[user_id]:
+    # Sénéchal : la carte peut avoir été envoyée par un autre utilisateur
+    if not ddraft_data.get(user_id):
         return
     return ddraft_data[user_id][-1]
 
@@ -274,9 +275,12 @@ async def handle_regular_file(
 
     asset, created = Asset.get_or_create(
         file_hash=hashname,
-        kind=kind,
-        defaults={"extension": extension, "file_size": len(data)},
+        defaults={"kind": kind, "extension": extension, "file_size": len(data)},
     )
+    # Sénéchal : la même image peut être envoyée seule, puis dans une carte (ou l'inverse)
+    if kind == "ddraft" and asset.kind != kind:
+        asset.kind = kind
+        asset.save()
     if created:
         await asset.generate_thumbnails()
 
