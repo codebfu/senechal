@@ -1,0 +1,12 @@
+# Sénéchal already refuses logins after 5 failures in 15 minutes (C8);
+# fail2ban bans at the firewall the addresses that keep trying: 10 failures in an hour, banned for 6 hours.
+# Installed as /etc/fail2ban/jail.d/senechal.local by installer.sh. SSH is covered by the sshd jail of the server.
+[senechal]
+enabled = true
+port = http,https
+filter = senechal
+logpath = /var/log/apache2/senechal-access.log
+backend = auto
+maxretry = 10
+findtime = 1h
+bantime = 6h

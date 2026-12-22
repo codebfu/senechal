@@ -124,6 +124,48 @@ else
     fi
 fi
 
+etape "Sauvegardes quotidiennes (systemd)"
+for unite in senechal-sauvegarde.service senechal-sauvegarde.timer; do
+    fichier="$(mktemp)"
+    sed -e "s#/opt/senechal#$DEPOT#g" "$DEPOT/deploy/systemd/$unite" > "$fichier"
+    if cmp -s "$fichier" "/etc/systemd/system/$unite"; then
+        echo "$unite inchangé"
+    else
+        install -m 644 "$fichier" "/etc/systemd/system/$unite"
+        echo "$unite installé"
+    fi
+    rm -f "$fichier"
+done
+systemctl daemon-reload
+systemctl enable --now -q senechal-sauvegarde.timer
+echo "prochaine sauvegarde : $(systemctl show -P NextElapseUSecRealtime senechal-sauvegarde.timer)"
+
+etape "fail2ban (connexions à Sénéchal)"
+if ! command -v fail2ban-client > /dev/null; then
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -q fail2ban > /dev/null
+fi
+change=0
+for paire in "filtre-senechal.conf:/etc/fail2ban/filter.d/senechal.conf" "jail-senechal.local:/etc/fail2ban/jail.d/senechal.local"; do
+    source_f="$DEPOT/deploy/fail2ban/${paire%%:*}"
+    cible_f="${paire#*:}"
+    if ! cmp -s "$source_f" "$cible_f"; then
+        install -m 644 "$source_f" "$cible_f"
+        change=1
+    fi
+done
+touch /var/log/apache2/senechal-access.log
+if [ "$change" = 1 ]; then
+    if fail2ban-client -t > /dev/null; then
+        systemctl reload-or-restart fail2ban
+        echo "jail senechal installé"
+    else
+        rm -f /etc/fail2ban/filter.d/senechal.conf /etc/fail2ban/jail.d/senechal.local
+        echec "configuration fail2ban invalide, jail senechal retiré"
+    fi
+else
+    echo "jail senechal inchangé"
+fi
+
 etape "Vérification HTTPS"
 for _ in $(seq 10); do
     if curl -fsS --resolve "$DOMAINE:443:127.0.0.1" "https://$DOMAINE/api/version" > /dev/null 2>&1; then break; fi

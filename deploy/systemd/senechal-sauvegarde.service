@@ -1,0 +1,11 @@
+# Daily backup of Sénéchal (deploy/sauvegarde.sh), started by senechal-sauvegarde.timer. Installed by installer.sh.
+[Unit]
+Description=Sauvegarde de Senechal
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/senechal/deploy/sauvegarde.sh
+Nice=10
+IOSchedulingClass=idle

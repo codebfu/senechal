@@ -365,7 +365,7 @@ Dependabot (intégré à GitHub) propose chaque semaine les mises à jour ; les 
 - Comptes identifiant / mot de passe (PlanarAlly, bcrypt). **Inscriptions fermées** (`allow_signups = false`) dès l'installation : un seul compte `admin`, créé par `deploy/installer.sh`, crée les comptes du MJ et des joueurs depuis la page d'administration.
 - CORS restreint à l'adresse publique ; aucune statistique envoyée aux serveurs de PlanarAlly.
 - Journaux Docker bornés (`max-size` 50m × `max-file` 3).
-- Reste à faire au lot 6 : limitation des tentatives de connexion (fail2ban), sauvegardes quotidiennes automatiques avec rétention et restauration testée (la commande de sauvegarde manuelle est dans `deploy/README.md`).
+- Lot 6 : jail fail2ban `senechal` (en plus de la limite intégrée et du jail `sshd` existant), sauvegardes quotidiennes locales sur dedi02 (7 quotidiennes, 4 hebdomadaires) et restauration, décrites dans `deploy/README.md`.
 
 ## 10. Aspects légaux
 

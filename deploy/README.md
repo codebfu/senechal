@@ -113,11 +113,38 @@ Le `config.toml` du serveur n'est jamais écrasé : une nouvelle option de `conf
 
 ## Sauvegarde
 
-Tout l'état du serveur est dans `/var/lib/senechal` : la base `data/planar.sqlite`, la configuration et les images.
-Pour une copie cohérente de la base sans arrêter le serveur :
+Tout l'état du serveur est dans `/var/lib/senechal` : la base `data/planar.sqlite`, la configuration, les images et
+les mods installés. `installer.sh` installe une sauvegarde automatique : le minuteur `senechal-sauvegarde.timer` lance
+`deploy/sauvegarde.sh` chaque nuit vers 4 h 30 (ou au démarrage si le serveur était éteint à cette heure-là).
 
-```sh
-docker exec senechal /planarally/.venv/bin/python -c "import sqlite3; sqlite3.connect('data/planar.sqlite').backup(sqlite3.connect('data/sauvegarde.sqlite'))"
-```
+- La base est copiée à chaud (API de sauvegarde de SQLite) et vérifiée (`PRAGMA integrity_check`) : les joueurs
+  peuvent rester connectés.
+- Archive `senechal-AAAA-MM-JJ_HHMMSS.tar.zst` (base, `config.toml`, images, mods) dans
+  `/var/backups/senechal/quotidiennes`, lisible par root seulement ; celle du dimanche est aussi gardée dans
+  `hebdomadaires`. On garde les 7 dernières quotidiennes et les 4 dernières hebdomadaires.
+- Les sauvegardes restent sur dedi02 : elles protègent d'une erreur de manipulation ou d'une mise à jour ratée,
+  pas d'une perte du serveur.
 
-puis copier `/var/lib/senechal/data/sauvegarde.sqlite` et le dossier `/var/lib/senechal/assets`.
+| Besoin | Commande (en root) |
+|---|---|
+| Sauvegarder tout de suite | `systemctl start senechal-sauvegarde` (ou `bash /opt/senechal/deploy/sauvegarde.sh`) |
+| Résultat de la dernière sauvegarde | `journalctl -u senechal-sauvegarde -n 20` |
+| Prochaine sauvegarde | `systemctl list-timers senechal-sauvegarde.timer` |
+| Lister les sauvegardes | `ls -lh /var/backups/senechal/quotidiennes /var/backups/senechal/hebdomadaires` |
+| Restaurer | `bash /opt/senechal/deploy/restaurer.sh /var/backups/senechal/quotidiennes/<archive>.tar.zst` |
+
+`restaurer.sh` vérifie l'archive et la base avant de toucher à quoi que ce soit, garde les données actuelles dans
+`/var/backups/senechal/avant-restauration-*.tar.zst`, arrête le conteneur quelques secondes, remet les données et
+vérifie que le serveur répond. Ces copies de sécurité ne sont pas supprimées automatiquement.
+
+## Protection des connexions
+
+Le serveur refuse les connexions après 5 échecs en 15 minutes, depuis une même adresse ou pour un même compte (C8).
+En plus, `installer.sh` installe un jail fail2ban `senechal` : 10 échecs de connexion en une heure (réponses 401 ou
+429 à `POST /api/login` dans `/var/log/apache2/senechal-access.log`) bannissent l'adresse au pare-feu pendant 6 heures.
+SSH est protégé par le jail `sshd` déjà actif sur dedi02.
+
+| Besoin | Commande (en root) |
+|---|---|
+| État du jail | `fail2ban-client status senechal` |
+| Débannir une adresse | `fail2ban-client set senechal unbanip <adresse>` |
