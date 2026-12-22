@@ -5,3 +5,5 @@ export * from "./creation";
 export * from "./creature";
 export * from "./combat";
 export * from "./requests";
+export * from "./content";
+export * from "./campaign";

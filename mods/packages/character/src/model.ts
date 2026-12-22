@@ -2,6 +2,7 @@
 // et l'état de jeu (PV, ressources, états), séparés pour que la mise à jour d'un import garde l'état.
 
 import type { Abilities, Ability, CharacterState, Condition, Effect, Proficiency, Skill } from "@senechal/rules-5e";
+import type { Monster } from "@senechal/srd-data";
 
 /**
  * Référence à un contenu : `srd` est l'identifiant dans le SRD 5.2.1 ; sans `srd`, c'est un contenu maison
@@ -70,11 +71,21 @@ export interface CharacterBuild {
     overrides: Record<string, number>;
 }
 
+export interface ShapeChange {
+    kind: "wild" | "polymorph";
+    monster: string;
+    name: string;
+    /** Copy of a homebrew stat block. */
+    statBlock?: Monster;
+}
+
 export interface PlayState extends CharacterState {
     conditions: Condition[];
     /** Remaining rounds of timed conditions, decremented at the end of the character's turn. */
     conditionRounds?: Partial<Record<Condition, number>>;
     activeEffects: Effect[];
+    /** Wild Shape or Polymorph: the beast whose statistics replace the character's. */
+    shape?: ShapeChange | null;
     heroicInspiration: boolean;
     notes: string;
 }

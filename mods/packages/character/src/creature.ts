@@ -20,7 +20,9 @@ import {
     modifiersFor,
     resolveNumber,
 } from "@senechal/rules-5e";
-import { type Monster, type MonsterAction, label, srd } from "@senechal/srd-data";
+import { type Monster, type MonsterAction, label } from "@senechal/srd-data";
+
+import { monsterData } from "./content";
 
 export interface Creature {
     version: 1;
@@ -33,6 +35,8 @@ export interface Creature {
     activeEffects: Effect[];
     /** Remaining rounds of timed conditions, decremented at the end of the creature's turn. */
     conditionRounds?: Partial<Record<Condition, number>>;
+    /** Copy of a homebrew stat block, so the creature survives the deletion of the homebrew entry. */
+    statBlock?: Monster;
     /** Values typed in by the DM for a creature without SRD data (or to override it). */
     custom?: { ac?: number; abilities?: Partial<Abilities>; initiative?: number };
 }
@@ -69,14 +73,13 @@ export interface EvaluatedCreature {
     proficiency: number;
 }
 
-const monsterById = new Map(srd.monsters.map((monster) => [monster.id, monster]));
-
 export function findMonster(id: string | null): Monster | undefined {
-    return id === null ? undefined : monsterById.get(id);
+    return monsterData(id);
 }
 
 export function newCreature(monster: Monster, name = label(monster.name)): Creature {
     return {
+        ...(monster.id.startsWith("hb-") ? { statBlock: monster } : {}),
         version: 1,
         monster: monster.id,
         name,
@@ -149,7 +152,10 @@ export function proficiencyForCr(cr: number): number {
     return Math.max(2, Math.floor((Math.max(cr, 1) - 1) / 4) + 2);
 }
 
-export function evaluateCreature(creature: Creature, monster = findMonster(creature.monster)): EvaluatedCreature {
+export function evaluateCreature(
+    creature: Creature,
+    monster = findMonster(creature.monster) ?? creature.statBlock,
+): EvaluatedCreature {
     const abilities = {
         ...(monster?.abilities ?? { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 }),
         ...creature.custom?.abilities,

@@ -14,8 +14,10 @@ import {
     modifier,
     weaponAttack,
 } from "@senechal/rules-5e";
-import { type Equipment, srd } from "@senechal/srd-data";
+import { type Equipment, type Monster, srd } from "@senechal/srd-data";
 
+import { equipmentData, homebrewEffects, monsterData } from "./content";
+import { monsterActions } from "./creature";
 import type { Character, CharacterBuild } from "./model";
 
 export interface Term {
@@ -46,7 +48,6 @@ export interface EvaluatedCharacter {
     effects: Effect[];
 }
 
-const equipmentById = new Map(srd.equipment.map((item) => [item.id, item]));
 const classById = new Map(srd.classes.map((klass) => [klass.id, klass]));
 
 function effect(id: string, name: string, modifiers: Effect["modifiers"]): Effect {
@@ -132,7 +133,7 @@ function equipped(build: CharacterBuild): { armor: Armor | null; armorItem: Equi
     let shield = false;
     for (const item of build.inventory) {
         if (!item.equipped || item.disabled || item.srd === undefined) continue;
-        const data = equipmentById.get(item.srd);
+        const data = equipmentData(item.srd);
         if (data?.armorClass === null || data?.armorClass === undefined) continue;
         if (data.id === "shield") {
             shield = true;
@@ -189,9 +190,23 @@ function abilityScores(build: CharacterBuild): { scores: Abilities; breakdowns: 
 
 export function evaluate(character: Character): EvaluatedCharacter {
     const { build, play } = character;
-    const { scores, breakdowns: abilityBreakdowns } = abilityScores(build);
+    const { scores: own, breakdowns: abilityBreakdowns } = abilityScores(build);
     const { armor, armorItem, shield } = equipped(build);
-    const effects = [...automaticEffects(build, armor), ...build.customEffects, ...play.activeEffects];
+    const beast = play.shape ? (monsterData(play.shape.monster) ?? play.shape.statBlock) : undefined;
+    // Wild Shape keeps Intelligence, Wisdom and Charisma; Polymorph replaces every ability.
+    const scores: Abilities =
+        beast === undefined
+            ? own
+            : play.shape!.kind === "polymorph"
+              ? { ...beast.abilities }
+              : { ...own, str: beast.abilities.str, dex: beast.abilities.dex, con: beast.abilities.con };
+    const effects = [
+        ...automaticEffects(build, beast === undefined ? armor : null),
+        ...homebrewEffects(build),
+        ...build.customEffects,
+        ...play.activeEffects,
+        ...(beast === undefined ? [] : [shapeEffect(beast)]),
+    ];
     const speciesData = srd.species.find((species) => species.id === build.species?.srd)?.data as
         | { speed?: number }
         | undefined;
@@ -226,10 +241,10 @@ export function evaluate(character: Character): EvaluatedCharacter {
 
     const hpTerms: Term[] = [{ label: "dés de vie et Con", value: sheet.hpMax }];
 
-    const attacks: Attack[] = [];
-    for (const item of build.inventory) {
+    const attacks: Attack[] = beast === undefined ? [] : beastAttacks(beast);
+    for (const item of beast === undefined ? build.inventory : []) {
         if (item.disabled || item.srd === undefined) continue;
-        const data = equipmentById.get(item.srd);
+        const data = equipmentData(item.srd);
         if (!data?.damage) continue;
         const attack = weaponAttack(
             {
@@ -285,4 +300,37 @@ function armorProficiency(build: CharacterBuild, item: Equipment): boolean {
     if (item.categories.includes("medium-armor")) return proficiencies.has("medium-armor");
     if (item.categories.includes("heavy-armor")) return proficiencies.has("heavy-armor");
     return true;
+}
+
+/** Walking speed of a stat block in meters (« 40 ft. » → 12). */
+export function walkSpeed(monster: Monster): number {
+    const walk = monster.speed.walk;
+    const feet = typeof walk === "string" ? Number.parseInt(walk, 10) : Number.NaN;
+    return Number.isNaN(feet) ? 9 : Math.round(feet * 0.3 * 10) / 10;
+}
+
+function shapeEffect(beast: Monster): Effect {
+    return effect("shape", `Forme : ${beast.name.fr ?? beast.name.en ?? beast.id}`, [
+        { target: "ac", op: "set", value: beast.ac },
+        { target: "speed", op: "set", value: walkSpeed(beast) },
+    ]);
+}
+
+function beastAttacks(beast: Monster): Attack[] {
+    return monsterActions(beast)
+        .filter((action) => action.attackBonus !== null && action.damage.length > 0)
+        .map((action) => ({
+            ability: "str" as const,
+            attackBonus: action.attackBonus!,
+            damage: action.damage
+                .filter((part) => part.condition === undefined)
+                .map((part) => part.dice)
+                .join("+"),
+            damageType: action.damage[0]!.type,
+            mastery: null,
+            itemId: action.id,
+            name: action.name,
+            properties: [],
+            range: null,
+        }));
 }

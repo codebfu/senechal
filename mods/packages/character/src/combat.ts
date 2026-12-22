@@ -20,8 +20,9 @@ import {
     heal,
     modifiersFor,
 } from "@senechal/rules-5e";
-import { label, srd } from "@senechal/srd-data";
+import { label } from "@senechal/srd-data";
 
+import { spellData } from "./content";
 import type { Creature, DamagePart } from "./creature";
 import { evaluate } from "./evaluate";
 import type { Character } from "./model";
@@ -273,14 +274,12 @@ export function cantripDice(dice: string, level: number): string {
     return dice.replace(/(\d*)d(\d+)/g, (_, n: string, f: string) => `${Number(n || "1") * factor}d${f}`);
 }
 
-const spellById = new Map(srd.spells.map((spell) => [spell.id, spell]));
-
 /** Prepared spells (and cantrips) with an attack roll, damage or concentration, for the combat panel. */
 export function usableSpells(character: Character): UsableSpell[] {
     return character.build.spells.flatMap((choice) => {
         if (choice.disabled || choice.srd === undefined) return [];
         if (choice.level > 0 && choice.prepared !== true && choice.alwaysPrepared !== true) return [];
-        const spell = spellById.get(choice.srd);
+        const spell = spellData(choice.srd);
         if (spell === undefined) return [];
         if (spell.attackType === null && spell.damage === null && !spell.concentration) return [];
         const bySlot = (spell.damage as { damage_at_slot_level?: Record<string, string> } | null)?.damage_at_slot_level;
@@ -301,7 +300,7 @@ export function usableSpells(character: Character): UsableSpell[] {
 
 /** Damage of a spell cast with a slot of the given level (or as a cantrip at the character's level). */
 export function spellDamage(spellId: string, slot: number, characterLevel: number): DamagePart[] {
-    const spell = spellById.get(spellId);
+    const spell = spellData(spellId);
     const damage = spell?.damage as
         | { damage_type?: { index: string }; damage_at_slot_level?: Record<string, string> }
         | null
