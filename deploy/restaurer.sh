@@ -17,7 +17,9 @@ echec() { printf 'ÉCHEC : %s\n' "$*" >&2; exit 1; }
 [ $# -eq 1 ] && [ -f "$1" ] || echec "usage : $0 <archive.tar.zst>"
 archive="$(realpath "$1")"
 
-travail="$(mktemp -d)"
+# Not in /tmp: the caller may have a private /tmp that the Docker daemon doesn't see.
+install -d -m 700 "$CIBLE"
+travail="$(mktemp -d "$CIBLE/.restauration.XXXXXX")"
 trap 'rm -rf "$travail"' EXIT
 tar --zstd -xf "$archive" -C "$travail"
 for element in data/planar.sqlite data/config.toml assets mods; do
@@ -27,7 +29,6 @@ done
 docker run --rm --network none --user 0 -v "$travail/data:/verif:ro" --entrypoint /planarally/.venv/bin/python senechal:latest \
     -c "import sqlite3; r = sqlite3.connect('file:/verif/planar.sqlite?immutable=1', uri=True).execute('PRAGMA integrity_check').fetchone()[0]; assert r == 'ok', r"
 
-install -d -m 700 "$CIBLE"
 securite="$CIBLE/avant-restauration-$(date +%Y-%m-%d_%H%M%S).tar.zst"
 docker compose -f "$DEPOT/deploy/compose.yaml" stop
 tar --zstd -cf "$securite" -C "$DONNEES" data assets mods
