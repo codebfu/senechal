@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Sénéchal (lot 3) : fiche de personnage sur la page téléphone, en vue compacte ou complète (au choix du joueur).
 // Même données et même calcul que la fiche du mod senechal.sheet (paquets @senechal/character et rules-5e).
-import { type Character, evaluate } from "@senechal/character";
+import { type Character, type CombatRequest, answerFor, evaluate, resultOf } from "@senechal/character";
 import {
     ABILITIES,
     type Condition,
@@ -20,7 +20,7 @@ import { useToast } from "vue-toastification";
 
 import type { DiceRollRequest } from "../../apiTypes";
 
-import { loadSheet, phoneSheet, rollLabelled, saveSheet } from "./connection";
+import { answerCombat, loadSheet, phoneCombat, phoneSheet, rollLabelled, saveSheet } from "./connection";
 
 const props = defineProps<{ token: string; shareWith: DiceRollRequest["shareWith"] }>();
 const emit = defineEmits<{ rolled: [id: number] }>();
@@ -132,6 +132,59 @@ function toggleCondition(id: Condition): void {
     });
 }
 
+// Rolls the DM asked this token for (lot 4): saves, concentration, death saves, attack and damage rolls.
+const pendingRequests = computed(() =>
+    (phoneCombat.log?.requests ?? []).filter(
+        (request) => request.targets.includes(props.token) && request.results[props.token] === undefined,
+    ),
+);
+const answering = ref(new Set<string>());
+
+async function answerRequest(request: CombatRequest): Promise<void> {
+    if (answering.value.has(request.id)) return;
+    answering.value.add(request.id);
+    const name = character.value!.build.name;
+    try {
+        const plan = answerFor(request, sheet.value.saves);
+        if (plan.expression === null) {
+            answerCombat(request.id, props.token, {
+                total: 0,
+                natural: null,
+                success: plan.success === true,
+                automatic: true,
+                by: name,
+            });
+            const key = plan.success === true ? "request_auto_success" : "request_auto_failure";
+            toast.info(t(`senechal.phone.sheet.${key}`, { label: plan.label }));
+            return;
+        }
+        const label = request.kind === "roll" ? plan.label : `${name} : ${plan.label}`;
+        const result = await rollLabelled(plan.expression, label, props.shareWith);
+        navigator.vibrate?.(50);
+        emit("rolled", result.id);
+        answerCombat(request.id, props.token, resultOf(request, Number(result.total), result.natural, name));
+    } catch (error) {
+        toast.error(error instanceof Error ? error.message : String(error));
+    } finally {
+        answering.value.delete(request.id);
+    }
+}
+
+function describe(request: CombatRequest): string {
+    const dc = request.dc ?? 10;
+    if (request.kind === "death") return t("senechal.phone.sheet.request_death");
+    if (request.kind === "concentration") return t("senechal.phone.sheet.request_concentration", { dc });
+    if (request.kind === "save") return t("senechal.phone.sheet.request_save", { label: request.label, dc });
+    return request.label;
+}
+
+watch(
+    () => pendingRequests.value.length,
+    (count, before) => {
+        if (count > (before ?? 0)) navigator.vibrate?.([100, 50, 100]);
+    },
+);
+
 const abilities = ABILITIES.map((id) => ({ id, name: terms.abilities[id], short: terms.abilityAbbreviations[id] }));
 const skills = (Object.keys(SKILLS) as Skill[])
     .map((id) => ({ id, name: terms.skills[id] ?? id }))
@@ -149,6 +202,15 @@ const ordinal = (level: number): string => t("senechal.phone.sheet.slot_level", 
         <p v-else-if="character === null" class="small">{{ t("senechal.phone.sheet.none") }}</p>
         <template v-else-if="evaluated">
             <h3 data-testid="phone-character">{{ character.build.name }}</h3>
+            <div v-if="pendingRequests.length > 0" class="requests" data-testid="phone-requests">
+                <strong>{{ t("senechal.phone.sheet.requests") }}</strong>
+                <div v-for="request of pendingRequests" :key="request.id" class="row" :data-request="request.kind">
+                    <span>{{ describe(request) }}</span>
+                    <button class="primary" :disabled="answering.has(request.id)" @click="answerRequest(request)">
+                        {{ t("senechal.phone.sheet.request_roll") }}
+                    </button>
+                </div>
+            </div>
             <div class="row view-switch">
                 <button :class="{ primary: view === 'compact' }" data-view="compact" @click="view = 'compact'">
                     {{ t("senechal.phone.sheet.compact") }}
@@ -328,6 +390,14 @@ const ordinal = (level: number): string => t("senechal.phone.sheet.slot_level", 
 <style scoped lang="scss">
 h3 {
     margin: 0 0 0.4rem;
+}
+
+.requests {
+    border: 2px solid #e0a030;
+    background: #fff6e0;
+    border-radius: 0.4rem;
+    padding: 0.4rem;
+    margin-bottom: 0.5rem;
 }
 
 .view-switch button.primary {

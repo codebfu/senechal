@@ -1,4 +1,5 @@
 import type { Part, RollResult } from "@planarally/dice/core";
+import { COMBAT_BLOCK, type CombatLog, type RequestResult, addResult, missingResults } from "@senechal/character";
 import { reactive } from "vue";
 
 import type {
@@ -25,6 +26,17 @@ export interface PhoneRoll {
     details: string;
     shareWith: DiceRollResult["shareWith"];
     manual: boolean;
+    /** Kept die of the first d20 group, for natural 1s and 20s. */
+    natural: number | null;
+}
+
+function naturalOf(roll: RollResult<Part>): number | null {
+    for (const part of roll.parts as (Part & { die?: string; output?: { roll: number; status?: string }[] })[]) {
+        if (part.die !== "d20" || part.output === undefined) continue;
+        const kept = part.output.find((die) => die.status === undefined || die.status === "kept");
+        return kept?.roll ?? null;
+    }
+    return null;
 }
 
 export const phoneState = reactive({
@@ -56,6 +68,7 @@ function toPhoneRoll(data: DiceRollResult): PhoneRoll {
         details,
         shareWith: data.shareWith,
         manual: data.manual ?? false,
+        natural: naturalOf(roll),
     };
 }
 
@@ -81,6 +94,7 @@ socket.on("connect", async () => {
         phoneState.rolls = history.rolls.map(toPhoneRoll).toReversed();
         phoneState.takeovers = snapshot.takeovers;
         phoneState.viewedBy = snapshot.viewedBy;
+        await loadCombat();
     } catch (error) {
         console.error("Could not load the phone page", error);
     }
@@ -173,15 +187,70 @@ export function saveSheet(data: string): void {
     socket.emit("DataBlock.Save", { ...SHEET, shape: phoneSheet.shape, data });
 }
 
+interface SavedBlock {
+    source: string;
+    name: string;
+    category: string;
+    shape?: string;
+    data: string;
+}
+
 // Modification faite ailleurs (ordinateur du joueur, MJ)
-socket.on(
-    "DataBlock.Saved",
-    (block: { source: string; name: string; category: string; shape?: string; data: string }) => {
-        if (block.source === SHEET.source && block.name === SHEET.name && block.shape === phoneSheet.shape) {
-            phoneSheet.raw = block.data;
+socket.on("DataBlock.Saved", (block: SavedBlock) => {
+    if (block.source === SHEET.source && block.name === SHEET.name && block.shape === phoneSheet.shape) {
+        phoneSheet.raw = block.data;
+    }
+    if (block.source === COMBAT.source && block.name === COMBAT.name && block.category === COMBAT.category) {
+        receiveCombat(block.data);
+    }
+});
+
+socket.on("DataBlock.Created", ({ dataBlock }: { dataBlock: SavedBlock }) => {
+    if (
+        dataBlock.source === COMBAT.source &&
+        dataBlock.name === COMBAT.name &&
+        dataBlock.category === COMBAT.category
+    ) {
+        receiveCombat(dataBlock.data);
+    }
+});
+
+// Combat (lot 4) : demandes de jets du MJ, DataBlock de salle « combat » du mod senechal.sheet.
+// Plusieurs clients écrivent ce DataBlock : une réponse perdue par une écriture concurrente est réécrite.
+
+const COMBAT = { source: "senechal.sheet", name: COMBAT_BLOCK, category: "room" } as const;
+
+export const phoneCombat = reactive({ log: null as CombatLog | null });
+const answered = new Map<string, { id: string; target: string; result: RequestResult }>();
+
+async function loadCombat(): Promise<void> {
+    const response = (await socket.emitWithAck("DataBlock.Load", COMBAT)) as DataBlockLoadResponse | null;
+    const data = response?.dataBlock.data;
+    if (data !== undefined && data !== "") receiveCombat(data);
+}
+
+function writeCombat(log: CombatLog): void {
+    phoneCombat.log = log;
+    socket.emit("DataBlock.Save", { ...COMBAT, data: JSON.stringify(log) });
+}
+
+function receiveCombat(data: string): void {
+    try {
+        const log = JSON.parse(data) as CombatLog;
+        phoneCombat.log = log;
+        const missing = missingResults(log, answered);
+        if (missing.length > 0) {
+            writeCombat(missing.reduce((acc, entry) => addResult(acc, entry.id, entry.target, entry.result), log));
         }
-    },
-);
+    } catch (error) {
+        console.error("Invalid combat data", error);
+    }
+}
+
+export function answerCombat(id: string, target: string, result: RequestResult): void {
+    answered.set(`${id}:${target}`, { id, target, result });
+    if (phoneCombat.log !== null) writeCombat(addResult(phoneCombat.log, id, target, result));
+}
 
 export async function rollLabelled(
     expression: string,

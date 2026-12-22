@@ -109,7 +109,14 @@
                 "inventory": "Inventaire",
                 "equipped": "équipé",
                 "auto_fail": "{label} : échec automatique (état)",
-                "concentration": "Concentration : sauvegarde de Constitution DD {dc}"
+                "concentration": "Concentration : sauvegarde de Constitution DD {dc}",
+                "requests": "Jets demandés par le MJ",
+                "request_roll": "Lancer",
+                "request_death": "Jet contre la mort",
+                "request_concentration": "Concentration, DD {dc}",
+                "request_save": "{label}, sauvegarde DD {dc}",
+                "request_auto_success": "{label} : réussite automatique",
+                "request_auto_failure": "{label} : échec automatique"
             }
         },
         "maps": {
