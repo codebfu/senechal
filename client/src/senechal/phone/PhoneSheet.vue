@@ -20,7 +20,7 @@ import { useToast } from "vue-toastification";
 
 import type { DiceRollRequest } from "../../apiTypes";
 
-import { answerCombat, loadSheet, phoneCombat, phoneSheet, rollLabelled, saveSheet } from "./connection";
+import { answerCombat, loadSheet, phoneCombat, phoneContent, phoneSheet, rollLabelled, saveSheet } from "./connection";
 
 const props = defineProps<{ token: string; shareWith: DiceRollRequest["shareWith"] }>();
 const emit = defineEmits<{ rolled: [id: number] }>();
@@ -50,7 +50,10 @@ const character = computed<Character | null>(() => {
         return null;
     }
 });
-const evaluated = computed(() => (character.value === null ? null : evaluate(character.value)));
+const evaluated = computed(() => {
+    void phoneContent.version;
+    return character.value === null ? null : evaluate(character.value);
+});
 const sheet = computed(() => evaluated.value!.sheet);
 const play = computed(() => character.value!.play);
 const amount = ref<number | null>(null);

@@ -1,5 +1,14 @@
 import type { Part, RollResult } from "@planarally/dice/core";
-import { COMBAT_BLOCK, type CombatLog, type RequestResult, addResult, missingResults } from "@senechal/character";
+import {
+    COMBAT_BLOCK,
+    CONTENT_BLOCK,
+    type CombatLog,
+    type RequestResult,
+    addResult,
+    missingResults,
+    parsePack,
+    setHomebrew,
+} from "@senechal/character";
 import { reactive } from "vue";
 
 import type {
@@ -95,6 +104,7 @@ socket.on("connect", async () => {
         phoneState.takeovers = snapshot.takeovers;
         phoneState.viewedBy = snapshot.viewedBy;
         await loadCombat();
+        await loadContent();
     } catch (error) {
         console.error("Could not load the phone page", error);
     }
@@ -203,6 +213,9 @@ socket.on("DataBlock.Saved", (block: SavedBlock) => {
     if (block.source === COMBAT.source && block.name === COMBAT.name && block.category === COMBAT.category) {
         receiveCombat(block.data);
     }
+    if (block.source === CONTENT.source && block.name === CONTENT.name && block.category === CONTENT.category) {
+        receiveContent(block.data);
+    }
 });
 
 socket.on("DataBlock.Created", ({ dataBlock }: { dataBlock: SavedBlock }) => {
@@ -213,7 +226,35 @@ socket.on("DataBlock.Created", ({ dataBlock }: { dataBlock: SavedBlock }) => {
     ) {
         receiveCombat(dataBlock.data);
     }
+    if (
+        dataBlock.source === CONTENT.source &&
+        dataBlock.name === CONTENT.name &&
+        dataBlock.category === CONTENT.category
+    ) {
+        receiveContent(dataBlock.data);
+    }
 });
+
+// Homebrew content (lot 5): room DataBlock "contenu", read so the sheet includes homebrew feats, items and spells.
+
+const CONTENT = { source: "senechal.sheet", name: CONTENT_BLOCK, category: "room" } as const;
+
+export const phoneContent = reactive({ version: 0 });
+
+async function loadContent(): Promise<void> {
+    const response = (await socket.emitWithAck("DataBlock.Load", CONTENT)) as DataBlockLoadResponse | null;
+    const data = response?.dataBlock.data;
+    if (data !== undefined && data !== "") receiveContent(data);
+}
+
+function receiveContent(data: string): void {
+    try {
+        setHomebrew(parsePack(data).entries);
+        phoneContent.version += 1;
+    } catch (error) {
+        console.error("Invalid homebrew content", error);
+    }
+}
 
 // Combat (lot 4) : demandes de jets du MJ, DataBlock de salle « combat » du mod senechal.sheet.
 // Plusieurs clients écrivent ce DataBlock : une réponse perdue par une écriture concurrente est réécrite.
