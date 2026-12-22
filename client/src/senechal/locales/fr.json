@@ -111,6 +111,37 @@
                 "auto_fail": "{label} : échec automatique (état)",
                 "concentration": "Concentration : sauvegarde de Constitution DD {dc}"
             }
+        },
+        "maps": {
+            "title": "Importer une carte",
+            "file": "Carte (.dd2vtt, .uvtt, .df2vtt) ou scène Foundry (.json)",
+            "summary": "{columns} × {rows} cases — murs : {walls}, portes : {doors}, lumières : {lights}",
+            "image": "Cette scène Foundry ne contient pas son image. Fichier attendu : {file}",
+            "name": "Nom",
+            "new_location": "Créer un nouveau lieu",
+            "current_location": "Poser dans le lieu actuel",
+            "cancel": "Annuler",
+            "import": "Importer",
+            "importing": "Import en cours…",
+            "done": "Carte « {name} » importée",
+            "folder": "Cartes importées",
+            "door": "Porte",
+            "secret_door": "Porte secrète",
+            "light": "Lumière",
+            "warnings": {
+                "levels": "Cette scène a plusieurs niveaux : seul le niveau de départ est importé.",
+                "hex": "Grille hexagonale : les tailles sont reprises, mais l'alignement est à vérifier.",
+                "one_way": "Les murs à sens unique bloqueront des deux côtés."
+            },
+            "errors": {
+                "invalid": "Ce fichier n'est pas une carte lisible.",
+                "unknown_format": "Format de carte non reconnu.",
+                "no_image": "L'image de la carte est absente ou illisible.",
+                "size": "Les dimensions de la carte sont absentes ou incorrectes.",
+                "upload": "L'image n'a pas pu être envoyée au serveur.",
+                "location": "Le nouveau lieu n'a pas pu être chargé.",
+                "unexpected": "L'import a échoué."
+            }
         }
     }
 }

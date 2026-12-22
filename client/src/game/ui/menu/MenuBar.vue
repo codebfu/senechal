@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 
 import type { LocalId } from "../../../core/id";
+import { openMapImport } from "../../../senechal/maps/state";
 import { setPrefersFullView } from "../../../senechal/phone/device";
 import TakeoverMenu from "../../../senechal/takeover/TakeoverMenu.vue";
 import { coreStore } from "../../../store/core";
@@ -111,6 +112,15 @@ const openClientSettings = (): void => uiSystem.showClientSettings(!uiState.raw.
                 {{ t("common.compendium") }}
             </button>
             <template v-if="gameState.isDmOrFake.value">
+                <!-- Sénéchal : import de cartes -->
+                <button
+                    v-if="gameState.reactive.isDm"
+                    id="menu-map-import"
+                    class="menu-accordion"
+                    @click="openMapImport()"
+                >
+                    {{ t("senechal.maps.title") }}
+                </button>
                 <!-- DM SETTINGS -->
                 <button class="menu-accordion" @click="openDmSettings">
                     {{ t("game.ui.menu.MenuBar.dm_settings") }}

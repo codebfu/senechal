@@ -163,6 +163,20 @@ la page téléphone (morceau séparé du build). Les modifications passent par `
 | `server/src/config/types.py` | `admin_user` accepte une liste ; méthode `GeneralConfig.is_admin` | Garder notre version |
 | `server/src/api/socket/admin/__init__.py`, `server/src/api/socket/dashboard/__init__.py` | Contrôle par `is_admin` au lieu d'une comparaison directe | Garder l'appel à `is_admin` |
 
+## Import de cartes
+
+Le MJ importe une carte depuis le menu « Importer une carte », ou en déposant le fichier sur la partie : Universal VTT (`.dd2vtt`, `.uvtt`, `.df2vtt`)
+ou scène Foundry (`.json`). La carte va dans un nouveau lieu ou dans le lieu actuel, à la taille de la grille, avec ses murs, ses portes (ouvertes et fermées d'un clic par le MJ) et ses lumières.
+L'image d'une scène Foundry est demandée quand le fichier n'en contient que le chemin. Limites : seul le niveau de départ d'une scène Foundry à plusieurs niveaux est importé ;
+les murs à sens unique bloquent des deux côtés ; l'alignement des grilles hexagonales est à vérifier ; dessins, tokens, notes et sons sont ignorés.
+Tout est côté client (`client/src/senechal/maps/`) ; l'envoi de fichiers `.dd2vtt` par le gestionnaire de ressources de PlanarAlly reste inchangé.
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `client/src/game/Game.vue` | Monte `MapImport` | Garder nos lignes |
+| `client/src/game/ui/menu/MenuBar.vue` | Entrée « Importer une carte » (MJ) | Garder nos lignes |
+| `client/src/game/dropAsset.ts` | Un fichier de carte déposé par le MJ ouvre l'import | Garder l'appel à `importDroppedMap` |
+
 ## Workflows GitHub hérités
 
 Les workflows de PlanarAlly (`pull_request.yaml`, `docker.yml`, `codeql-analysis.yml`) sont **conservés dans le dépôt mais désactivés sur GitHub** (`gh workflow disable`). Ils publient l'image Docker de PlanarAlly ou font doublon avec `ci.yml`. Ne pas les supprimer : cela créerait des conflits à chaque fusion.
