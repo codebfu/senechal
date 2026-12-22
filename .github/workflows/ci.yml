@@ -4,7 +4,7 @@ name: CI
 
 on:
     push:
-        branches: [main]
+        branches: [master]
     pull_request:
     # Lancement à la main depuis l'onglet Actions ou avec « gh workflow run CI »
     workflow_dispatch:
