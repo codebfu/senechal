@@ -76,11 +76,15 @@ function stopDragPreview(): void {
 
 onUnmounted(stopDragPreview);
 
+// Sénéchal (C11) : un joueur peut poser son personnage tant qu'il n'est sur aucune carte
+function canDrag(char: DeepReadonly<ApiCharacter>): boolean {
+    return gameState.isDmOrFake.value || char.locationId === null;
+}
+
 function dragStart(event: DragEvent, charId: CharacterId): void {
-    if (!gameState.isDmOrFake.value) return;
     if (event.dataTransfer === null) return;
     const char = characterState.raw.characters.get(charId);
-    if (char === undefined) return;
+    if (char === undefined || !canDrag(char)) return;
 
     event.dataTransfer.setDragImage(EMPTY_DRAG_IMAGE, 0, 0);
     const size = getMapSize(charId);
@@ -179,6 +183,8 @@ const contextSections = computed<Section[]>(() => {
         const target = { id: charId, shape };
         sections.push(...uiState.reactive.characterContextMenuEntries.map((entry) => unref(entry)(target)));
     }
+    // Sénéchal (C11) : seul le MJ supprime un personnage
+    if (!gameState.reactive.isDm) return sections;
     sections.push([
         {
             title: t("game.ui.menu.Characters.remove"),
@@ -201,8 +207,8 @@ const contextSections = computed<Section[]>(() => {
                 v-for="char of characters"
                 :key="char.id"
                 class="character"
-                :class="{ draggable: gameState.isDmOrFake.value, elsewhere: getElsewhereLabel(char) !== undefined }"
-                :draggable="gameState.isDmOrFake.value"
+                :class="{ draggable: canDrag(char), elsewhere: getElsewhereLabel(char) !== undefined }"
+                :draggable="canDrag(char)"
                 @dragstart="dragStart($event, char.id)"
                 @dragend="stopDragPreview"
                 @click="focus(char.id)"

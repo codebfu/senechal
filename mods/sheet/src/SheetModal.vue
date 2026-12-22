@@ -23,7 +23,9 @@ const tabs = [
     { id: "aidedd", label: "AideDD", component: AideddTab },
 ] as const;
 
-const tab = ref<(typeof tabs)[number]["id"]>("main");
+const tab = ref<(typeof tabs)[number]["id"]>(
+    character.value?.build.classes.length === 0 ? "build" : "main",
+);
 const active = computed(() => tabs.find((entry) => entry.id === tab.value)!.component);
 const subtitle = computed(() => {
     const build = character.value?.build;

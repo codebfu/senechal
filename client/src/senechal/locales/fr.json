@@ -68,7 +68,8 @@
             "character": "Personnage",
             "no_character": "— Choisir un token —",
             "unnamed": "sans nom",
-            "no_token": "Aucun token ne vous appartient dans cette campagne.",
+            "no_token": "Vous n'avez pas encore de personnage dans cette campagne. Pour le créer, ouvrez la partie sur un ordinateur, puis « Mon personnage » dans le menu de gauche.",
+            "not_placed": "pas encore sur la carte",
             "dice_disabled": "Les dés sont désactivés par le MJ.",
             "advantage": "Avantage",
             "disadvantage": "Désavantage",
@@ -83,7 +84,7 @@
                 "players": "Joueurs choisis"
             },
             "sheet": {
-                "none": "Pas de fiche pour ce token : ouvrir « Fiche de personnage » depuis la partie pour le créer ou l'importer.",
+                "none": "Fiche à créer : ouvrez la partie sur un ordinateur, puis « Mon personnage » dans le menu de gauche.",
                 "compact": "Vue compacte",
                 "full": "Fiche complète",
                 "ac": "CA",

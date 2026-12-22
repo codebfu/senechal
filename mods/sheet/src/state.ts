@@ -38,6 +38,23 @@ export async function openSheet(shape: GlobalId, name = "Personnage"): Promise<b
     return true;
 }
 
+/** Fiche du joueur, créée à la première demande (« Mon personnage »). */
+export async function openOwnSheet(): Promise<boolean> {
+    const shape = await useApi().ui.characters.getOwn();
+    return shape !== undefined && openSheet(shape);
+}
+
+// Le personnage créé par un joueur porte le nom du joueur tant que sa fiche n'est pas remplie
+async function nameOwnToken(shape: GlobalId, name: string): Promise<void> {
+    const game = useApi();
+    const player = game.systems.players.getCurrentPlayer()?.name;
+    const handle = await game.shapes.load(shape);
+    if (handle === undefined) return;
+    if (name !== "" && game.systemsState.properties.readonly.data.get(handle.id)?.name === player)
+        game.systems.properties.setName(handle.id, name, { ui: true, server: true });
+    handle.release();
+}
+
 export function closeSheet(): void {
     opened.value = null;
 }
@@ -54,6 +71,9 @@ export function update(change: (draft: Character) => Character | void): void {
     const sheet = opened.value;
     if (sheet === null) return;
     const draft = JSON.parse(JSON.stringify(toRaw(sheet.block.data))) as Character;
-    sheet.block.updateData((change(draft) ?? draft) as Stored);
+    const created = draft.build.classes.length === 0;
+    const next = change(draft) ?? draft;
+    sheet.block.updateData(next as Stored);
     sheet.block.sync();
+    if (created && next.build.classes.length > 0) void nameOwnToken(sheet.shape, next.build.name);
 }

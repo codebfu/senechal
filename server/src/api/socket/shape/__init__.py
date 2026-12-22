@@ -26,6 +26,7 @@ from ....db.typed import SelectSequence
 from ....logs import logger
 from ....models.access import has_ownership
 from ....models.role import Role
+from ....senechal.characters import can_place
 from ....state.game import game_state
 from ....transform.to_api.shape import transform_shape
 from ...common.shapes import create_shape
@@ -446,7 +447,12 @@ async def move_shapes(sid: str, raw_data: Any):
 
     pr: PlayerRoom = game_state.get(sid)
 
-    if pr.role != Role.DM:
+    # Sénéchal (C11) : un joueur peut poser son personnage sur la carte où il se trouve
+    if pr.role != Role.DM and not (
+        data.target.location == pr.active_location.id
+        and data.target.layer is not MISSING
+        and all(can_place(pr, shape) for shape in _get_shapes_from_uuids(data.shapes, False))
+    ):
         logger.warning(f"{pr.player.name} attempted to move shape locations")
         return
 
@@ -456,6 +462,9 @@ async def move_shapes(sid: str, raw_data: Any):
     target_layer = None
     if data.target.layer is not MISSING:
         target_layer = floor.layers.where(Layer.name == data.target.layer)[0]
+        if pr.role != Role.DM and not target_layer.player_editable:
+            logger.warning(f"{pr.player.name} attempted to place a character on a dm layer")
+            return
 
     shape_uuids = set()
     shapes = []

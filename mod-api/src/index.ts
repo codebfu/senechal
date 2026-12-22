@@ -231,6 +231,8 @@ export interface MenuButton {
   title: string;
   action: () => void;
   dmOnly?: boolean;
+  // Hidden from the DM
+  playerOnly?: boolean;
 }
 
 export interface ShapeTab {
@@ -514,6 +516,9 @@ export interface GameApi {
       registerButton: (button: MenuButton) => () => void;
     };
     characters: {
+      // Sénéchal (C11) : the player's own character in this campaign, created (without being on a map) if there is none.
+      // Resolves to undefined for the DM and spectators.
+      getOwn: () => Promise<GlobalId | undefined>;
       // Entries in the context menu of a character in the characters list
       registerContextMenuEntry: (cb: MaybeRef<(character: CharacterMenuTarget) => Section[]>) => () => void;
     };

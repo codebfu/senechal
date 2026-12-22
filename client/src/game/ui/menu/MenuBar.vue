@@ -115,7 +115,7 @@ const openClientSettings = (): void => uiSystem.showClientSettings(!uiState.raw.
             <!-- Sénéchal (C9) : boutons des mods -->
             <template v-for="button of modMenuButtons" :key="button.id">
                 <button
-                    v-if="button.dmOnly !== true || gameState.reactive.isDm"
+                    v-if="gameState.reactive.isDm ? button.playerOnly !== true : button.dmOnly !== true"
                     :id="`menu-mod-${button.id}`"
                     class="menu-accordion"
                     @click="button.action()"

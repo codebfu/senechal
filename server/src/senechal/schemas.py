@@ -57,7 +57,7 @@ class ViewAsSet(BaseModel):
 class PhoneToken(BaseModel):
     uuid: str
     name: str
-    # Carte où se trouve le token
+    # Carte où se trouve le token, vide si le personnage n'est pas encore posé
     location: str
 
 

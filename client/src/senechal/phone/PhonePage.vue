@@ -175,7 +175,9 @@ function shareLabel(share: DiceRollRequest["shareWith"]): string {
                 <select id="senechal-phone-token" v-model="token">
                     <option value="">{{ t("senechal.phone.no_character") }}</option>
                     <option v-for="tk of phoneState.tokens" :key="tk.uuid" :value="tk.uuid">
-                        {{ tk.name || t("senechal.phone.unnamed") }} ({{ tk.location }})
+                        {{ tk.name || t("senechal.phone.unnamed") }} ({{
+                            tk.location || t("senechal.phone.not_placed")
+                        }})
                     </option>
                 </select>
             </label>

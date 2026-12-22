@@ -66,6 +66,17 @@ class SenechalShapeName(BaseDbModel):
     room = cast(Room, ForeignKeyField(Room, backref="senechal_shape_names", on_delete="CASCADE"))
 
 
+class SenechalPlayerCharacter(BaseDbModel):
+    """Personnage créé par un joueur (C11), un seul par campagne."""
+
+    room = cast(Room, ForeignKeyField(Room, backref="senechal_player_characters", on_delete="CASCADE"))
+    user = cast(User, ForeignKeyField(User, backref="senechal_player_characters", on_delete="CASCADE"))
+    shape = cast(Shape, ForeignKeyField(Shape, backref="senechal_player_character", on_delete="CASCADE"))
+
+    class Meta:  # pyright: ignore [reportIncompatibleVariableOverride]
+        indexes = ((("room", "user"), True),)
+
+
 def _utc_now() -> datetime:
     return datetime.now(UTC).replace(tzinfo=None)
 
@@ -97,5 +108,13 @@ class SenechalTakeoverAction(BaseDbModel):
 
 
 db.create_tables(
-    [SenechalRoomSettings, SenechalDiceRoll, SenechalShapeName, SenechalTakeover, SenechalTakeoverAction], safe=True
+    [
+        SenechalRoomSettings,
+        SenechalDiceRoll,
+        SenechalShapeName,
+        SenechalPlayerCharacter,
+        SenechalTakeover,
+        SenechalTakeoverAction,
+    ],
+    safe=True,
 )

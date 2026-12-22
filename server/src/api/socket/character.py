@@ -9,6 +9,7 @@ from ...db.models.player_room import PlayerRoom
 from ...db.models.shape import Shape
 from ...logs import logger
 from ...models.access import has_ownership
+from ...models.role import Role
 from ...state.game import game_state
 from ..helpers import _send_game
 from ..models.character import CharacterCreate
@@ -89,7 +90,8 @@ async def remove_character(sid: str, char_id: int):
 
     shape = character.shape
 
-    if not has_ownership(shape, pr, edit=True):
+    # Sénéchal (C11) : seul le MJ supprime un personnage, sa fiche serait perdue
+    if pr.role != Role.DM:
         logger.error("Attempt to remove character by player without access")
         return
 

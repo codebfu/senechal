@@ -23,7 +23,7 @@ import ScreenTool from "./gm/ScreenTool.vue";
 import TablesTool from "./gm/TablesTool.vue";
 import { type ToolId, activeTool, closeTool, openTool } from "./gm/tools";
 import SheetModal from "./SheetModal.vue";
-import { TAG, api, closeSheet, opened, openSheet } from "./state";
+import { TAG, api, closeSheet, opened, openOwnSheet, openSheet } from "./state";
 
 const TOOLS: { id: ToolId; title: string; component: Component; dmOnly: boolean }[] = [
     { id: "screen", title: "Écran du MJ", component: ScreenTool, dmOnly: true },
@@ -103,6 +103,14 @@ export const events: ModEvents = {
             condition: computed(() => !isDm.value && pendingRolls.value.length > 0),
         });
         game.ui.modals.add({ component: CompanionSheet, condition: computed(() => companion.value !== null) });
+        stops.push(
+            game.ui.menu.registerButton({
+                id: "senechal-character",
+                title: "Mon personnage",
+                action: () => void openOwnSheet(),
+                playerOnly: true,
+            }),
+        );
         for (const tool of TOOLS) {
             game.ui.modals.add({
                 component: tool.component,

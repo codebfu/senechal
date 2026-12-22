@@ -17,7 +17,9 @@ from ..constants import GAME_NS
 async def get_phone_info(sid: str, _data: Any = None):
     pr: PlayerRoom = game_state.get(sid)
     tokens = [
-        PhoneToken(uuid=shape.uuid, name=shape.name or "", location=shape.layer.floor.location.name)
+        PhoneToken(
+            uuid=shape.uuid, name=shape.name or "", location=shape.layer.floor.location.name if shape.layer else ""
+        )
         for shape in owned_tokens(pr.room, pr.player)
     ]
     return PhoneInfo(
