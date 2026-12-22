@@ -36,7 +36,7 @@ Il sert à garder les fusions avec PlanarAlly prévisibles : chaque modification
 | `mod-api/package.json`, `mod-api/package-lock.json` | `@types/node` 26, Vite 8.4.5 | Idem |
 | `server/pyproject.toml`, `server/uv.lock` | python-socketio 5.20.0, python-engineio 4.15.3, ruff 0.17.8 ; dépendances indirectes mises à jour ; pytest 9.2.0 (dev) et section `[tool.pytest.ini_options]` pour les tests Sénéchal (`server/tests/`) | Reprendre les versions les plus récentes, garder pytest et sa section, puis `uv lock --upgrade` |
 
-## Modifications du cœur (C1 à C9)
+## Modifications du cœur (C1 à C10)
 
 Les modifications du cœur prévues dans `docs/PLAN.md` (section 3.4). Le code Sénéchal est rangé à part autant que possible :
 `server/src/senechal/`, `server/src/api/socket/senechal/`, `client/src/senechal/` ; les fichiers d'origine n'appellent que ce code.
@@ -172,6 +172,16 @@ cliquer sur un token. `ui.menu.registerButton({ id, title, action, dmOnly })` aj
 | `mod-api/src/index.ts` | Type `MenuButton` et `ui.menu.registerButton` | Garder nos lignes |
 | `client/src/mods/hostApi.ts` | Branche `ui.menu` vers `client/src/senechal/menu/state.ts` | Garder nos lignes |
 | `client/src/game/ui/menu/MenuBar.vue` | Affiche les boutons des mods avant les outils du MJ | Garder notre bloc |
+
+### Lot 5 — menu contextuel toujours visible en entier (C10)
+
+Quand un menu contextuel dépassait le bas de la fenêtre, PlanarAlly le remontait de toute sa hauteur : un menu long
+(celui d'un token pour le MJ, avec les entrées des mods) sortait alors par le haut et ses premières entrées n'étaient
+plus cliquables. Le menu ne remonte plus que du dépassement, sans passer au-dessus du haut de la fenêtre.
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `client/src/core/components/contextMenu/ContextMenu.vue` | Calcul de `deltaTop` | Garder notre ligne |
 
 ## Plusieurs administrateurs
 

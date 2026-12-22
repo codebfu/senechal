@@ -37,7 +37,8 @@ watch(
                 }
                 deltaTop.value = 0;
                 if (props.top + el.clientHeight > window.innerHeight) {
-                    deltaTop.value = el.clientHeight;
+                    // Sénéchal (C10): move up only by the overflow, never above the top of the window
+                    deltaTop.value = Math.min(props.top, props.top + el.clientHeight - window.innerHeight);
                 }
                 el.focus();
             });
