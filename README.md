@@ -11,6 +11,9 @@ Le MJ et chaque joueur pilotent ce qui leur appartient : fiches, tokens, jets de
 
 En construction. Le plan complet, les décisions et l'avancement sont dans [`docs/PLAN.md`](docs/PLAN.md).
 
+Pour jouer : [guide du joueur](docs/guide-joueur.md), [guide du MJ](docs/guide-mj.md) et [liste de contrôle des outils du MJ](docs/outils-mj.md).
+Installation et exploitation du serveur : [`deploy/README.md`](deploy/README.md).
+
 ## Base technique
 
 Sénéchal est un fork de [PlanarAlly](https://github.com/Kruptein/PlanarAlly) (licence MIT), dont il conserve toutes les fonctions : cartes infinies, calques, étages, lumière dynamique, vision par token, brouillard de guerre, initiative, dés 3D, notes, chat.
