@@ -154,6 +154,13 @@ la page téléphone (morceau séparé du build). Les modifications passent par `
 |---|---|---|
 | `client/vite.config.ts`, `client/tsconfig.json` | Alias `@senechal/*` vers `mods/packages/*/src`, `resolveJsonModule` | Garder nos lignes |
 
+### Lot 4 — demandes de jets du combat sur la page téléphone
+
+La page téléphone lit aussi le DataBlock de salle `combat` du mod `senechal.sheet` : les jets que le MJ demande au token
+choisi (sauvegarde, concentration, jet contre la mort, attaque ou dégâts) s'affichent en haut de la fiche et se lancent
+en un clic. La réponse est fusionnée dans le DataBlock et réécrite si l'écriture d'un autre client l'a effacée. Seuls
+nos fichiers `client/src/senechal/phone/*` changent ; aucun fichier d'origine n'est touché.
+
 ## Plusieurs administrateurs
 
 `admin_user` (section `[general]` de `config.toml`) accepte un nom ou une liste de noms. Tous ont les mêmes droits ; ils peuvent créer des comptes même quand `allow_signups = false`.

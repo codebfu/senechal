@@ -80,7 +80,9 @@ En production, les mods ne sont pas lus depuis le dépôt : chacun s'installe so
    pour l'activer dans la campagne.
 
 `senechal.srd-2024` ajoute le compendium du SRD 5.2.1 en français (menu « Compendium ») ; `senechal.sheet` ajoute la
-fiche de personnage (clic droit sur un token → « Fiche de personnage »), utilisée aussi par la page téléphone. `senechal.bonjour` ne sert
+fiche de personnage (clic droit sur un token → « Fiche de personnage »), utilisée aussi par la page téléphone, et le
+combat : clic droit → « Lier à une créature du SRD… » pour les monstres, « Panneau de combat » pour le MJ (il s'ouvre
+aussi au début du combat) ; les jets demandés aux joueurs s'affichent sur leur ordinateur et leur téléphone. `senechal.bonjour` ne sert
 qu'aux tests : inutile de l'installer.
 
 ## Mise à jour
