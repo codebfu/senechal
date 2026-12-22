@@ -179,3 +179,79 @@ test("le MJ importe une carte Universal VTT puis une scène Foundry", async ({ b
     await expect(page.locator("#map-import-submit")).toBeDisabled();
     await page.context().close();
 });
+
+test("une carte garde sa taille en cases et peut être redimensionnée", async ({ browser }) => {
+    test.setTimeout(90_000);
+    const mj = await creerCompte(browser, "mj");
+    const { page } = mj;
+    const { campagne } = await creerCampagne(mj);
+    const url = urlPartie(mj, campagne);
+    const fichier = {
+        name: "Grotte.dd2vtt",
+        mimeType: "application/octet-stream",
+        buffer: Buffer.from(
+            JSON.stringify({
+                format: 0.3,
+                resolution: { map_origin: { x: 0, y: 0 }, map_size: { x: 5, y: 4 }, pixels_per_grid: 20 },
+                line_of_sight: [
+                    [
+                        { x: 1, y: 1 },
+                        { x: 3, y: 1 },
+                    ],
+                ],
+                portals: [],
+                lights: [],
+                image: await creerImage(page, "#665544"),
+            }),
+        ),
+    };
+
+    // Fenêtre d'import : doubler la largeur double aussi la hauteur et les murs
+    await ouvrirImport(page);
+    await page.locator("#map-import-file").setInputFiles(fichier);
+    await expect(page.locator("#map-import-columns")).toHaveValue("5");
+    await page.locator("#map-import-columns").fill("0");
+    await page.locator("#map-import-columns").blur();
+    await expect(page.locator("#map-import-submit")).toBeDisabled();
+    await page.locator("#map-import-columns").fill("10");
+    await page.locator("#map-import-columns").blur();
+    await expect(page.locator("#map-import-rows")).toHaveValue("8");
+    await page.screenshot({ path: test.info().outputPath("taille.png") });
+    await page.locator("#map-import-submit").click();
+    await expect(page.locator("#senechal-map-import")).toHaveCount(0, { timeout: 30_000 });
+    let { calques } = await recharger(page, url);
+    expect(calques.get("map")).toMatchObject([{ x: 0, y: 0, width: 500, height: 400 }]);
+    expect(calques.get("fow")).toMatchObject([{ x: 100, y: 100 }]);
+
+    // Gestionnaire de ressources : la carte glissée sur la partie prend sa taille en cases, pas celle de ses pixels
+    await page.locator('.layer:has(img[alt="map"])').click();
+    await page.locator(".rm-toggler").hover();
+    await page.locator("#rm-settings").click();
+    await page.getByRole("button", { name: "Ressources" }).click();
+    await page.locator("#files").setInputFiles(fichier);
+    const ressource = page.locator("[draggable=true]", { hasText: "Grotte" });
+    await expect(ressource).toBeVisible({ timeout: 15_000 });
+    const taille = page.viewportSize()!;
+    await ressource.dragTo(page.locator("#board"), {
+        targetPosition: { x: taille.width - 250, y: taille.height - 250 },
+    });
+    await page.waitForTimeout(1000);
+    await page.screenshot({ path: test.info().outputPath("ressource.png") });
+    ({ calques } = await recharger(page, url));
+    expect(calques.get("map")).toHaveLength(2);
+    expect(calques.get("map")![1]).toMatchObject({ width: 250, height: 200 });
+
+    // Une carte déjà posée se redimensionne avec l'outil « Carte »
+    await page.locator('.layer:has(img[alt="map"])').click();
+    await page.locator("#tool-status-modes").click();
+    await page.locator("#Map-selector").click();
+    await page.mouse.click(taille.width - 230, taille.height - 230);
+    await page.locator("#map-selection-choice #next").click();
+    await page.locator("#map-g-x").fill("15");
+    await page.locator("#map-g-y").fill("12");
+    await page.locator("#map-buttons .apply").click();
+    await page.waitForTimeout(1000);
+    await page.screenshot({ path: test.info().outputPath("outil.png") });
+    ({ calques } = await recharger(page, url));
+    expect(calques.get("map")![1]).toMatchObject({ width: 750, height: 600 });
+});

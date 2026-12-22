@@ -1,5 +1,6 @@
 import type { AssetTemplateInfo } from "../apiTypes";
 import { assetSystem } from "../assets";
+import { getAssetExtraData } from "../assets/emits";
 import type { AssetEntryId, AssetId } from "../assets/models";
 import { assetState } from "../assets/state";
 import { getImageSrcFromHash } from "../assets/utils";
@@ -9,6 +10,7 @@ import { DEFAULT_GRID_SIZE, snapPointToGrid } from "../core/grid";
 import { SyncMode, InvalidationMode, UI_SYNC } from "../core/models/types";
 import { uuidv4 } from "../core/utils";
 import { i18n } from "../i18n";
+import { getMapCells } from "../senechal/maps/scale";
 import { importDroppedMap } from "../senechal/maps/state";
 import { coreStore } from "../store/core";
 
@@ -164,6 +166,16 @@ export async function dropAsset(
             dimensions = {
                 width: dimX * DEFAULT_GRID_SIZE * gridRescale,
                 height: dimY * DEFAULT_GRID_SIZE * gridRescale,
+            };
+        }
+
+        // Sénéchal : une carte .dd2vtt connaît sa taille en cases
+        const cells = getMapCells(await getAssetExtraData(data.assetId));
+        if (cells !== undefined) {
+            const gridRescale = locationSettingsState.raw.dropRatio.value;
+            dimensions = {
+                width: cells.columns * DEFAULT_GRID_SIZE * gridRescale,
+                height: cells.rows * DEFAULT_GRID_SIZE * gridRescale,
             };
         }
     }

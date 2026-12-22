@@ -34,6 +34,10 @@ export function point(value: unknown): MapPoint | undefined {
     return Number.isNaN(x) || Number.isNaN(y) ? undefined : { x, y };
 }
 
+export function isSizeValid(columns: number, rows: number): boolean {
+    return columns > 0 && rows > 0 && columns <= MAX_CELLS && rows <= MAX_CELLS;
+}
+
 export function checkSize(columns: number, rows: number): void {
-    if (!(columns > 0 && rows > 0 && columns <= MAX_CELLS && rows <= MAX_CELLS)) throw new MapImportError("size");
+    if (!isSizeValid(columns, rows)) throw new MapImportError("size");
 }
