@@ -79,7 +79,8 @@ En production, les mods ne sont pas lus depuis le dépôt : chacun s'installe so
 2. Dans la partie, en MJ : « Paramètres MJ » → « Mods » → choisir le fichier `.pam`, l'envoyer, puis cocher le mod
    pour l'activer dans la campagne.
 
-`senechal.srd-2024` ajoute le compendium du SRD 5.2.1 en français (menu « Compendium »). `senechal.bonjour` ne sert
+`senechal.srd-2024` ajoute le compendium du SRD 5.2.1 en français (menu « Compendium ») ; `senechal.sheet` ajoute la
+fiche de personnage (clic droit sur un token → « Fiche de personnage »), utilisée aussi par la page téléphone. `senechal.bonjour` ne sert
 qu'aux tests : inutile de l'installer.
 
 ## Mise à jour
