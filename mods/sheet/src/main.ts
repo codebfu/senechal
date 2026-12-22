@@ -1,13 +1,40 @@
 import type { ModEvents } from "@planarally/mod-api";
-import { computed, watch } from "vue";
+import { type Component, computed, watch } from "vue";
 
 import CombatPanel from "./combat/CombatPanel.vue";
+import { closeCompanion, companion, openCompanion } from "./combat/companion";
+import CompanionSheet from "./combat/CompanionSheet.vue";
 import { forgetCombatants, linkCreature, panelOpen, startDmAutomation } from "./combat/gm";
 import { pendingRolls, watchOwnership } from "./combat/prompt";
 import RollPrompt from "./combat/RollPrompt.vue";
 import { disposeCombatBlock, initCombatBlock } from "./combat/store";
+import { content } from "./content";
+import AmbienceTool from "./gm/AmbienceTool.vue";
+import { watchAmbience } from "./gm/audio";
+import { ALL_BLOCKS } from "./gm/blocks";
+import ContentEditor from "./gm/ContentEditor.vue";
+import DocumentsTool from "./gm/DocumentsTool.vue";
+import EncounterTool from "./gm/EncounterTool.vue";
+import { watchHandouts } from "./gm/handouts";
+import JournalTool from "./gm/JournalTool.vue";
+import { addToParty, watchMembers } from "./gm/members";
+import PartyTool from "./gm/PartyTool.vue";
+import ScreenTool from "./gm/ScreenTool.vue";
+import TablesTool from "./gm/TablesTool.vue";
+import { type ToolId, activeTool, closeTool, openTool } from "./gm/tools";
 import SheetModal from "./SheetModal.vue";
 import { TAG, api, closeSheet, opened, openSheet } from "./state";
+
+const TOOLS: { id: ToolId; title: string; component: Component; dmOnly: boolean }[] = [
+    { id: "screen", title: "Écran du MJ", component: ScreenTool, dmOnly: true },
+    { id: "content", title: "Contenu maison", component: ContentEditor, dmOnly: true },
+    { id: "encounter", title: "Rencontres", component: EncounterTool, dmOnly: true },
+    { id: "tables", title: "Tables aléatoires", component: TablesTool, dmOnly: true },
+    { id: "party", title: "Groupe", component: PartyTool, dmOnly: true },
+    { id: "journal", title: "Journal", component: JournalTool, dmOnly: false },
+    { id: "documents", title: "Documents", component: DocumentsTool, dmOnly: false },
+    { id: "ambience", title: "Ambiance", component: AmbienceTool, dmOnly: false },
+];
 
 let combatStarted = false;
 const stops: (() => void)[] = [];
@@ -22,6 +49,10 @@ async function startCombat(): Promise<void> {
     if (game === undefined || combatStarted) return;
     combatStarted = true;
     const isDm = game.systemsState.game.reactive.isDm;
+    // Campaign data first: sheets and creatures need the homebrew content.
+    await Promise.all([content.init(isDm), ...ALL_BLOCKS.map((block) => block.init(isDm))]);
+    stops.push(watchAmbience(), watchHandouts(isDm));
+    if (isDm) stops.push(watchMembers());
     await initCombatBlock(isDm);
     if (isDm) {
         stops.push(startDmAutomation());
@@ -52,9 +83,17 @@ export const events: ModEvents = {
             if (isDm.value) {
                 entries.push(
                     { title: "Lier à une créature du SRD…", action: () => linkCreature(global) },
+                    { title: "Compagnon du joueur…", action: () => linkCreature(global, true) },
+                    {
+                        title: "Ajouter au groupe",
+                        action: () => {
+                            addToParty(global, game.systemsState.properties.readonly.data.get(shape)?.name ?? "?");
+                            return Promise.resolve(true);
+                        },
+                    },
                     { title: "Panneau de combat", action: () => Promise.resolve(openCombat()) },
                 );
-            }
+            } else entries.push({ title: "Fiche de compagnon", action: () => openCompanion(global) });
             return entries;
         });
         game.ui.modals.add({ component: SheetModal, condition: computed(() => opened.value !== null) });
@@ -63,7 +102,22 @@ export const events: ModEvents = {
             component: RollPrompt,
             condition: computed(() => !isDm.value && pendingRolls.value.length > 0),
         });
-        game.provideApi({ openSheet, openCombat });
+        game.ui.modals.add({ component: CompanionSheet, condition: computed(() => companion.value !== null) });
+        for (const tool of TOOLS) {
+            game.ui.modals.add({
+                component: tool.component,
+                condition: computed(() => activeTool.value === tool.id && (!tool.dmOnly || isDm.value)),
+            });
+            stops.push(
+                game.ui.menu.registerButton({
+                    id: `senechal-${tool.id}`,
+                    title: tool.title,
+                    action: () => openTool(tool.id),
+                    dmOnly: tool.dmOnly,
+                }),
+            );
+        }
+        game.provideApi({ openSheet, openCombat, openTool });
         // The fight needs the room to be loaded (and to know whether the user is the DM).
         const ready = computed(
             () => game.systemsState.game.reactive.isConnected && game.systemsState.game.reactive.boardInitialized,
@@ -85,6 +139,10 @@ export const events: ModEvents = {
         combatStarted = false;
         closeSheet();
         disposeCombatBlock();
+        content.dispose();
+        for (const block of ALL_BLOCKS) block.dispose();
+        closeTool();
+        closeCompanion();
         forgetCombatants();
         panelOpen.value = false;
         api.value = undefined;

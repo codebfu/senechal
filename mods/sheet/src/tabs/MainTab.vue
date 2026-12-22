@@ -18,6 +18,7 @@ import { computed, ref } from "vue";
 import { abilityList, conditionList, damageType, meters, skillList, terms } from "../labels";
 import { d20Expression, damageExpression, modeLabel, signed } from "../rolls";
 import { character, evaluated, update, useApi } from "../state";
+import ShapeChange from "./ShapeChange.vue";
 
 const sheet = computed(() => evaluated.value!.sheet);
 const play = computed(() => character.value!.play);
@@ -362,5 +363,6 @@ function damageRoll(name: string, expression: string, type: string, critical = f
             </label>
             <span v-if="play.exhaustion >= MAX_EXHAUSTION" class="error">Épuisement 6 : mort</span>
         </div>
+        <ShapeChange />
     </div>
 </template>

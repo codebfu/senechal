@@ -21,6 +21,8 @@ import { computed, reactive, ref, watch } from "vue";
 import { abilityList, className, skillList, terms } from "../labels";
 import { character, update, useApi } from "../state";
 
+import HomebrewRefs from "./HomebrewRefs.vue";
+
 const build = computed(() => character.value!.build);
 const creating = computed(() => build.value.classes.length === 0);
 const error = ref("");
@@ -453,6 +455,7 @@ function setXp(value: number): void {
                     :value="build.xp"
                     @change="setXp(Number(($event.target as HTMLInputElement).value))"
             /></label>
+            <HomebrewRefs />
         </template>
     </div>
 </template>

@@ -11,6 +11,7 @@ import {
     type RequestResult,
     type Tracked,
     addRequest,
+    allMonsters,
     answerFor,
     appliedDamage,
     damageCharacter,
@@ -45,9 +46,10 @@ import {
     rollDeathSave,
     spendSlot,
 } from "@senechal/rules-5e";
-import { label, srd } from "@senechal/srd-data";
+import { label } from "@senechal/srd-data";
 import { computed, reactive, ref, shallowReactive, watch } from "vue";
 
+import { contentVersion } from "../contentVersion";
 import { conditionList, damageType } from "../labels";
 import { useApi } from "../state";
 
@@ -101,6 +103,8 @@ function tokenName(localId: LocalId | undefined): string {
 
 export const combatants = computed<Combatant[]>(() => {
     const state = useApi().systemsState.initiative.reactive;
+    // Homebrew creatures and items change the values too.
+    void contentVersion.value;
     return state.locationData.map((data, index) => {
         const entry = entries.get(data.globalId);
         const base = {
@@ -629,12 +633,16 @@ export function concentrate(shape: GlobalId, spell: string): void {
 // Creatures
 
 /** Links a token to an SRD monster: the DM types part of its name, then picks among the matches. */
-export async function linkCreature(shape: GlobalId): Promise<boolean> {
+/** `companion`: a familiar, mount or companion, played by the owner of the token (who can read and change it). */
+export async function linkCreature(shape: GlobalId, companion = false): Promise<boolean> {
     const game = useApi();
-    const query = await game.ui.modals.prompt("Nom (ou partie du nom) de la créature du SRD", "Lier à une créature");
+    const query = await game.ui.modals.prompt(
+        "Nom (ou partie du nom) de la créature du SRD ou du contenu maison",
+        companion ? "Compagnon du joueur" : "Lier à une créature",
+    );
     if (query === undefined || query.trim() === "") return false;
     const needle = normalize(query);
-    const matches = srd.monsters.filter(
+    const matches = allMonsters().filter(
         (monster) =>
             normalize(label(monster.name)).includes(needle) || normalize(monster.name.en ?? "").includes(needle),
     );
@@ -651,7 +659,7 @@ export async function linkCreature(shape: GlobalId): Promise<boolean> {
         if (choice === undefined || choice.length === 0) return false;
         monster = matches[names.indexOf(choice[0]!)]!;
     }
-    createCreatureBlock(shape, newCreature(monster));
+    createCreatureBlock(shape, newCreature(monster), companion);
     entries.delete(shape);
     await refreshShape(shape);
     notify(`Token lié à ${label(monster.name)} (CA ${monster.ac}, ${monster.hp} PV)`);

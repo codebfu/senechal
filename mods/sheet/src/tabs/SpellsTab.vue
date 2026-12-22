@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import type { SpellChoice } from "@senechal/character";
-import { srd } from "@senechal/srd-data";
+import { type SpellChoice, allSpells, spellData } from "@senechal/character";
 import { computed, ref } from "vue";
 
+import { contentVersion } from "../contentVersion";
 import { ORDINALS, className, damageType } from "../labels";
 import { d20Expression, damageExpression, signed } from "../rolls";
 import { character, evaluated, update, useApi } from "../state";
 
 const sheet = computed(() => evaluated.value!.sheet);
 const play = computed(() => character.value!.play);
-const spellsById = new Map(srd.spells.map((spell) => [spell.id, spell]));
+const spellsById = { get: (id: string) => spellData(id) };
 const query = ref("");
 const error = ref("");
 
@@ -24,7 +24,10 @@ const levels = computed(() => {
 const suggestions = computed(() => {
     const needle = query.value.trim().toLowerCase();
     if (needle.length < 2) return [];
-    return srd.spells.filter((spell) => spell.name.fr?.toLowerCase().includes(needle)).slice(0, 8);
+    void contentVersion.value;
+    return allSpells()
+        .filter((spell) => spell.name.fr?.toLowerCase().includes(needle))
+        .slice(0, 8);
 });
 
 function addSpell(id: string): void {

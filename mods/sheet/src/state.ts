@@ -5,6 +5,8 @@ import type { DataBlock, GameApi, GlobalId } from "@planarally/mod-api";
 import { type Character, emptyBuild, evaluate, newCharacter } from "@senechal/character";
 import { computed, shallowRef, toRaw } from "vue";
 
+import { contentVersion } from "./contentVersion";
+
 export const TAG = "senechal.sheet";
 export const BLOCK_NAME = "personnage";
 
@@ -41,7 +43,11 @@ export function closeSheet(): void {
 }
 
 export const character = computed<Character | null>(() => opened.value?.block.reactiveData.value ?? null);
-export const evaluated = computed(() => (character.value === null ? null : evaluate(character.value)));
+export const evaluated = computed(() => {
+    // Homebrew content changes the evaluation too.
+    void contentVersion.value;
+    return character.value === null ? null : evaluate(character.value);
+});
 
 /** Modifie une copie de la fiche puis l'enregistre (synchronisée avec les autres clients). */
 export function update(change: (draft: Character) => Character | void): void {

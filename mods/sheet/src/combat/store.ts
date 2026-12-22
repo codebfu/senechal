@@ -101,18 +101,24 @@ export async function creatureBlock(shape: GlobalId): Promise<DataBlock<Stored<C
     return useApi().getOrLoadDataBlock<Stored<Creature>>({ category: "shape", name: CREATURE_BLOCK, shape });
 }
 
-export function createCreatureBlock(shape: GlobalId, creature: Creature): DataBlock<Stored<Creature>> {
+export function createCreatureBlock(
+    shape: GlobalId,
+    creature: Creature,
+    companion = false,
+): DataBlock<Stored<Creature>> {
     const game = useApi();
     const repr = { category: "shape" as const, name: CREATURE_BLOCK, shape };
     const existing = game.getDataBlock<Stored<Creature>>(repr);
+    const access = companion ? ({ read: "owner", write: "owner" } as const) : ({ read: "dm", write: "dm" } as const);
     if (existing !== undefined) {
         existing.updateData(creature as Stored<Creature>);
         existing.sync();
+        void existing.setAccess(access);
         return existing;
     }
     return game.createDataBlock<Stored<Creature>>(repr, creature as Stored<Creature>, {
         createOnServer: true,
-        access: { read: "dm", write: "dm" },
+        access,
     });
 }
 

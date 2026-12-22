@@ -1,0 +1,112 @@
+.senechal-tool-modal {
+    width: min(920px, 96vw);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.senechal-tool-modal .tool-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0.8rem;
+    cursor: move;
+    background: #ece6f5;
+}
+
+.senechal-tool-modal .tool-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.senechal-tool-modal .tool-close {
+    border: none;
+    background: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.senechal-tool-modal .tool-body {
+    padding: 0.5rem 0.8rem;
+    overflow: auto;
+}
+
+.senechal-tool-modal .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0.4rem 0;
+}
+
+.senechal-tool-modal .spacer {
+    flex: 1;
+}
+
+.senechal-tool-modal table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.senechal-tool-modal td,
+.senechal-tool-modal th {
+    text-align: left;
+    padding: 0.2rem 0.3rem;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+.senechal-tool-modal .short {
+    width: 4.5rem;
+}
+
+.senechal-tool-modal .block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0.4rem 0;
+}
+
+.senechal-tool-modal textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.senechal-tool-modal .muted {
+    color: #888;
+}
+
+.senechal-tool-modal .error {
+    color: #b00020;
+}
+
+.senechal-tool-modal h3,
+.senechal-tool-modal h4 {
+    margin: 0.7rem 0 0.3rem;
+}
+
+.senechal-tool-modal .tabs {
+    display: flex;
+    gap: 0.3rem;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 0.4rem;
+}
+
+.senechal-tool-modal .tabs button {
+    border: none;
+    background: none;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+}
+
+.senechal-tool-modal .tabs button.active {
+    border-bottom: 2px solid #7a5ab0;
+    font-weight: bold;
+}
+
+.senechal-tool-modal .card {
+    border: 1px solid #e3e3e3;
+    border-radius: 0.4rem;
+    padding: 0.4rem 0.6rem;
+    margin: 0.4rem 0;
+}

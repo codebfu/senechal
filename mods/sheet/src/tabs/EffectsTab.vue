@@ -2,31 +2,9 @@
 import type { Effect, ModifierOp } from "@senechal/rules-5e";
 import { computed, ref } from "vue";
 
-import { abilityList, skillList } from "../labels";
+import { effectOps as ops, effectTargets as targets } from "../labels";
 import { character, evaluated, update } from "../state";
 
-const targets = [
-    { id: "ac", label: "Classe d'armure" },
-    { id: "speed", label: "Vitesse (m)" },
-    { id: "hp.max", label: "PV maximum" },
-    { id: "d20", label: "Tous les jets d20" },
-    { id: "d20.attack", label: "Jets d'attaque" },
-    { id: "d20.save", label: "Toutes les sauvegardes" },
-    { id: "d20.check", label: "Tous les tests" },
-    { id: "d20.check.dex.initiative", label: "Initiative" },
-    { id: "spell.dc", label: "DD des sorts" },
-    { id: "spell.attack", label: "Attaque des sorts" },
-    ...abilityList.map((ability) => ({ id: `ability.${ability.id}`, label: `Valeur de ${ability.name}` })),
-    ...abilityList.map((ability) => ({ id: `d20.save.${ability.id}`, label: `Sauvegarde de ${ability.name}` })),
-    ...skillList.map((skill) => ({ id: `d20.check.${skill.ability}.${skill.id}`, label: skill.name })),
-];
-const ops: { id: ModifierOp; label: string }[] = [
-    { id: "add", label: "ajoute" },
-    { id: "set", label: "fixe à" },
-    { id: "atLeast", label: "au moins" },
-    { id: "advantage", label: "avantage" },
-    { id: "disadvantage", label: "désavantage" },
-];
 const overridable = [
     { id: "ac", label: "Classe d'armure" },
     { id: "hp.max", label: "PV maximum" },

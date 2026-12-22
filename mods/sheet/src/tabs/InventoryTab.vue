@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { Coin } from "@senechal/character";
+import { type Coin, allEquipment, equipmentData } from "@senechal/character";
 import { srd } from "@senechal/srd-data";
 import { computed, ref } from "vue";
 
+import { contentVersion } from "../contentVersion";
 import { character, update } from "../state";
 
 const MAX_ATTUNED = 3;
@@ -18,26 +19,29 @@ const build = computed(() => character.value!.build);
 const query = ref("");
 const custom = ref("");
 
-const catalog = [
-    ...srd.equipment.map((item) => ({
-        id: item.id,
-        name: item.name.fr ?? item.id,
-        kind: "Équipement",
-        weight: item.weight,
-    })),
-    ...srd.magicItems.map((item) => ({
-        id: item.id,
-        name: item.name.fr ?? item.id,
-        kind: "Objet magique",
-        weight: null,
-    })),
-];
-const weights = new Map(srd.equipment.map((item) => [item.id, item.weight ?? 0]));
+const catalog = computed(() => {
+    void contentVersion.value;
+    return [
+        ...allEquipment().map((item) => ({
+            id: item.id,
+            name: item.name.fr ?? item.id,
+            kind: item.id.startsWith("hb-") ? "Contenu maison" : "Équipement",
+            weight: item.weight,
+        })),
+        ...srd.magicItems.map((item) => ({
+            id: item.id,
+            name: item.name.fr ?? item.id,
+            kind: "Objet magique",
+            weight: null,
+        })),
+    ];
+});
+const weights = { get: (id: string) => equipmentData(id)?.weight ?? undefined };
 
 const suggestions = computed(() => {
     const needle = query.value.trim().toLowerCase();
     if (needle.length < 2) return [];
-    return catalog.filter((item) => item.name.toLowerCase().includes(needle)).slice(0, 8);
+    return catalog.value.filter((item) => item.name.toLowerCase().includes(needle)).slice(0, 8);
 });
 
 const attuned = computed(() => build.value.inventory.filter((item) => item.attuned).length);
