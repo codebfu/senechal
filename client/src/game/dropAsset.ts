@@ -9,6 +9,7 @@ import { DEFAULT_GRID_SIZE, snapPointToGrid } from "../core/grid";
 import { SyncMode, InvalidationMode, UI_SYNC } from "../core/models/types";
 import { uuidv4 } from "../core/utils";
 import { i18n } from "../i18n";
+import { importDroppedMap } from "../senechal/maps/state";
 import { coreStore } from "../store/core";
 
 import { requestAssetTemplates } from "./api/emits/asset";
@@ -55,6 +56,8 @@ export async function handleDropEvent(event: DragEvent): Promise<void> {
 
     // External files are dropped
     if (!transferInfo && event.dataTransfer.files.length > 0) {
+        // Sénéchal : une carte Universal VTT ou Foundry ouvre la fenêtre d'import
+        if (importDroppedMap(event.dataTransfer.files)) return;
         for (const asset of await assetSystem.upload(event.dataTransfer.files, {
             target: () => assetState.raw.root,
         })) {

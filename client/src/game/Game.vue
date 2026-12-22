@@ -6,6 +6,7 @@ import { defineComponent, onMounted, onUnmounted, watchEffect } from "vue";
 import { useModal } from "../core/plugins/modals/plugin";
 import { unloadRoomMods } from "../mods";
 import { modEvents } from "../mods/events";
+import MapImport from "../senechal/maps/MapImport.vue";
 import TakeoverLayer from "../senechal/takeover/TakeoverLayer.vue";
 import { coreStore } from "../store/core";
 
@@ -67,7 +68,7 @@ function resizeWindow(): void {
 export default defineComponent({
     // eslint-disable-next-line vue/multi-word-component-names
     name: "Game",
-    components: { TakeoverLayer, UI }, // DebugInfo
+    components: { MapImport, TakeoverLayer, UI }, // DebugInfo
     beforeRouteEnter(to) {
         coreStore.setLoading(true);
         createConnection(to);
@@ -171,6 +172,8 @@ export default defineComponent({
         <UI ref="ui" />
         <!-- Sénéchal (C3) : hors de #ui, pour rester visible quand l'interface est masquée -->
         <TakeoverLayer />
+        <!-- Sénéchal : import de cartes -->
+        <MapImport />
         <!-- <DebugInfo /> -->
     </div>
 </template>
