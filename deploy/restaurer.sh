@@ -23,8 +23,8 @@ tar --zstd -xf "$archive" -C "$travail"
 for element in data/planar.sqlite data/config.toml assets mods; do
     [ -e "$travail/$element" ] || echec "$element absent de l'archive"
 done
-# Checks the database with the Python of the image before touching anything.
-docker run --rm --network none -v "$travail/data:/verif:ro" --entrypoint /planarally/.venv/bin/python senechal:latest \
+# Checks the database with the Python of the image before touching anything (as root: the extracted files are root's).
+docker run --rm --network none --user 0 -v "$travail/data:/verif:ro" --entrypoint /planarally/.venv/bin/python senechal:latest \
     -c "import sqlite3; r = sqlite3.connect('file:/verif/planar.sqlite?mode=ro', uri=True).execute('PRAGMA integrity_check').fetchone()[0]; assert r == 'ok', r"
 
 install -d -m 700 "$CIBLE"
