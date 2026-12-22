@@ -16,14 +16,23 @@ https://senechal.codebfu.fr. On parle sur Discord ; Sénéchal sert à la carte,
 - **Créer sa fiche** : menu de gauche (roue dentée) → « Mon personnage ». Le personnage apparaît dans la liste
   « Personnages » ; glissez-le sur la carte quand le MJ vous le dit. Si le MJ vous a déjà donné un token,
   clic droit dessus → « Fiche de personnage ».
-- **Onglet « Construction »** : création guidée (classe, espèce, historique 2024 avec son don, caractéristiques par
-  achat de points, tableau standard ou 4d6), puis montée de niveau. Le contenu maison du MJ (dons, espèces,
-  historiques, sous-classes) se choisit en bas de cet onglet.
-- **Onglet « AideDD »** : importe une fiche exportée depuis le générateur d'AideDD (fichier `.xml`), avec un rapport
-  de ce qui a été repris ; la fiche peut ensuite être réexportée.
-- **Onglet « Fiche »** : CA, PV, jets de sauvegarde, compétences, attaques, états et épuisement ; un clic sur un bonus
-  lance le dé. La section « Forme animale » sert à la Forme sauvage (druide) et à la Métamorphose.
-- Les autres onglets : sorts et emplacements, inventaire et harmonisation, effets actifs, notes.
+- **La fiche** suit la feuille de personnage officielle 2024, sur trois pages qui se suivent :
+  1. en-tête (nom, historique, classe, espèce, niveau et PX, CA, PV, dés de vie, jets contre la mort), puis les
+     caractéristiques avec leur jet de sauvegarde et leurs compétences, l'initiative, la vitesse, la taille, la
+     perception passive, les armes et sorts mineurs offensifs, les capacités de classe, les traits d'espèce, les dons
+     et les formations ;
+  2. incantation et emplacements de sort, sorts mineurs et préparés, aspect, passé et personnalité, alignement,
+     langues, équipement (harmonisation comprise) et pièces ;
+  3. états et épuisement, forme animale (Forme sauvage, Métamorphose), effets actifs et notes de jeu.
+
+  Un clic sur un bonus lance le dé ; un clic sur un nom de sort, d'aptitude, de trait ou de don ouvre sa description.
+  Les boutons du haut mènent à chaque partie.
+- **« Construction »** (en haut à droite) : création guidée (classe, espèce, historique 2024 avec son don,
+  caractéristiques par achat de points, tableau standard ou 4d6), puis montée de niveau. Le contenu maison du MJ
+  (dons, espèces, historiques, sous-classes) se choisit en bas de ce panneau.
+- **« AideDD »** : importe une fiche exportée depuis le générateur d'AideDD (fichier `.xml`), avec un rapport de ce
+  qui a été repris ; la fiche peut ensuite être réexportée.
+- Sur téléphone, la « Fiche complète » suit le même ordre, sur une colonne.
 - Un compagnon ou un familier que le MJ vous a confié : clic droit sur son token → « Fiche de compagnon ».
 
 ## Les dés

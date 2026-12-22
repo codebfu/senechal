@@ -164,7 +164,14 @@ export const darkTheme = {
     Declaration(declaration: Declaration & { [DONE]?: string }): void {
         const role = getRole(declaration.prop.toLowerCase());
         const file = declaration.source?.input.file?.replaceAll("\\", "/") ?? "";
-        if (role === undefined || file.includes("/node_modules/") || file.includes("/senechal/theme/")) return;
+        // `*.clair.css` files stay light on purpose (the paper character sheet of senechal.sheet)
+        if (
+            role === undefined ||
+            file.includes("/node_modules/") ||
+            file.includes("/senechal/theme/") ||
+            file.endsWith(".clair.css")
+        )
+            return;
         // PostCSS présente de nouveau une déclaration modifiée : elle ne doit être convertie qu'une fois
         if (declaration[DONE] === declaration.value) return;
         const value = darken(declaration.value, role);

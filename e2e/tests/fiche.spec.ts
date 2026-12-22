@@ -2,7 +2,7 @@ import { join } from "node:path";
 
 import { expect, type Page, test } from "@playwright/test";
 
-import { creerCampagne, creerCompte, jets, ouvrirDes } from "./outils";
+import { creerCampagne, creerCompte, jets } from "./outils";
 
 // Lot 3 : fiche de personnage du mod senechal.sheet, attachée à un token.
 
@@ -60,8 +60,10 @@ test("création guidée, jets, montée de niveau et import AideDD", async ({ bro
     await expect(fiche.locator("[data-stat=ac] .big")).toHaveText("11");
     await expect(fiche.locator("[data-skill=athletics] .roll")).toHaveText("+5");
 
-    // Jet de compétence tiré par le serveur, visible dans l'historique
-    await ouvrirDes(page);
+    // Jet de compétence tiré par le serveur, visible dans l'historique (sous la fiche, qui couvre presque tout l'écran)
+    await page.locator("#Dice-selector").dispatchEvent("click");
+    await page.locator("#dice-main .drawer-toggle", { hasText: "Historique" }).dispatchEvent("click");
+    await expect(page.locator("#dice-history-drawer")).toBeVisible();
     await fiche.locator("[data-skill=athletics] .roll").click();
     await expect(jets(page, "5").first()).toBeVisible();
 

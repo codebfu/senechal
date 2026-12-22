@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type Coin, allEquipment, equipmentData } from "@senechal/character";
+import { allEquipment, equipmentData } from "@senechal/character";
 import { srd } from "@senechal/srd-data";
 import { computed, ref } from "vue";
 
@@ -7,13 +7,6 @@ import { contentVersion } from "../contentVersion";
 import { character, update } from "../state";
 
 const MAX_ATTUNED = 3;
-const coins: { id: Coin; label: string }[] = [
-    { id: "pp", label: "pp" },
-    { id: "gp", label: "po" },
-    { id: "ep", label: "pe" },
-    { id: "sp", label: "pa" },
-    { id: "cp", label: "pc" },
-];
 
 const build = computed(() => character.value!.build);
 const query = ref("");
@@ -90,29 +83,10 @@ function remove(id: string): void {
         draft.build.inventory = draft.build.inventory.filter((entry) => entry.id !== id);
     });
 }
-
-function setCoin(coin: Coin, value: number): void {
-    update((draft) => {
-        draft.build.currency[coin] = Math.max(0, Math.floor(value));
-    });
-}
 </script>
 
 <template>
     <div class="inventory-tab">
-        <div class="row">
-            <label v-for="coin of coins" :key="coin.id">
-                {{ coin.label }}
-                <input
-                    type="number"
-                    min="0"
-                    style="width: 5rem"
-                    :value="build.currency[coin.id]"
-                    :data-coin="coin.id"
-                    @change="setCoin(coin.id, Number(($event.target as HTMLInputElement).value))"
-                />
-            </label>
-        </div>
         <div class="row">
             <input v-model="query" type="search" placeholder="Ajouter un objet du SRD…" data-testid="item-search" />
             <button v-for="entry of suggestions" :key="entry.kind + entry.id" type="button" @click="add(entry)">

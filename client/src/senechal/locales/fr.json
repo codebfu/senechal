@@ -386,6 +386,7 @@
                 "pact": "Pacte",
                 "saves": "Sauvegardes",
                 "save_of": "sauvegarde de {ability}",
+                "save_short": "Sauvegarde",
                 "skills": "Compétences",
                 "abilities": "Caractéristiques",
                 "passive": "Perception passive {value}",

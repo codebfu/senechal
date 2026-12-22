@@ -220,7 +220,8 @@ de traduction anglaise, vue-i18n se replie sur le français. Les toasts sont mon
 convertit à la construction, selon leur rôle (fond, texte, bordure) : les fichiers d'origine ne sont pas modifiés. Il sert aussi au
 mod `senechal.sheet`. Une nouvelle couleur vive de PlanarAlly se règle dans sa table `BRAND` ; les couleurs données par du
 code (attribut `style`, `v-bind`, variables CSS) se corrigent dans `client/src/senechal/theme/theme.css`. La table de jeu
-reste claire, car le quadrillage est noir par défaut.
+reste claire, car le quadrillage est noir par défaut. Les fichiers `*.clair.css` ne sont pas convertis :
+la fiche de personnage du mod (`mods/sheet/src/sheet.clair.css`) garde l'aspect papier de la feuille officielle.
 
 **Blason.** `server/static/img/senechal/blason.svg` (écu et clé) et `fond.svg` remplacent le logo et l'image de fond ; le blason
 sert aussi d'icône d'onglet et d'écran de chargement. La mention « basé sur PlanarAlly » reste dans le menu de la partie.
