@@ -1,6 +1,6 @@
 {
     "name": "@senechal/mod-sheet",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "private": true,
     "type": "module",
     "description": "Mod : fiche de personnage 5e 2024, création, montée de niveau et import AideDD.",
