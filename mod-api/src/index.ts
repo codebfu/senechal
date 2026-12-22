@@ -519,6 +519,8 @@ export interface GameApi {
       // Sénéchal (C11) : the player's own character in this campaign, created (without being on a map) if there is none.
       // Resolves to undefined for the DM and spectators.
       getOwn: () => Promise<GlobalId | undefined>;
+      // Sénéchal : a new character for the DM (not on a map, owned by nobody yet). Resolves to undefined for players.
+      create: () => Promise<GlobalId | undefined>;
       // Entries in the context menu of a character in the characters list
       registerContextMenuEntry: (cb: MaybeRef<(character: CharacterMenuTarget) => Section[]>) => () => void;
     };

@@ -44,13 +44,24 @@ export async function openOwnSheet(): Promise<boolean> {
     return shape !== undefined && openSheet(shape);
 }
 
-// Le personnage créé par un joueur porte le nom du joueur tant que sa fiche n'est pas remplie
+/** New character for the DM, off the map: the guided creation opens right away. */
+export async function openNewSheet(): Promise<boolean> {
+    const shape = await useApi().ui.characters.create();
+    return shape !== undefined && openSheet(shape);
+}
+
+// Name given by the server to a character created by the DM (senechal/characters.py)
+const NEW_CHARACTER_NAME = "Nouveau personnage";
+
+// A character created by a player is named after the player (by the DM: « Nouveau personnage ») until its sheet
+// is filled in
 async function nameOwnToken(shape: GlobalId, name: string): Promise<void> {
     const game = useApi();
     const player = game.systems.players.getCurrentPlayer()?.name;
     const handle = await game.shapes.load(shape);
     if (handle === undefined) return;
-    if (name !== "" && game.systemsState.properties.readonly.data.get(handle.id)?.name === player)
+    const current = game.systemsState.properties.readonly.data.get(handle.id)?.name;
+    if (name !== "" && (current === player || current === NEW_CHARACTER_NAME))
         game.systems.properties.setName(handle.id, name, { ui: true, server: true });
     handle.release();
 }

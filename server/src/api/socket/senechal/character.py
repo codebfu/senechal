@@ -6,7 +6,7 @@ from .... import auth
 from ....app import app, sio
 from ....db.models.player_room import PlayerRoom
 from ....models.role import Role
-from ....senechal.characters import own_character
+from ....senechal.characters import new_character, own_character
 from ....state.game import game_state
 from ..character import send_character_access
 from ..constants import GAME_NS
@@ -21,4 +21,15 @@ async def get_own_character(sid: str, _data: Any = None) -> str | None:
     shape, created = await own_character(pr)
     if created is not None:
         await send_character_access(created)
+    return shape.uuid
+
+
+@sio.on("Senechal.Character.New", namespace=GAME_NS)
+@auth.login_required(app, sio, "game")
+async def create_new_character(sid: str, _data: Any = None) -> str | None:
+    pr: PlayerRoom = game_state.get(sid)
+    if pr.role != Role.DM:
+        return None
+    shape, character = await new_character(pr)
+    await send_character_access(character)
     return shape.uuid

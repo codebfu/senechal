@@ -23,7 +23,7 @@ import ScreenTool from "./gm/ScreenTool.vue";
 import TablesTool from "./gm/TablesTool.vue";
 import { type ToolId, activeTool, closeTool, openTool } from "./gm/tools";
 import SheetModal from "./SheetModal.vue";
-import { TAG, api, closeSheet, opened, openOwnSheet, openSheet } from "./state";
+import { TAG, api, closeSheet, opened, openNewSheet, openOwnSheet, openSheet } from "./state";
 
 const TOOLS: { id: ToolId; title: string; component: Component; dmOnly: boolean }[] = [
     { id: "screen", title: "Écran du MJ", component: ScreenTool, dmOnly: true },
@@ -109,6 +109,12 @@ export const events: ModEvents = {
                 title: "Mon personnage",
                 action: () => void openOwnSheet(),
                 playerOnly: true,
+            }),
+            game.ui.menu.registerButton({
+                id: "senechal-new-character",
+                title: "Nouveau personnage",
+                action: () => void openNewSheet(),
+                dmOnly: true,
             }),
         );
         for (const tool of TOOLS) {

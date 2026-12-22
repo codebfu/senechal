@@ -98,3 +98,62 @@ test("un joueur crée son personnage sans le MJ, puis le pose sur la carte", asy
 
     for (const participant of [mj, alice, bruno]) await participant.page.context().close();
 });
+
+test("le MJ crée un personnage depuis le menu, puis pose un jeton et en fait un personnage", async ({ browser }) => {
+    test.setTimeout(120_000);
+    const mj = await creerCompte(browser, "mj");
+    const alice = await creerCompte(browser, "alice");
+    const { code } = await creerCampagne(mj);
+    await rejoindre(alice, code);
+    const { page } = mj;
+    await modCharge(page);
+    await ouvrirMenu(page);
+    await expect(alice.page.locator("#menu-mod-senechal-new-character")).toHaveCount(0);
+
+    // « Nouveau personnage » ouvre la création guidée ; le token prend le nom de la fiche
+    await page.locator("#menu-mod-senechal-new-character").click();
+    const fiche = page.locator("#senechal-sheet");
+    await fiche.getByTestId("create-name").fill("Gorbash");
+    await fiche.getByTestId("create-plus-two").selectOption("str");
+    await fiche.getByTestId("create-plus-one").selectOption("con");
+    await fiche.locator("[data-create-skill=perception]").check();
+    await fiche.locator("[data-create-skill=acrobatics]").check();
+    await fiche.getByTestId("create-submit").click();
+    await expect(fiche.getByTestId("level-submit")).toBeVisible();
+    await page.locator(".sheet-close").click();
+    await page.getByRole("button", { name: "Personnages", exact: true }).click();
+    const personnage = page.locator(".character");
+    await expect(personnage).toHaveCount(1);
+    await expect(personnage).toContainText("Gorbash");
+    await expect(personnage.locator(".location")).toHaveText("Pas encore sur la carte");
+    // Seul le MJ le voit tant qu'il ne l'a pas confié à un joueur
+    await expect(alice.page.locator(".character")).toHaveCount(0);
+
+    // Le MJ le pose sur la carte
+    await page.mouse.click(700, 100);
+    await personnage.dragTo(page.locator("#board"), { targetPosition: { x: 640, y: 360 } });
+    await expect(personnage.locator(".location")).toHaveCount(0);
+
+    // Une image glissée sur la carte devient un jeton, puis un personnage
+    await page.evaluate(async () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 64;
+        const context = canvas.getContext("2d")!;
+        context.fillStyle = "red";
+        context.fillRect(0, 0, 64, 64);
+        const blob = await new Promise<Blob>((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));
+        const transfer = new DataTransfer();
+        transfer.items.add(new File([blob], "gobelin.png", { type: "image/png" }));
+        const layers = document.querySelector("#layers")!;
+        for (const type of ["dragenter", "dragover", "drop"])
+            layers.dispatchEvent(
+                new DragEvent(type, { dataTransfer: transfer, clientX: 900, clientY: 300, bubbles: true }),
+            );
+    });
+    await page.waitForTimeout(1000);
+    await page.mouse.click(910, 310, { button: "right" });
+    await page.locator(".ContextMenu:visible").getByText("Créer un personnage", { exact: true }).click();
+    await expect(personnage).toHaveCount(2);
+
+    for (const participant of [mj, alice]) await participant.page.context().close();
+});

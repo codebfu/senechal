@@ -26,6 +26,8 @@ TOKEN_IMAGE = Path(__file__).parent / "images" / "personnage.png"
 TOKEN_SIZE = 50
 SHEET_SOURCE = "senechal.sheet"
 SHEET_NAME = "personnage"
+# Token name until the sheet is named (also known by the senechal.sheet mod)
+NEW_CHARACTER_NAME = "Nouveau personnage"
 
 
 async def token_asset() -> Asset:
@@ -64,6 +66,20 @@ def find_character(pr: PlayerRoom) -> Shape | None:
     return next((shape for shape in shapes if shape.room == pr.room), None)
 
 
+def _create(pr: PlayerRoom, asset: Asset, name: str) -> tuple[Shape, Character]:
+    """Character off the map, with the neutral token: it is placed by dragging it from the characters list."""
+    shape = Shape.create(uuid=str(uuid.uuid4()), type_="assetrect", x=0, y=0, name=name, index=0)
+    AssetRect.create(shape=shape, width=TOKEN_SIZE, height=TOKEN_SIZE, asset=asset)
+    return shape, Character.create(shape=shape, campaign=pr.room)
+
+
+async def new_character(pr: PlayerRoom) -> tuple[Shape, Character]:
+    """New character of the DM (an NPC or a future player character), owned by nobody: only the DM sees it."""
+    asset = await token_asset()
+    with db.atomic():
+        return _create(pr, asset, NEW_CHARACTER_NAME)
+
+
 async def own_character(pr: PlayerRoom) -> tuple[Shape, Character | None]:
     """Personnage du joueur, créé s'il n'en a pas. Renvoie aussi le `Character` s'il vient d'être créé."""
     asset = await token_asset()
@@ -71,10 +87,8 @@ async def own_character(pr: PlayerRoom) -> tuple[Shape, Character | None]:
     if (shape := find_character(pr)) is not None:
         return shape, None
     with db.atomic():
-        shape = Shape.create(uuid=str(uuid.uuid4()), type_="assetrect", x=0, y=0, name=pr.player.name, index=0)
-        AssetRect.create(shape=shape, width=TOKEN_SIZE, height=TOKEN_SIZE, asset=asset)
+        shape, character = _create(pr, asset, pr.player.name)
         ShapeOwner.create(shape=shape, user=pr.player, edit_access=True, vision_access=True, movement_access=True)
-        character = Character.create(shape=shape, campaign=pr.room)
         # Le MJ a pu retirer au joueur son personnage précédent
         SenechalPlayerCharacter.delete().where(
             (SenechalPlayerCharacter.room == pr.room) & (SenechalPlayerCharacter.user == pr.player)

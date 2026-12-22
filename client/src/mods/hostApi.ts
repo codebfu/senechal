@@ -11,7 +11,7 @@ import { modalSystem } from "../game/systems/modals";
 import { modalState } from "../game/systems/modals/state";
 import type { FullModal } from "../game/systems/modals/types";
 import { registerCharacterContextMenuEntry, registerContextMenuEntry, registerTab } from "../game/systems/ui/mods";
-import { getOwnCharacter } from "../senechal/characters";
+import { createCharacter, getOwnCharacter } from "../senechal/characters";
 import { registerMenuButton } from "../senechal/menu/state";
 
 import { getModApi, provideModApi } from "./apis";
@@ -51,6 +51,7 @@ export async function buildModApi(modId: string, tag: string): Promise<GameApi> 
             characters: {
                 // Sénéchal (C11)
                 getOwn: getOwnCharacter,
+                create: createCharacter,
                 registerContextMenuEntry: (entry) => trackRegistration(modId, registerCharacterContextMenuEntry(entry)),
             },
             modals: {

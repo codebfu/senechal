@@ -20,8 +20,13 @@ Ce guide complète le guide du joueur (`docs/guide-joueur.md`). La liste de cont
 
 - **Cartes** : menu → « Importer une carte » (ou déposer le fichier sur la partie) : Universal VTT (`.dd2vtt`,
   `.uvtt`, `.df2vtt`) ou scène Foundry (`.json`), avec murs, portes et lumières, à la taille de la grille.
-- **Personnages** : chaque joueur crée le sien (« Mon personnage »). Pour un token que vous préparez vous-même :
-  clic droit → « Fiche de personnage ». Puis clic droit → « Ajouter au groupe » pour qu'il apparaisse dans les outils.
+- **Jetons** : glissez une image depuis votre ordinateur directement sur la carte, ou envoyez-la dans « Ressources »
+  (menu de gauche) puis glissez-la de la fenêtre vers la carte.
+- **Personnages** : chaque joueur crée le sien (« Mon personnage »). Vous, menu → « Nouveau personnage » : la création
+  guidée s'ouvre, le personnage apparaît dans « Personnages » (visible de vous seul) et se pose sur la carte en le
+  glissant depuis cette liste. Un jeton déjà posé devient un personnage par clic droit → « Créer un personnage », sa
+  fiche par clic droit → « Fiche de personnage ». Puis clic droit → « Ajouter au groupe » pour qu'il apparaisse dans
+  les outils.
 - **Monstres** : clic droit sur un token → « Lier à une créature du SRD… » (ou du contenu maison) : CA, PV moyens,
   sauvegardes, défenses et actions sont repris. « Compagnon du joueur… » donne la créature à son propriétaire.
 - **Outils** (menu de gauche) : « Écran du MJ », « Contenu maison », « Rencontres », « Tables aléatoires », « Groupe »,

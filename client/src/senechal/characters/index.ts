@@ -5,3 +5,8 @@ import { socket } from "../../game/api/socket";
 export async function getOwnCharacter(): Promise<GlobalId | undefined> {
     return ((await socket.emitWithAck("Senechal.Character.Own")) as GlobalId | null) ?? undefined;
 }
+
+/** Sénéchal: new character of the DM, off the map; undefined for players. */
+export async function createCharacter(): Promise<GlobalId | undefined> {
+    return ((await socket.emitWithAck("Senechal.Character.New")) as GlobalId | null) ?? undefined;
+}
