@@ -25,7 +25,7 @@ for element in data/planar.sqlite data/config.toml assets mods; do
 done
 # Checks the database with the Python of the image before touching anything (as root: the extracted files are root's).
 docker run --rm --network none --user 0 -v "$travail/data:/verif:ro" --entrypoint /planarally/.venv/bin/python senechal:latest \
-    -c "import sqlite3; r = sqlite3.connect('file:/verif/planar.sqlite?mode=ro', uri=True).execute('PRAGMA integrity_check').fetchone()[0]; assert r == 'ok', r"
+    -c "import sqlite3; r = sqlite3.connect('file:/verif/planar.sqlite?immutable=1', uri=True).execute('PRAGMA integrity_check').fetchone()[0]; assert r == 'ok', r"
 
 install -d -m 700 "$CIBLE"
 securite="$CIBLE/avant-restauration-$(date +%Y-%m-%d_%H%M%S).tar.zst"
