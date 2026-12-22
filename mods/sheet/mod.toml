@@ -3,7 +3,7 @@ manifestVersion = 2
 [mod]
 tag = "senechal.sheet"
 name = "Sénéchal — Fiche de personnage"
-version = "0.1.0"
+version = "0.2.0"
 modApi = "^0.8.0"
 author = "Sénéchal"
 shortDescription = "Fiche de personnage D&D 5e 2024, création, montée de niveau et import AideDD"
