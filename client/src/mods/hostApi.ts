@@ -11,6 +11,7 @@ import { modalSystem } from "../game/systems/modals";
 import { modalState } from "../game/systems/modals/state";
 import type { FullModal } from "../game/systems/modals/types";
 import { registerCharacterContextMenuEntry, registerContextMenuEntry, registerTab } from "../game/systems/ui/mods";
+import { registerMenuButton } from "../senechal/menu/state";
 
 import { getModApi, provideModApi } from "./apis";
 import { getDataBlockFunctions } from "./db";
@@ -41,6 +42,10 @@ export async function buildModApi(modId: string, tag: string): Promise<GameApi> 
             shape: {
                 registerContextMenuEntry: (entry) => trackRegistration(modId, registerContextMenuEntry(entry)),
                 registerTab: (tab, filter) => trackRegistration(modId, registerTab(tab, filter)),
+            },
+            // Sénéchal (C9)
+            menu: {
+                registerButton: (button) => trackRegistration(modId, registerMenuButton(button)),
             },
             characters: {
                 registerContextMenuEntry: (entry) => trackRegistration(modId, registerCharacterContextMenuEntry(entry)),

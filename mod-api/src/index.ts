@@ -224,6 +224,15 @@ export interface CharacterMenuTarget {
   shape: GlobalId;
 }
 
+// Sénéchal (C9) : a button in the left menu
+export interface MenuButton {
+  // Used as the DOM id (`menu-mod-<id>`), unique per mod
+  id: string;
+  title: string;
+  action: () => void;
+  dmOnly?: boolean;
+}
+
 export interface ShapeTab {
   id: string;
   label: string;
@@ -499,6 +508,10 @@ export interface GameApi {
         tab: ShapeTab,
         filter?: MaybeRef<(shape: LocalId, hasEditAccess: boolean) => boolean>,
       ) => () => void;
+    };
+    // Sénéchal (C9) : buttons in the left menu, shown to everyone or to the DM only
+    menu: {
+      registerButton: (button: MenuButton) => () => void;
     };
     characters: {
       // Entries in the context menu of a character in the characters list

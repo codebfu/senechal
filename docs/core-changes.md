@@ -36,7 +36,7 @@ Il sert à garder les fusions avec PlanarAlly prévisibles : chaque modification
 | `mod-api/package.json`, `mod-api/package-lock.json` | `@types/node` 26, Vite 8.4.5 | Idem |
 | `server/pyproject.toml`, `server/uv.lock` | python-socketio 5.20.0, python-engineio 4.15.3, ruff 0.17.8 ; dépendances indirectes mises à jour ; pytest 9.2.0 (dev) et section `[tool.pytest.ini_options]` pour les tests Sénéchal (`server/tests/`) | Reprendre les versions les plus récentes, garder pytest et sa section, puis `uv lock --upgrade` |
 
-## Modifications du cœur (C1 à C8)
+## Modifications du cœur (C1 à C9)
 
 Les modifications du cœur prévues dans `docs/PLAN.md` (section 3.4). Le code Sénéchal est rangé à part autant que possible :
 `server/src/senechal/`, `server/src/api/socket/senechal/`, `client/src/senechal/` ; les fichiers d'origine n'appellent que ce code.
@@ -160,6 +160,18 @@ La page téléphone lit aussi le DataBlock de salle `combat` du mod `senechal.sh
 choisi (sauvegarde, concentration, jet contre la mort, attaque ou dégâts) s'affichent en haut de la fiche et se lancent
 en un clic. La réponse est fusionnée dans le DataBlock et réécrite si l'écriture d'un autre client l'a effacée. Seuls
 nos fichiers `client/src/senechal/phone/*` changent ; aucun fichier d'origine n'est touché.
+
+### Lot 5 — boutons des mods dans le menu de gauche (C9)
+
+L'API des mods ne proposait que des entrées de menus contextuels et des fenêtres : rien pour ouvrir un outil sans
+cliquer sur un token. `ui.menu.registerButton({ id, title, action, dmOnly })` ajoute un bouton dans le menu de gauche
+(identifiant DOM `menu-mod-<id>`), retiré quand le mod est déchargé.
+
+| Fichier d'origine | Modification | En cas de conflit lors d'une fusion |
+|---|---|---|
+| `mod-api/src/index.ts` | Type `MenuButton` et `ui.menu.registerButton` | Garder nos lignes |
+| `client/src/mods/hostApi.ts` | Branche `ui.menu` vers `client/src/senechal/menu/state.ts` | Garder nos lignes |
+| `client/src/game/ui/menu/MenuBar.vue` | Affiche les boutons des mods avant les outils du MJ | Garder notre bloc |
 
 ## Plusieurs administrateurs
 

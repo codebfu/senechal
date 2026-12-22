@@ -5,6 +5,7 @@ import { useRouter } from "vue-router";
 
 import type { LocalId } from "../../../core/id";
 import { openMapImport } from "../../../senechal/maps/state";
+import { modMenuButtons } from "../../../senechal/menu/state";
 import { setPrefersFullView } from "../../../senechal/phone/device";
 import TakeoverMenu from "../../../senechal/takeover/TakeoverMenu.vue";
 import { coreStore } from "../../../store/core";
@@ -111,6 +112,17 @@ const openClientSettings = (): void => uiSystem.showClientSettings(!uiState.raw.
             >
                 {{ t("common.compendium") }}
             </button>
+            <!-- Sénéchal (C9) : boutons des mods -->
+            <template v-for="button of modMenuButtons" :key="button.id">
+                <button
+                    v-if="button.dmOnly !== true || gameState.reactive.isDm"
+                    :id="`menu-mod-${button.id}`"
+                    class="menu-accordion"
+                    @click="button.action()"
+                >
+                    {{ button.title }}
+                </button>
+            </template>
             <template v-if="gameState.isDmOrFake.value">
                 <!-- Sénéchal : import de cartes -->
                 <button
