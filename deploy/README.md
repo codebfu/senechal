@@ -148,3 +148,4 @@ SSH est protégé par le jail `sshd` déjà actif sur dedi02.
 |---|---|
 | État du jail | `fail2ban-client status senechal` |
 | Débannir une adresse | `fail2ban-client set senechal unbanip <adresse>` |
+| Tester le filtre | `fail2ban-regex /opt/senechal/deploy/fail2ban/exemple-access.log /etc/fail2ban/filter.d/senechal.conf` (2 lignes reconnues sur 4) |
