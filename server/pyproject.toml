@@ -14,7 +14,7 @@ dependencies = [
     "peewee==3.19.0",
     "pillow==13.0.0",
     "pydantic[email]==2.14.4",
-    "python-engineio==4.15.3",
+    "python-engineio==4.16.0",
     "python-socketio==5.20.0",
     "redmail==0.6.0",
     "rtoml==0.14.0",
